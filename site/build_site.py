@@ -464,6 +464,21 @@ fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(
 ;[].forEach.call(el.querySelectorAll('.ch'),function(c){var f=13;while(c.scrollWidth>c.clientWidth&&f>8){f-=.5;c.style.fontSize=f+'px'}})}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 
+
+def embed_nav(h):
+    """Cabeçalho do site na página de reservas. Classes com prefixo 's' para não colidir com o CSS da página."""
+    import re
+    css = CSS[CSS.index('/* nav */'):CSS.index('/* hero */')]
+    ren = [('header.nav', 'header.snav'), ('.nv', '.snv'), ('a.l', 'a.sl'), ('.on', '.son'), ('.int', '.sint'), ('ul.r', 'ul.sr'), ('.logo', '.slogo'), ('.burger', '.sburger'), ('.menu', '.smenu')]
+    for a, b in ren: css = css.replace(a, b)
+    css = 'header.snav{--ouro2:#d9a62e;--off:#EAE7DA}header.snav ul{margin:0;padding:0}header.snav a{color:var(--off)}header.snav.open .smenu a{color:var(--off)}\n' + css + 'body{padding-top:84px}@media(max-width:940px){body{padding-top:68px}}\n.wrap>img.logo{display:none}\n'
+    html = nav('reservas')
+    for a, b in (('class="nav"', 'class="snav"'), ('class="nv"', 'class="snv"'), ('class="l ', 'class="sl '), ('class="l"', 'class="sl"'), (' on"', ' son"'), (' int"', ' sint"'), ('<ul class="r">', '<ul class="sr">'), ('class="logo"', 'class="slogo"'), ('class="burger"', 'class="sburger"'), ('class="menu"', 'class="smenu"')): html = html.replace(a, b)
+    js = """<script>(function(){var h=document.querySelector('header.snav'),b=document.querySelector('.sburger');function sc(){h.classList.toggle('sol',window.scrollY>40)}sc();addEventListener('scroll',sc,{passive:true});if(b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>"""
+    assert '</head>' in h and '<body>' in h
+    h = h.replace('</head>', '<style>' + css + '</style></head>', 1).replace('<body>', '<body>' + html + js, 1)
+    return h
+
 os.makedirs(OUT + '/assets/site', exist_ok=True)
 open(OUT + '/assets/site/site.css', 'w').write(CSS + MENU_CSS)
 open(OUT + '/assets/site/site.js', 'w').write(JS)
@@ -487,7 +502,10 @@ for dest, src, url in (('reservas/index.html', 'publico/Index.html', APP_PUB),):
     h = open(os.path.join(AS, src), encoding='utf-8').read()
     assert "var EXEC='';" in h
     os.makedirs(os.path.dirname(os.path.join(OUT, dest)), exist_ok=True)
-    open(os.path.join(OUT, dest), 'w', encoding='utf-8').write(h.replace("var EXEC='';", "var EXEC='%s';" % url, 1))
+    h = h.replace("var EXEC='';", "var EXEC='%s';" % url, 1)
+    if dest == 'reservas/index.html':
+        h = embed_nav(h)
+    open(os.path.join(OUT, dest), 'w', encoding='utf-8').write(h)
 # a página de convidados foi desativada (só reservas): quem abrir o link antigo é levado para /reservas/
 os.makedirs(os.path.join(OUT, 'convidados'), exist_ok=True)
 open(os.path.join(OUT, 'convidados/index.html'), 'w', encoding='utf-8').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das Stammhaus Pub · Reservas</title><meta http-equiv="refresh" content="0;url=/reservas/"><link rel="canonical" href="/reservas/"></head><body style="background:#190E0D;color:#EAE7DA;font-family:sans-serif;text-align:center;padding:40px"><p>Redirecionando para as <a href="/reservas/" style="color:#B47E00">reservas</a>…</p><script>location.replace("/reservas/")</script></body></html>')
