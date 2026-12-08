@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const vm=require('vm'),fs=require('fs');
 const G=require('./convidados.json');
-const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 16},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
+const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 17},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
  getRange(r,c,nr=1,nc=1){const s=this;return{getValues(){return s.rows.slice(r-1,r-1+nr).map(x=>Array.from({length:nc},(_,i)=>(x||[])[c-1+i]??''))},
   setValues(v){v.forEach((row,i)=>{s.rows[r-1+i]=s.rows[r-1+i]||[];row.forEach((x,j)=>s.rows[r-1+i][c-1+j]=x)})},
   setNumberFormat(){return this},clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){if(s.rows[r-1+i])s.rows[r-1+i][c-1+j]=""}return this},setValue(v){s.rows[r-1]=s.rows[r-1]||[];s.rows[r-1][c-1]=v},getValue(){return (s.rows[r-1]||[])[c-1]??''}}},appendRow(a){this.rows.push(a)}});
@@ -64,5 +64,11 @@ const R=x=>JSON.parse(JSON.stringify(x));
  w.pub.cacheLimpa_();d=R(w.pub.dados()).noites.find(x=>x.iso==='2026-12-10');ok(d&&d.valor===0,'público recebe valor 0');
  let rs0=R(w.pub.reservar({dia:20261210,pessoas:[{nome:'Maria Souza',tel:'(42) 99100-0002'}],cli:'c2'}));ok(rs0.ok&&rs0.resumo.valor===0,'resumo da reserva grátis = 0');
  r=R(w.guest.gDiaSalvar(K,'2026-12-10','Banda Preco','Rock',true,Object.assign({aberto:true,valor:''},E0)));e=R(w.guest.painel(K));ok(e.noites.find(x=>x.iso==='2026-12-10').valor===0,'vazio volta à regra da casa depois de 0');
+
+ r=R(w.guest.gDiaSalvar(K,'2026-12-10','Banda Preco','Rock',true,Object.assign({aberto:true,valor:'0',extra:'Open Wine opcional: R$ 79,90 por pessoa'},E0)));ok(r.ok!==false,'salva adicional opcional');
+ e=R(w.guest.painel(K));n=e.noites.find(x=>x.iso==='2026-12-10');ok(n.entrada.tipo==='livre'&&n.entrada.extra==='Open Wine opcional: R$ 79,90 por pessoa','painel: entrada livre + adicional opcional');
+ w.pub.cacheLimpa_();d=R(w.pub.dados()).noites.find(x=>x.iso==='2026-12-10');ok(d.entrada.tipo==='livre'&&d.entrada.extra==='Open Wine opcional: R$ 79,90 por pessoa','público recebe o adicional opcional');
+ ok(w.sheets.Programacao.rows.some(rw=>rw[16]==='Open Wine opcional: R$ 79,90 por pessoa')&&/adicional opcional/.test(String(w.sheets.Programacao.rows[0][16])),'coluna 17 da Programacao com cabeçalho e valor');
+ r=R(w.guest.gDiaSalvar(K,'2026-12-10','Banda Preco','Rock',true,Object.assign({aberto:true,valor:'0',extra:''},E0)));w.pub.cacheLimpa_();d=R(w.pub.dados()).noites.find(x=>x.iso==='2026-12-10');ok(d.entrada.extra===undefined,'adicional vazio some');
  console.log(out.join('\n'));process.exit(0)
 })();

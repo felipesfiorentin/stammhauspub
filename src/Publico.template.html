@@ -226,7 +226,9 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   function eOf(n){var e=n&&n.entrada;if(e&&e.tipo)return e;var v=vOf(n);return{tipo:v===0?'livre':'valor',valor:v}}
   function money(v){return 'R$ '+brl(v).replace(',00','')}
   function vtxt(n){var e=eOf(n);return e.tipo==='livre'?'Livre':e.tipo==='couvert'?'Couvert '+money(e.valor):money(e.valor)}
-  function entNote(n){var e=eOf(n);return e.tipo==='livre'?'Entrada <b>livre</b> nesta noite.':e.tipo==='couvert'?'<b>Couvert artístico de '+money(e.valor)+'</b> ou consumação de '+money(e.consumacao)+' por pessoa. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.':'Entrada de '+money(e.valor)+' por pessoa, acertada junto à comanda na noite.'}
+  function exNote(e){var x=e&&e.extra;return x?' '+String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+(/[.!?]$/.test(x)?'':'.'):''}
+  function entNote(n){var e=eOf(n);return exNote(e)?entNote0(n)+exNote(e):entNote0(n)}
+  function entNote0(n){var e=eOf(n);return e.tipo==='livre'?'Entrada <b>livre</b> nesta noite.':e.tipo==='couvert'?'<b>Couvert artístico de '+money(e.valor)+'</b> ou consumação de '+money(e.consumacao)+' por pessoa. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.':'Entrada de '+money(e.valor)+' por pessoa, acertada junto à comanda na noite.'}
   function busy(b,on,txt){b.disabled=on;if(on){if(txt){b.dataset.t=b.textContent;b.textContent=txt}}else if(b.dataset.t){b.textContent=b.dataset.t;delete b.dataset.t}}
   function falha(el,e,ctx){
     var i=(e&&e.codigo)?e:{codigo:'C01',titulo:TIPOS_C.C01,funcao:ctx,detalhe:String(e&&e.message||e||'')};

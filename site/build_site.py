@@ -115,6 +115,7 @@ section{padding:90px 0}
 .day .ch{display:block;margin:0 20px 20px;padding:10px 8px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.03em;text-align:center;white-space:nowrap;overflow:hidden;background:#2a8a3f;color:#fff}
 .day .ch.c{background:#113325;color:#e8c25a}
 .day .ch.v{background:#0b2217;color:#e8c25a}
+.day .ch.x{background:transparent;color:#113325;border:1.5px dashed #113325;margin-top:-10px}
 .day:after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(22,36,27,.6);border-radius:6px;pointer-events:none}
 /* teasers */
 .tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px}
@@ -455,7 +456,7 @@ PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function m0(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))}
 function hh(t){return String(t||'').replace(/^0/,'').replace(':00','h').replace(':','h')}
-function chip(n){var e=n.entrada;if(!e)return '';if(e.tipo==='livre')return '<span class="ch">Entrada livre</span>';if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+' / Consuma '+m0(e.consumacao)+'</span>';return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'}
+function chip(n){var e=n.entrada;if(!e)return '';var x=e.extra?'<span class="ch x">'+esc(e.extra)+'</span>':'';if(e.tipo==='livre')return '<span class="ch">Entrada livre</span>'+x;if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+' / Consuma '+m0(e.consumacao)+'</span>'+x;return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'+x}
 fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(d){
  var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='ou consuma '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];

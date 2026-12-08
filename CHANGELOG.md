@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 2026-12-08 — adicional opcional da noite (Open Wine)
+- Programacao: nova coluna Q "adicional opcional da noite" (texto livre, até 90 caracteres, ex.: "Open Wine opcional: R$ 79,90 por pessoa"). Editável no painel (Editar programação → "Adicional opcional"). Aparece no card da noite da página Programação, no aviso de entrada da reserva e no texto de entrada do painel; não entra na receita estimada.
+- Reservas: título da tela inicial e textos sem referência à inauguração; cabeçalho do site na página de reservas. Site: página Cardápio.
+
 ## 2026-12-07 — nova política de entrada
 - Quarta e quinta: entrada livre. Sexta e sábado com banda ao vivo: couvert artístico de R$ 20 ou consumação de R$ 100 por pessoa; show pontualmente às 22h (novo horário padrão de sex/sáb); quem sair antes do show não paga couvert. Noite com valor próprio na coluna P da Programacao (evento especial) usa esse valor (0 = livre). Outros dias: `valor_ingresso` da Config.
 - Config: novas chaves `couvert_artistico` (20) e `consumacao_minima` (100), editáveis na planilha; a regra vale sem precisar preencher a Programacao.

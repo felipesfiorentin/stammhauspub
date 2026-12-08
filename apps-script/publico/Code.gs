@@ -105,7 +105,7 @@ function cfg_() {
 }
 
 /* Lotação manual por noite: Programacao, coluna L ("lotação desta noite"). Vazio = usa teto_por_noite da Config. */
-var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
+var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
@@ -138,6 +138,7 @@ function entradaInfo_(cfg, p) {
   if (t === 'couvert' && !(v > 0)) t = 'livre';
   var o = {tipo: t, valor: v, custom: custom};
   if (t === 'couvert') o.consumacao = cfg.consumacao;
+  if (p && p.extra) o.extra = p.extra;
   return o;
 }
 function tetoDe_(cfg, dia) { return (cfg.tetos && cfg.tetos[dia]) || cfg.teto; }
@@ -240,10 +241,10 @@ function prog_() {
   var sh = aba_(ABA.PROG), n = sh.getLastRow(), m = {};
   if (n < 2) return m;
   var tz = TZ; try { tz = ss_().getSpreadsheetTimeZone() || TZ; } catch (e0) {}
-  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(4, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
+  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(5, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
   sh.getRange(2, 1, n - 1, 6).getValues().forEach(function (r, ix) {
     if (!r[0]) return;
-    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', ''];
+    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', '', ''];
     if (Object.prototype.toString.call(v) === '[object Date]') {
       /* a data da célula é um instante à meia-noite no fuso DA PLANILHA; formatar em outro fuso desloca o dia.
          autocorrição: a chave (dia do mês ou AAAAMMDD) é a verdade; se o fuso deslocou o dia, testa ±12h */
@@ -265,7 +266,7 @@ function prog_() {
       pub: !/^N/i.test(String(r[5] || '').trim()),
       refeicao: /^S/i.test(String(ee[0] || '').trim())
     };
-    m[key].showCustom = showNorm_(ee[2]);
+    m[key].showCustom = showNorm_(ee[2]); m[key].extra = String(ee[4] == null ? '' : ee[4]).replace(/\s+/g, ' ').trim().slice(0, 90);   // adicional opcional da noite (ex.: Open Wine R$ 79,90 por pessoa)
     var vn = Number(String(ee[3] == null ? '' : ee[3]).replace(',', '.')); m[key].valorCustom = isFinite(vn) && vn >= 0 && String(ee[3] == null ? '' : ee[3]).trim() !== '' ? Math.round(vn * 100) / 100 : '';
     var sit = String(ee[1] || '').trim().toUpperCase(), isoP = m[key].iso;
     m[key].aberto = sit === 'FECHADO' ? false : sit === 'ABERTO' ? true : (m[key].atracao ? true : !padraoFechado_(isoP));
