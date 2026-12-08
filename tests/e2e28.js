@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const vm=require('vm'),fs=require('fs');
 const G=require('./convidados.json');
-const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 16},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
+const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 17},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
  getRange(r,c,nr=1,nc=1){const s=this;return{getValues(){return s.rows.slice(r-1,r-1+nr).map(x=>Array.from({length:nc},(_,i)=>(x||[])[c-1+i]??''))},
   setValues(v){v.forEach((row,i)=>{s.rows[r-1+i]=s.rows[r-1+i]||[];row.forEach((x,j)=>s.rows[r-1+i][c-1+j]=x)})},
   setNumberFormat(){return this},clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){if(s.rows[r-1+i])s.rows[r-1+i][c-1+j]=""}return this},setValue(v){s.rows[r-1]=s.rows[r-1]||[];s.rows[r-1][c-1]=v},getValue(){return (s.rows[r-1]||[])[c-1]??''}}},appendRow(a){this.rows.push(a)}});
@@ -51,8 +51,8 @@ const R=x=>JSON.parse(JSON.stringify(x));
  w.guest.gDiaSalvar(K,'2026-11-28','Banda Paga','Rock',true,{cache:'',integrantes:'',consumacao:'',estadia:'',transporte:'',aberto:true,valor:'35,5'});
  let pg=await pagina(w.pub,'/tmp/out/publico/Index.html');await pg.setViewportSize({width:390,height:800});await pg.reload();await pg.waitForSelector('#noites .noite');
  const tx=await pg.evaluate(()=>[...document.querySelectorAll('#noites .noite')].map(x=>x.innerText.replace(/\s+/g,' ')));console.log(tx.filter(t=>/Banda (Gratis|Paga)/.test(t)).join('\n'));
- ok(tx.some(t=>/Banda Gratis/.test(t)&&/entrada livre/i.test(t)),'lista: noite livre marcada como entrada livre');ok(tx.some(t=>/Banda Paga/.test(t)&&!/entrada livre/i.test(t)),'lista: noite paga sem marcação');
- await pg.click('#noites .noite:has-text("Banda Gratis")');await pg.waitForSelector('#tk-note');const nt=await pg.evaluate(()=>document.getElementById('tk-note').innerText);ok(/livre/.test(nt),'reserva: aviso de entrada livre ('+nt+')');
- await pg.setViewportSize({width:1280,height:900});await pg.reload();await pg.waitForSelector('#cal .cd.ev');const ct=await pg.evaluate(()=>[...document.querySelectorAll('#cal .cd.ev')].map(x=>x.innerText.replace(/\s+/g,' ')));ok(ct.some(t=>/Banda Gratis/.test(t)&&/Entrada livre/.test(t))&&ct.some(t=>/Banda Paga/.test(t)&&!/livre/.test(t)),'calendário: marcação de entrada livre');
+ ok(tx.some(t=>/Banda Gratis/.test(t)&&/sem couvert/i.test(t)),'lista: noite livre marcada como sem couvert');ok(tx.some(t=>/Banda Paga/.test(t)&&!/sem couvert/i.test(t)),'lista: noite paga sem marcação');
+ await pg.click('#noites .noite:has-text("Banda Gratis")');await pg.waitForSelector('#tk-note');const nt=await pg.evaluate(()=>document.getElementById('tk-note').innerText);ok(/sem couvert/i.test(nt),'reserva: aviso de sem couvert ('+nt+')');
+ await pg.setViewportSize({width:1280,height:900});await pg.reload();await pg.waitForSelector('#cal .cd.ev');const ct=await pg.evaluate(()=>[...document.querySelectorAll('#cal .cd.ev')].map(x=>x.innerText.replace(/\s+/g,' ')));ok(ct.some(t=>/Banda Gratis/.test(t)&&/Sem couvert/.test(t))&&ct.some(t=>/Banda Paga/.test(t)&&!/sem couvert/i.test(t)),'calendário: marcação de sem couvert');
  await br.close();console.log(out.join('\n'));process.exit(0)
 })();

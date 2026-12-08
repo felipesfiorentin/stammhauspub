@@ -67,7 +67,7 @@ function ingressoImagem_(dia, nome, prot, prog) {
   var cop = DriveApp.getFileById(modelo).makeCopy('tmp ingresso ' + prot + ' ' + waSlug_(nome)), id = cop.getId();
   try {
     var pres = SlidesApp.openById(id), s = pres.getSlides()[0], p = prog[dia] || {};
-    s.replaceAllText('{{NOME}}', nome); s.replaceAllText('{{DIA}}', p.label || ('Noite ' + dia)); s.replaceAllText('{{ATRACAO}}', p.atracao || ''); s.replaceAllText('{{PROT}}', prot); var cf = cfg_(), en = entradaInfo_(cf, p), vl = Number(en.valor); s.replaceAllText('{{VALOR}}', en.tipo === 'livre' ? 'entrada livre' : en.tipo === 'couvert' ? 'couvert R$ ' + vl.toFixed(0) + ' ou consumação R$ ' + Number(en.consumacao).toFixed(0) : 'R$ ' + vl.toFixed(2).replace('.', ',') + ' na comanda');
+    s.replaceAllText('{{NOME}}', nome); s.replaceAllText('{{DIA}}', p.label || ('Noite ' + dia)); s.replaceAllText('{{ATRACAO}}', p.atracao || ''); s.replaceAllText('{{PROT}}', prot); var cf = cfg_(), en = entradaInfo_(cf, p), vl = Number(en.valor); s.replaceAllText('{{VALOR}}', en.tipo === 'livre' ? 'sem couvert' : en.tipo === 'couvert' ? 'couvert R$ ' + vl.toFixed(0) + ' ou consumação R$ ' + Number(en.consumacao).toFixed(0) : 'R$ ' + vl.toFixed(2).replace('.', ',') + ' na comanda');
     pres.saveAndClose(); Utilities.sleep(1500);
     var th = UrlFetchApp.fetch('https://slides.googleapis.com/v1/presentations/' + id + '/pages/' + pres.getSlides()[0].getObjectId() + '/thumbnail?thumbnailProperties.thumbnailSize=LARGE&thumbnailProperties.mimeType=PNG',
       {headers: {Authorization: 'Bearer ' + ScriptApp.getOAuthToken()}});

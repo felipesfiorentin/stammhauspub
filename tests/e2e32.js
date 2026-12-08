@@ -22,6 +22,6 @@ const c0=ctx.cfg_?1:0;ok(c0===1,'cfg_ existe');
 // página Programação do site
 const {execSync}=require('child_process');execSync('rm -rf /tmp/site32 && python3 /home/claude/stammhauspub/site/build_site.py /tmp/site32 >/dev/null');
 const pg=fs.readFileSync('/tmp/site32/programacao/index.html','utf8');
-ok(/QUARTA &amp; QUINTA/.test(pg)&&/Entrada livre/.test(pg)&&/id="pcv"/.test(pg)&&/Sem couvert/.test(pg)&&/SHOW 22H/.test(pg),'página Programação traz os quadros da política de entrada');
+ok(/QUARTA &amp; QUINTA/.test(pg)&&/Sem couvert/.test(pg)&&/id="pcv"/.test(pg)&&/Sem couvert/.test(pg)&&/SHOW 22H/.test(pg),'página Programação traz os quadros da política de entrada');
 ok(/function chip\(n\)/.test(pg)&&/d\.politica/.test(pg)&&/e\.extra/.test(pg)&&/Abertura <b>18h/.test(pg),'cards mostram abertura/show, entrada e adicional opcional');
 console.log(out.join('\n'));

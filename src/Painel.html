@@ -143,8 +143,8 @@ function guarda(s){SES=s;try{s?sessionStorage.setItem('sh_ses',s):sessionStorage
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function brl(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
-function entTxt(e){e=e||{};return (e.tipo==='livre'?'Entrada livre':e.tipo==='couvert'?'Couvert artístico '+brl(e.valor).replace(',00','')+' ou consumação '+brl(e.consumacao).replace(',00',''):'Entrada '+brl(e.valor))+(e.extra?' · '+e.extra:'')}
-function entPadraoTxt(iso){var w=new Date(iso+'T12:00:00Z').getUTCDay();return w===3||w===4?'entrada livre':w===5||w===6?'couvert '+brl(S.couvert).replace(',00','')+' ou consumação '+brl(S.consumacao).replace(',00',''):brl(S.valor)}
+function entTxt(e){e=e||{};return (e.tipo==='livre'?'Sem couvert':e.tipo==='couvert'?'Couvert artístico '+brl(e.valor).replace(',00','')+' ou consumação '+brl(e.consumacao).replace(',00',''):'Entrada '+brl(e.valor))+(e.extra?' · '+e.extra:'')}
+function entPadraoTxt(iso){var w=new Date(iso+'T12:00:00Z').getUTCDay();return w===3||w===4?'sem couvert':w===5||w===6?'couvert '+brl(S.couvert).replace(',00','')+' ou consumação '+brl(S.consumacao).replace(',00',''):brl(S.valor)}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
 function run(fn,args,ok){var g=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){busy=false;toast('Falha: '+(e&&e.message||e))});g[fn].apply(g,args)}
 var IMG='https://stammhauspub.github.io/assets/cards/',LOGOD='data:image/png;base64,__LOGOD__',LOGOL='data:image/png;base64,__LOGOL__',MESES=['','JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -230,7 +230,7 @@ function renderDia(n){var ed=podeEditar();
 function zapNum(t){var d=String(t||'').replace(/\D/g,'');if(!d)return'';return d.length<=11?'55'+d:d}
 function zapTexto(nome,n,prot,pub,bon){var pn=String(nome||'').trim().split(/\s+/)[0]||'';
  return'Olá'+(pn?', '+pn:'')+'! '+(pub?'Sua reserva':'Sua presença')+' no Das Stammhaus Pub está confirmada.\n\n'
- +n.label+(n.atracao?' · '+n.atracao:'')+'\nProtocolo: '+prot+'\n'+(pub?'Reserva válida até as 20h. '+(bon?'Entrada bonificada: não há cobrança de entrada.':(n.entrada&&n.entrada.tipo==='couvert'?entTxt(n.entrada)+', a partir das 22h (início do show). Quem sair antes do show não paga couvert.':(n.entrada&&n.entrada.tipo==='livre')||Number(n.valor!=null?n.valor:S.valor)===0?'Entrada livre.':'Entrada R$ '+Number(n.valor!=null?n.valor:S.valor).toFixed(2).replace('.',',')+', paga na comanda.'))+'\n':'')
+ +n.label+(n.atracao?' · '+n.atracao:'')+'\nProtocolo: '+prot+'\n'+(pub?'Reserva válida até as 20h. '+(bon?'Entrada bonificada: não há cobrança de entrada.':(n.entrada&&n.entrada.tipo==='couvert'?entTxt(n.entrada)+', a partir das 22h (início do show). Quem sair antes do show não paga couvert.':(n.entrada&&n.entrada.tipo==='livre')||Number(n.valor!=null?n.valor:S.valor)===0?'Sem couvert.':'Entrada R$ '+Number(n.valor!=null?n.valor:S.valor).toFixed(2).replace('.',',')+', paga na comanda.'))+'\n':'')
  +'Apresente seu nome ou o protocolo na entrada.\nRua Getúlio Vargas, 839 · Canoinhas, SC\n\nO QUE É BOM RESISTE AO TEMPO.'}
 function zapBtn(nome,tel,n,prot,pub,bon){var z=zapNum(tel);if(!z)return'';return'<a class="s zap" target="_blank" rel="noopener" href="https://wa.me/'+z+'?text='+encodeURIComponent(zapTexto(nome,n,prot,pub,bon))+'">WhatsApp</a>'}
 /* ===== lista de portaria (PDF) ===== */

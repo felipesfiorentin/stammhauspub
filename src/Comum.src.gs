@@ -122,7 +122,7 @@ function tetosExcecao_() {
   } catch (e) {}
   return m;
 }
-/* Política de entrada (desde dez/2026): quarta e quinta = entrada livre; sexta e sábado (banda ao vivo, show às 22h) = couvert artístico de R$ 20 ou consumação de R$ 100,
+/* Política de entrada (desde dez/2026): quarta e quinta = sem couvert; sexta e sábado (banda ao vivo, show às 22h) = couvert artístico de R$ 20 ou consumação de R$ 100,
    e quem sair antes do show não paga couvert. Noites com valor próprio na coluna P da Programacao (evento especial) usam esse valor (0 = livre). Outros dias: valor_ingresso da Config. */
 function diaSemanaIso_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() : -1; }
 function entradaPadraoTipo_(iso) { var w = diaSemanaIso_(iso); return (w === 3 || w === 4) ? 'livre' : (w === 5 || w === 6) ? 'couvert' : 'valor'; }

@@ -20,7 +20,7 @@ function prepararReservas() {
     vals.forEach(function (r, i) { if (String(r[0]).trim() === 'max_pessoas_reserva' && /teto fixo de 2/.test(String(r[2] || ''))) { sc.getRange(i + 1, 2).setValue(8); sc.getRange(i + 1, 3).setValue('Máximo de pessoas por reserva do público (editável; de 1 a 20).'); } });
   } catch (e) {}
   [['teto_por_noite', 81, 'Teto de pessoas por noite: 74 + 10%. Lista garantida + reservas do público; ao chegar nesse número a noite aparece como LOTADA.'],
-   ['valor_ingresso', 40, 'R$ por pessoa em dias fora da regra de qua/qui/sex/sáb (ex.: evento especial sem valor próprio), pago na comanda. Qua e qui = entrada livre.'],
+   ['valor_ingresso', 40, 'R$ por pessoa em dias fora da regra de qua/qui/sex/sáb (ex.: evento especial sem valor próprio), pago na comanda. Qua e qui = sem couvert.'],
    ['couvert_artistico', 20, 'Couvert artístico por pessoa nas sextas e sábados com banda ao vivo (show às 22h). Quem sair antes do show não paga.'],
    ['consumacao_minima', 100, 'Alternativa ao couvert: consumação mínima por pessoa nas sextas e sábados.'],
    ['max_pessoas_reserva', 10, 'Máximo de pessoas por reserva do público (editável; de 1 a 20). Acima disso, o site orienta falar com a equipe pelo WhatsApp.'],

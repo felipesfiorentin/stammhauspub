@@ -126,7 +126,7 @@ function tetosExcecao_() {
   } catch (e) {}
   return m;
 }
-/* Política de entrada (desde dez/2026): quarta e quinta = entrada livre; sexta e sábado (banda ao vivo, show às 22h) = couvert artístico de R$ 20 ou consumação de R$ 100,
+/* Política de entrada (desde dez/2026): quarta e quinta = sem couvert; sexta e sábado (banda ao vivo, show às 22h) = couvert artístico de R$ 20 ou consumação de R$ 100,
    e quem sair antes do show não paga couvert. Noites com valor próprio na coluna P da Programacao (evento especial) usam esse valor (0 = livre). Outros dias: valor_ingresso da Config. */
 function diaSemanaIso_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() : -1; }
 function entradaPadraoTipo_(iso) { var w = diaSemanaIso_(iso); return (w === 3 || w === 4) ? 'livre' : (w === 5 || w === 6) ? 'couvert' : 'valor'; }
@@ -412,7 +412,7 @@ function prepararReservas() {
     vals.forEach(function (r, i) { if (String(r[0]).trim() === 'max_pessoas_reserva' && /teto fixo de 2/.test(String(r[2] || ''))) { sc.getRange(i + 1, 2).setValue(8); sc.getRange(i + 1, 3).setValue('Máximo de pessoas por reserva do público (editável; de 1 a 20).'); } });
   } catch (e) {}
   [['teto_por_noite', 81, 'Teto de pessoas por noite: 74 + 10%. Lista garantida + reservas do público; ao chegar nesse número a noite aparece como LOTADA.'],
-   ['valor_ingresso', 40, 'R$ por pessoa em dias fora da regra de qua/qui/sex/sáb (ex.: evento especial sem valor próprio), pago na comanda. Qua e qui = entrada livre.'],
+   ['valor_ingresso', 40, 'R$ por pessoa em dias fora da regra de qua/qui/sex/sáb (ex.: evento especial sem valor próprio), pago na comanda. Qua e qui = sem couvert.'],
    ['couvert_artistico', 20, 'Couvert artístico por pessoa nas sextas e sábados com banda ao vivo (show às 22h). Quem sair antes do show não paga.'],
    ['consumacao_minima', 100, 'Alternativa ao couvert: consumação mínima por pessoa nas sextas e sábados.'],
    ['max_pessoas_reserva', 10, 'Máximo de pessoas por reserva do público (editável; de 1 a 20). Acima disso, o site orienta falar com a equipe pelo WhatsApp.'],

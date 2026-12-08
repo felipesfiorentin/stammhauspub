@@ -447,7 +447,7 @@ FOTOS = sus(15937644, 'Fotos', 'As fotos da casa também ficam para depois da in
 
 PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
 <p class="lead">Música ao vivo, com vagas limitadas. Reserve a sua noite.</p></div></section>
-<section style="padding-bottom:0"><div class="wrap" id="politica"><div class="ent rv"><div class="t"><span class="ic">🎶</span><div class="dd">QUARTA &amp; QUINTA</div><div class="bg2">Entrada livre</div><div class="sm">Chegou, sentou, curtiu.</div></div><div class="t c"><span class="ic">🎸</span><div class="dd">SEXTA &amp; SÁBADO · SHOW 22H</div><div class="bg2" id="pcv">Couvert R$&nbsp;20</div><div class="sm" id="pcs">ou consuma R$&nbsp;100 por pessoa</div></div></div>
+<section style="padding-bottom:0"><div class="wrap" id="politica"><div class="ent rv"><div class="t"><span class="ic">🎶</span><div class="dd">QUARTA &amp; QUINTA</div><div class="bg2">Sem couvert</div><div class="sm">Chegou, sentou, curtiu.</div></div><div class="t c"><span class="ic">🎸</span><div class="dd">SEXTA &amp; SÁBADO · SHOW 22H</div><div class="bg2" id="pcv">Couvert R$&nbsp;20</div><div class="sm" id="pcs">ou consuma R$&nbsp;100 por pessoa</div></div></div>
 <p class="ent-note rv">Saiu antes do show começar? <b>Sem couvert.</b> Eventos especiais têm valor próprio, sempre indicado na noite.</p></div></section>
 <section><div class="wrap"><div class="days" id="prog"><p class="mut" id="progmsg">Carregando programação…</p></div>
 <div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></div></section>
@@ -456,7 +456,7 @@ PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function m0(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))}
 function hh(t){return String(t||'').replace(/^0/,'').replace(':00','h').replace(':','h')}
-function chip(n){var e=n.entrada;if(!e)return '';var x=e.extra?'<span class="ch x">'+esc(e.extra)+'</span>':'';if(e.tipo==='livre')return '<span class="ch">Entrada livre</span>'+x;if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+' / Consuma '+m0(e.consumacao)+'</span>'+x;return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'+x}
+function chip(n){var e=n.entrada;if(!e)return '';var x=e.extra?'<span class="ch x">'+esc(e.extra)+'</span>':'';if(e.tipo==='livre')return '<span class="ch">Sem couvert</span>'+x;if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+' / Consuma '+m0(e.consumacao)+'</span>'+x;return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'+x}
 fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(d){
  var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='ou consuma '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];

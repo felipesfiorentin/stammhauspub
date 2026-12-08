@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-08 — texto "Sem couvert"
+- "Entrada livre" trocado por "Sem couvert" (site, cards, reserva, painel, WhatsApp e ingresso), para não confundir com o couvert artístico.
+
 ## 2026-12-08 — adicional opcional da noite (Open Wine)
 - Programacao: nova coluna Q "adicional opcional da noite" (texto livre, até 90 caracteres, ex.: "Open Wine opcional: R$ 79,90 por pessoa"). Editável no painel (Editar programação → "Adicional opcional"). Aparece no card da noite da página Programação, no aviso de entrada da reserva e no texto de entrada do painel; não entra na receita estimada.
 - Reservas: título da tela inicial e textos sem referência à inauguração; cabeçalho do site na página de reservas. Site: página Cardápio.
