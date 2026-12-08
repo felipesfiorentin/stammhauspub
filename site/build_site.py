@@ -243,7 +243,7 @@ HOME = f'''
 
 <section><div class="wrap"><div class="center rv"><span class="eb">Em breve</span><h2>O que vem por aí</h2></div>
 <div class="tz rv">
-<a href="/cardapio/" style="{ph(5858067,900)}"><div><h3>Cardápio</h3><p>Vamos manter o suspense.</p><span class="go">Ver →</span></div></a>
+<a href="/cardapio/" style="{ph(5858067,900)}"><div><h3>Cardápio</h3><p>Petiscos, chopp e drinks da casa.</p><span class="go">Ver →</span></div></a>
 <a href="/fotos/" style="{ph(9315792,900)}"><div><h3>Fotos</h3><p>As melhores imagens da casa, em breve.</p><span class="go">Ver →</span></div></a>
 <a href="/equipe/" style="background-image:url('/assets/site/equipe-card.jpg')"><div><h3>Equipe</h3><p>Quem faz a casa acontecer.</p><span class="go">Ver →</span></div></a>
 </div></div></section>
@@ -301,7 +301,146 @@ def sus(cur_img, title, text, icon='✦'):
     return f'''<section class="sus" style="--bg:url('{PX(cur_img,1600)}')"><div class="bg"></div><div class="in rv"><div class="lock">{icon}</div>
 <h1 style="font-size:clamp(34px,5vw,56px)">{title}</h1><p class="lead">{text}</p><div class="row" style="justify-content:center;margin-top:26px"><a class="btn" href="/reservas/">Reservar minha noite</a><a class="btn o" href="/">Voltar ao início</a></div></div></section>'''
 
-CARD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inauguração. Por ora, vamos manter o suspense para surpreender a todos 😉', '🍺')
+
+MENU_DATA = [
+ ('compartilhar','Para compartilhar','🍻',[
+  ('Bruschetta Germânica','Pão colonial tostado na chapa, coberto com ragu de linguiça Blumenau, tomate fresco e parmesão maçaricado, finalizado com molho de mostarda e mel.'),
+  ('Petisco Alemão','Weisswurst grelhada na chapa e cortada em rodelas (300 g), servida com batatas (300 g) e mostarda.'),
+  ('Alcatra Dourada','Tiras de alcatra douradas na chapa (400 g), servidas com nossa maionese de alho defumada à parte.'),
+  ('Hackepeter','Carne bovina crua finamente picada e temperada (200 g), acompanhada de pão de centeio.'),
+  ('Bolinhos do Lenhador','Bolinhos de carne suína, dourados e crocantes, finalizados com mostarda e geleia de pimenta. Porção com 6 unidades.'),
+  ('Pork Bites','Tiras de lombo suíno douradas na chapa (400 g), acompanhadas do nosso Molho Stamm.'),
+  ("Fish 'n' Chips",'Iscas de peixe empanadas e crocantes (300 g), servidas com batata palito frita (250 g) e nossa maionese de alho defumada.'),
+  ('Batata Frita','Porção de batata palito dourada e crocante (400 g), acompanhada de nossa maionese de alho defumada.'),
+  ('Batata Rústica','Gomos de batata com casca, dourados e crocantes (400 g), acompanhados do nosso Molho Stamm.')]),
+ ('saladas','Saladas','🥗',[
+  ('Caesar Salad','Alface americana fresca, cubos de frango empanado, croutons crocantes e queijo parmesão ralado, finalizada com nosso molho Caesar.'),
+  ('Haussalad','Mix de folhas verdes, chucrute, picles de pepino agridoce, tomate fresco e cebola roxa, finalizada com molho de mostarda e mel.')]),
+ ('alemas','Especialidades alemãs','🥨',[
+  ('Dogue Alemão','Pão artesanal com salsicha Frankfurt grelhada, molho Currywurst e chucrute.','★'),
+  ('Jäger Schnitzel','Lombo suíno empanado em panko, dourado e crocante, coberto com molho cremoso de cogumelos (Jägersauce). Acompanha batatas rústicas e chucrute.','★'),
+  ('Kaiser Chicken','Peito de frango empanado em panko, dourado e crocante, servido com molho Blue Cheese. Acompanha batatas rústicas e chucrute.'),
+  ('Weisswurst Teller','Três salsichas Weisswurst grelhadas no char broiler, servidas com mostarda escura. Acompanha batatas rústicas e chucrute.'),
+  ('Stamm Steak','Steak de alcatra grelhado no char broiler, coberto com nosso molho cremoso de cogumelos. Acompanha batatas rústicas e chucrute.'),
+  ('Chicken Kids','Peito de frango empanado crocante, acompanhado de batata palito frita e ketchup.')]),
+ ('hamburgueres','Hambúrgueres','🍔',[
+  ('American Burger','Pão brioche, hambúrguer de 180 g grelhado no char broiler, queijo prato fatiado, tomate fresco, picles agridoce, alface americana e nosso Molho Stamm. Acompanha batatas rústicas crocantes.'),
+  ('Meister Burger','Pão brioche, hambúrguer de 180 g grelhado, queijo prato, bacon crocante, espinafre grelhado na manteiga e molho Blue Cheese. Acompanha batatas rústicas crocantes.'),
+  ('Panzer Burger','Pão brioche, hambúrguer de 180 g grelhado, queijo prato fatiado, fatias de linguiça Blumenau chapeadas, rúcula fresca, cebola caramelizada e nossa exclusiva maionese de alho defumada. Acompanha batatas rústicas crocantes.')]),
+ ('sobremesas','Sobremesas','🍫',[
+  ('Mini Churros com Doce de Leite','Mini churros crocantes, envolvidos em açúcar e canela, acompanhados de doce de leite. Porção com 12 unidades, ideal para compartilhar.'),
+  ('Brownie Floresta Negra','Brownie de chocolate meio amargo servido quente com bola de sorvete de creme, cereja e calda de morango.'),
+  ('Schnecke Split','Torta folhada caracol de coco e canela aquecida, acompanhada de sorvete de creme e calda rica de caramelo.')]),
+ ('chopp','Chopp e long necks','🍺',[
+  ('Heineken','Lager · 250 ml'),('Amstel','Lager · 350 ml'),
+  ('Long neck · Heineken','Lager'),('Long neck · Heineken Ultimate','3,5% · sem glúten'),('Long neck · Heineken Zero','Sem álcool'),
+  ('Long neck · Lagunitas IPA','American IPA · Califórnia (EUA) · 6,2%'),('Long neck · Blue Moon','Witbier · laranja valência e coentro · 5,4%')]),
+ ('classicos','Drinks clássicos','🍸',[
+  ('Caipirinha / Caipiroska','Cachaça (caipirinha) ou vodka Smirnoff (caipiroska), limão, açúcar e gelo.'),
+  ('Gin Tônica Tradicional','Gin Verve, água tônica e limão taiti.'),
+  ('Cosmopolitan','Vodka, triple sec, suco de framboesa e limão.'),
+  ('Negroni','Gin Tanqueray, Campari e Martini Rosso.'),
+  ('Boulevardier','Whisky bourbon, Campari e Martini Rosso.'),
+  ('Aperol Spritz','Aperol, espumante Salton e água com gás.'),
+  ('Mojito','Rum branco, limão, açúcar, hortelã e água com gás.'),
+  ('Moscow Mule','Vodka, suco de limão, xarope de gengibre e espuma.'),
+  ('Expresso Martini','Vodka, licor de café e café expresso.'),
+  ('Penicillin','Whisky escocês, suco de gengibre, mel e limão siciliano. Criado por Sam Ross, em Nova York (2005).')]),
+ ('autorais','Drinks autorais','🥃',[
+  ('Água Verde','Vodka, vermute seco Martini, xarope de maçã verde e limão siciliano.'),
+  ('Hamrys (clarificado)','Gim, Cynar, limão siciliano, suco de framboesa e iogurte grego.'),
+  ('Banzeiro','Cachaça de amburana, limão taiti, xarope simples, vinho tinto e espuma de gengibre.'),
+  ('Lumberjack Lemonade','Whisky bourbon, suco de limão e de laranja, triple sec e água com gás.'),
+  ('Ouro Verde','Steinhäger, erva-mate, triple sec, limão taiti e suco de abacaxi.'),
+  ('Imbuia','Vermute rosso, vermute seco, triple sec e laranja.'),
+  ('Maria Fumaça','Rum branco, limão taiti, xarope de morango, carvão vegetal e espuma de gengibre.'),
+  ('Contestado','Whisky escocês, Licor 43, polpa de maracujá e limão siciliano.'),
+  ('Capelas','Steinhäger, flor de sabugueiro, vermute bianco e limão siciliano.')]),
+ ('combos','Combos de garrafa','🍾',[
+  ('Red Label + 5 energéticos','Johnnie Walker Red Label 1 L · 5 energéticos Monster'),
+  ("Jack Daniel's + 5 Monster","Jack Daniel's Old No. 7 1 L · 5 Monster"),
+  ('Absolut + 5 energéticos','Absolut 1 L · 5 energéticos Monster'),
+  ('Bombay + 5 tônicas','Gin Bombay Sapphire · 5 águas tônicas'),
+  ('Black Label + 5 energéticos','Johnnie Walker Black Label 1 L · 5 energéticos Monster'),
+  ('Smirnoff + 5 energéticos','Smirnoff 1 L · 5 energéticos ou Citrus'),
+  ('Verve + 5 tônicas','Gin Verve · 5 águas tônicas'),
+  ('Jägermeister + 5 Monster','Jägermeister 700 ml · 5 Monster'),
+  ('Grey Goose + 5 energéticos','Grey Goose · 5 energéticos Monster')]),
+]
+MENU_LISTS = [
+ ('destilados','Destilados e licores','🥂','Dose de 50 ml',[
+  ('Bourbon & Tennessee · EUA',['Jim Beam White · bourbon · Kentucky',"Jack Daniel's Old No. 7 · Tennessee whiskey","Jack Daniel's Flavors · linha aromatizada"]),
+  ('Scotch blended · Escócia',['Cutty Sark','Johnnie Walker Red Label','Johnnie Walker Black Label','Chivas Regal · 12 anos']),
+  ('Scotch single malt · Escócia',['Glenfiddich · Speyside','Singleton · 12 anos']),
+  ('Vodka',['Smirnoff · triplamente destilada','Absolut · Suécia','Grey Goose · França']),
+  ('Gin',['Verve · Brasil','Bombay Sapphire · London dry · Inglaterra']),
+  ('Alemanha',['Jägermeister · licor de ervas','Steinhäger · destilado de zimbro']),
+  ('Vermute · Itália',['Martini Rosso','Martini Bianco']),
+  ('Aperitivos · Itália',['Aperol · 11% vol.','Campari · 24% vol.']),
+  ('Rum · Porto Rico',['Bacardi Gold','Bacardi Silver']),
+  ('Licores',['Licor 43 · Espanha'])]),
+ ('vinhos','Vinhos e espumantes','🍷','Garrafa de 750 ml',[
+  ('Tintos',['3 Medalhas Cabernet Sauvignon · Chile','3 Medalhas Merlot · Chile','Arrivo 31 Syrah · Chile','Cordero con Piel de Lobo · Malbec · Mendoza','Pata Negra · Espanha','Promessa Merlot','Promessa Carmenere','Luigi Bosca Cabernet Sauvignon · Mendoza','DV Catena Malbec-Malbec · Mendoza']),
+  ('Rosés',['Arrivo 31 Rosé · Chile','Rosé Seco Miolo Seleção · Brasil','Freixenet Rosé · Espanha']),
+  ('Brancos',['3 Medalhas Sauvignon Blanc · Chile','Arrivo 31 Chardonnay · Chile','Arrivo 31 Sauvignon Blanc · Chile','Miolo Seleção Chardonnay/Riesling · Brasil','Freixenet Sauvignon Blanc · Espanha']),
+  ('Espumantes',['Chandon Brut Réserve','Terra Nova Demi-Sec','Veuve Clicquot · Champagne · França'])]),
+ ('semalcool','Sem álcool','🧃','',[
+  ('Drinks sem álcool',['Ginger Mule · limão taiti, xarope simples, suco de gengibre, água com gás e espuma cítrica','Mojito Virgem · limão, xarope de mel, folhas de hortelã e água com gás','Franjá · suco de framboesa, limão siciliano, xarope simples, maracujá fruta e água tônica','Soda Italiana · limão taiti, xarope de sabor, água com gás e espuma cítrica']),
+  ('Bebidas',['Coca-Cola','Coca-Cola Zero','Fys Guaraná','Fys Limão','Fys Laranja','Fys Tônica','Água sem gás','Água com gás','Suco de laranja (copo)','Energético Monster','Fichas para o Fliperama'])]),
+]
+
+def build_menu():
+    from html import escape as e
+    chips = ''.join(f'<a href="#{k}">{i} {e(t)}</a>' for k,t,i,_ in MENU_DATA) + ''.join(f'<a href="#{k}">{i} {e(t)}</a>' for k,t,i,_,_ in MENU_LISTS)
+    out = [f'''<section class="pagehero" style="--bg:url('{PX(5530258,1600)}')"><div class="wrap"><span class="eb">Honre suas raízes</span><h1>Cardápio</h1>
+<p class="lead">Do petisco ao drink autoral, feito para dividir à mesa e esticar a noite.</p></div></section>
+<div class="mnav"><div class="wrap"><div class="mchips">{chips}</div></div></div>
+<section style="padding-top:34px"><div class="wrap mwrap">''']
+    n = 0
+    for k,t,i,items in MENU_DATA:
+        out.append(f'<div class="mcat rv" id="{k}"><h2><span>{i}</span> {e(t)}</h2><div class="mgrid">')
+        for it in items:
+            n += 1; star = f'<em class="star" title="Especialidade da casa">{it[2]}</em>' if len(it) > 2 else ''
+            out.append(f'<div class="mi"><div class="mh"><b class="mn">{n:02d}</b><h3>{e(it[0])}</h3>{star}</div><p>{e(it[1])}</p></div>')
+        out.append('</div></div>')
+    for k,t,i,sub,groups in MENU_LISTS:
+        out.append(f'<div class="mcat rv" id="{k}"><h2><span>{i}</span> {e(t)}</h2>' + (f'<p class="msub">{e(sub)}</p>' if sub else '') + '<div class="mgrid">')
+        for g, names in groups:
+            lis = ''
+            for x in names:
+                n += 1; lis += f'<li><b class="mn">{n:02d}</b><span>{e(x)}</span></li>'
+            out.append(f'<div class="mi ml"><h3>{e(g)}</h3><ul>{lis}</ul></div>')
+        out.append('</div></div>')
+    out.append('''<p class="mfoot">★ Especialidade da casa · Taxa de serviço opcional de 10% sobre o consumo.</p>
+<div class="center" style="margin-top:30px"><div class="row" style="justify-content:center"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></div></section>''')
+    return '\n'.join(out), n
+
+MENU, MENU_N = build_menu()
+MENU_CSS = """
+.mnav{position:sticky;top:64px;z-index:20;background:rgba(11,34,23,.96);border-bottom:1px solid rgba(180,126,0,.35);backdrop-filter:blur(6px)}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}
+.mchips a{white-space:nowrap;text-decoration:none;color:var(--off);font:700 13px/1 Inter,sans-serif;padding:9px 14px;border:1px solid rgba(180,126,0,.5);border-radius:999px;transition:.2s}
+.mchips a:hover{background:var(--ouro);color:#11251b}
+.mcat{margin-bottom:54px;scroll-margin-top:130px}
+.mcat h2{font-size:clamp(26px,3.6vw,36px);color:var(--ouro2);margin-bottom:6px;display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(180,126,0,.4)}
+.mcat h2 span{font-size:.9em}
+.msub{margin:10px 0 0;opacity:.75;font-style:italic}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 22px;margin-top:20px}
+.mi{background:rgba(7,28,18,.55);border:1px solid rgba(180,126,0,.28);border-radius:12px;padding:16px 18px;transition:transform .2s,border-color .2s}
+.mi:hover{transform:translateY(-3px);border-color:rgba(217,166,46,.7)}
+.mi h3{font:700 19px/1.2 'Playfair Display',Georgia,serif;color:var(--off);margin:0}
+.mi p{margin:8px 0 0;font-size:15px;opacity:.85;line-height:1.5}
+.mh{display:flex;align-items:baseline;gap:10px}
+.mn{font:800 12px/1 Inter,sans-serif;color:var(--ouro2);letter-spacing:.08em;min-width:22px}
+.star{font-style:normal;color:var(--ouro2);margin-left:auto}
+.ml h3{color:var(--ouro2);font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-family:Inter,sans-serif;font-weight:800;margin-bottom:10px}
+.ml ul{list-style:none;margin:0;padding:0}.ml li{display:flex;gap:10px;padding:6px 0;border-top:1px solid rgba(234,231,218,.08);font-size:15px;line-height:1.4}
+.mfoot{text-align:center;opacity:.8;font-size:14.5px;margin-top:6px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}.mnav{top:56px}}
+"""
+
+
+CARD_OLD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inauguração. Por ora, vamos manter o suspense para surpreender a todos 😉', '🍺')
 FOTOS = sus(15937644, 'Fotos', 'As fotos da casa também ficam para depois da inauguração. Estamos preparando as melhores imagens e, por ora, mantemos o suspense 😉', '✦')
 
 
@@ -326,7 +465,7 @@ fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 
 os.makedirs(OUT + '/assets/site', exist_ok=True)
-open(OUT + '/assets/site/site.css', 'w').write(CSS)
+open(OUT + '/assets/site/site.css', 'w').write(CSS + MENU_CSS)
 open(OUT + '/assets/site/site.js', 'w').write(JS)
 for f in os.listdir(os.path.join(HERE, 'img')):
     shutil.copy(os.path.join(HERE, 'img', f), OUT + '/assets/site/' + f)
@@ -335,7 +474,7 @@ pages = {
  'historia/index.html': page('historia', 'História · Das Stammhaus Pub', 'A história do casarão, da cidade e dos fundadores do Das Stammhaus Pub, em Canoinhas-SC.', HIST),
  'programacao/index.html': page('programacao', 'Programação · Das Stammhaus Pub', 'Programação da Semana de Inauguração do Das Stammhaus Pub, em Canoinhas-SC.', PROG),
  'equipe/index.html': page('equipe', 'Equipe · Das Stammhaus Pub', 'Equipe do Das Stammhaus Pub: em construção.', EQ),
- 'cardapio/index.html': page('cardapio', 'Cardápio · Das Stammhaus Pub', 'O cardápio do Das Stammhaus Pub será revelado depois da inauguração.', CARD),
+ 'cardapio/index.html': page('cardapio', 'Cardápio · Das Stammhaus Pub', 'Cardápio do Das Stammhaus Pub: petiscos para compartilhar, especialidades alemãs, hambúrgueres, chopp, drinks clássicos e autorais, vinhos e destilados.', MENU),
  'fotos/index.html': page('fotos', 'Fotos · Das Stammhaus Pub', 'As fotos do Das Stammhaus Pub serão reveladas depois da inauguração.', FOTOS),
 }
 for p, h in pages.items():
