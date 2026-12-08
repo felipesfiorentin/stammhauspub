@@ -223,7 +223,10 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function brl(v){return Number(v).toFixed(2).replace('.',',')}
   function vOf(n){return n&&n.valor!=null&&n.valor!==''?Number(n.valor):Number(INFO.valor)}   // 0 = grátis
-  function vtxt(n){return vOf(n)===0?'Grátis':'R$ '+brl(vOf(n))}
+  function eOf(n){var e=n&&n.entrada;if(e&&e.tipo)return e;var v=vOf(n);return{tipo:v===0?'livre':'valor',valor:v}}
+  function money(v){return 'R$ '+brl(v).replace(',00','')}
+  function vtxt(n){var e=eOf(n);return e.tipo==='livre'?'Livre':e.tipo==='couvert'?'Couvert '+money(e.valor):money(e.valor)}
+  function entNote(n){var e=eOf(n);return e.tipo==='livre'?'Entrada <b>livre</b> nesta noite.':e.tipo==='couvert'?'<b>Couvert artístico de '+money(e.valor)+'</b> ou consumação de '+money(e.consumacao)+' por pessoa. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.':'Entrada de '+money(e.valor)+' por pessoa, acertada junto à comanda na noite.'}
   function busy(b,on,txt){b.disabled=on;if(on){if(txt){b.dataset.t=b.textContent;b.textContent=txt}}else if(b.dataset.t){b.textContent=b.dataset.t;delete b.dataset.t}}
   function falha(el,e,ctx){
     var i=(e&&e.codigo)?e:{codigo:'C01',titulo:TIPOS_C.C01,funcao:ctx,detalhe:String(e&&e.message||e||'')};
@@ -259,7 +262,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     for(var d=new Date(ini.getTime());d<=ult;d=new Date(d.getTime()+864e5)){
       var s=isoS(d),n=by[s],fora=d<h0||d>fim,mes=(d.getUTCDate()===1||d.getTime()===ini.getTime())?'<i>'+MESES[d.getUTCMonth()+1].toUpperCase()+'</i>':'';
       if(n&&!fora){var v=statusN(n);
-        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(vOf(n)===0?' · Entrada grátis':'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
+        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Entrada livre':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
       else h+='<div class="cd'+(fora?' out':'')+'"><span class="dn">'+d.getUTCDate()+mes+'</span></div>'}
     C.innerHTML=h+'</div>';
     [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){abrir(by[b.getAttribute('data-i')])}})}
@@ -319,7 +322,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 
   /* ---- FORMULÁRIO ---- */
   function abrir(n){
-    N=n;QTD=1;ANDAR='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=Number(vOf(n))===0?'Entrada <b>gratuita</b> nesta noite.':'Entrada de R$ '+brl(vOf(n))+' por pessoa, acertada junto à comanda na noite.';$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
+    N=n;QTD=1;ANDAR='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
     $('pessoas').innerHTML='';pessoas(true);ticket();carregaArtes(n);ir('s-form')}
   function qtdInput(box,mx,get,set){
     var el=box.querySelector('input');

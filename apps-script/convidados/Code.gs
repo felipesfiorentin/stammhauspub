@@ -89,7 +89,9 @@ function cfg_() {
   return {
     capacidade: Number(o.capacidade_por_noite) || 74,
     teto: Number(o.teto_por_noite) || 81,               // 74 + 10% de overbooking
-    valor: Number(o.valor_ingresso) || 40,               // R$ por pessoa (público geral), pago na quitação da comanda
+    valor: Number(o.valor_ingresso) || 40,               // R$ por pessoa em dias fora da regra (ex.: evento especial sem valor próprio), pago na quitação da comanda
+    couvert: (o.couvert_artistico === '' || o.couvert_artistico == null || !isFinite(Number(o.couvert_artistico)) || Number(o.couvert_artistico) < 0) ? 20 : Number(o.couvert_artistico),   // couvert artístico de sexta e sábado (R$ por pessoa)
+    consumacao: (o.consumacao_minima === '' || o.consumacao_minima == null || !isFinite(Number(o.consumacao_minima)) || Number(o.consumacao_minima) < 0) ? 100 : Number(o.consumacao_minima),   // alternativa ao couvert: consumação mínima por pessoa (R$)
     maxPessoas: Math.max(1, Math.min(Math.floor(Number(o.max_pessoas_reserva)) || 10, 20)),   // hiperparâmetro (aba Config): pessoas por reserva do público; padrão 10, limite de segurança 20
     reservaAte: String(o.reserva_valida_ate || '20h').trim(),
     confirmarAte: String(o.confirmar_ate || '14h').trim(),   // prazo pedido no lembrete de confirmação (meio-dia do dia do evento)
@@ -106,8 +108,8 @@ function cfg_() {
 /* Lotação manual por noite: Programacao, coluna L ("lotação desta noite"). Vazio = usa teto_por_noite da Config. */
 var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
-/* padrão do show: quarta e quinta 20:30; sexta e sábado 21:30 (outros dias: sem padrão) */
-function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '21:30' : ''; }
+/* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
+function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
 function showNorm_(v) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(v == null ? '' : v)); if (!m) return ''; var h = +m[1], mi = m[2] ? +m[2] : 0; return h > 23 || mi > 59 ? '' : ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2); }   // 13 = refeição (SIM/vazio), 14 = situação (ABERTO/FECHADO/vazio = padrão pelo dia da semana)
 /* padrão da casa: domingo, segunda e terça fechados; uma linha com atração ou com situação ABERTO é exceção */
 function padraoFechado_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return false; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return w === 0 || w === 1 || w === 2; }
@@ -124,8 +126,21 @@ function tetosExcecao_() {
   } catch (e) {}
   return m;
 }
-/* valor da entrada de uma noite: o da coluna P da Programacao; vazio = valor_ingresso da Config (padrão 40) */
-function valorDe_(cfg, p) { return (p && p.valorCustom !== '' && p.valorCustom != null) ? p.valorCustom : cfg.valor; }   // 0 = grátis
+/* Política de entrada (desde dez/2026): quarta e quinta = entrada livre; sexta e sábado (banda ao vivo, show às 22h) = couvert artístico de R$ 20 ou consumação de R$ 100,
+   e quem sair antes do show não paga couvert. Noites com valor próprio na coluna P da Programacao (evento especial) usam esse valor (0 = livre). Outros dias: valor_ingresso da Config. */
+function diaSemanaIso_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() : -1; }
+function entradaPadraoTipo_(iso) { var w = diaSemanaIso_(iso); return (w === 3 || w === 4) ? 'livre' : (w === 5 || w === 6) ? 'couvert' : 'valor'; }
+function valorDe_(cfg, p) {
+  if (p && p.valorCustom !== '' && p.valorCustom != null) return p.valorCustom;   // exceção definida na programação (0 = livre)
+  var t = entradaPadraoTipo_(p && p.iso); return t === 'livre' ? 0 : t === 'couvert' ? cfg.couvert : cfg.valor;
+}
+function entradaInfo_(cfg, p) {
+  var custom = !!(p && p.valorCustom !== '' && p.valorCustom != null), v = valorDe_(cfg, p), t = custom ? (v === 0 ? 'livre' : 'valor') : entradaPadraoTipo_(p && p.iso);
+  if (t === 'couvert' && !(v > 0)) t = 'livre';
+  var o = {tipo: t, valor: v, custom: custom};
+  if (t === 'couvert') o.consumacao = cfg.consumacao;
+  return o;
+}
 function tetoDe_(cfg, dia) { return (cfg.tetos && cfg.tetos[dia]) || cfg.teto; }
 
 /* ---------- leituras usadas na contagem de lotação (sem nomes de convidados) ---------- */
@@ -396,7 +411,9 @@ function prepararReservas() {
     vals.forEach(function (r, i) { if (String(r[0]).trim() === 'max_pessoas_reserva' && /teto fixo de 2/.test(String(r[2] || ''))) { sc.getRange(i + 1, 2).setValue(8); sc.getRange(i + 1, 3).setValue('Máximo de pessoas por reserva do público (editável; de 1 a 20).'); } });
   } catch (e) {}
   [['teto_por_noite', 81, 'Teto de pessoas por noite: 74 + 10%. Lista garantida + reservas do público; ao chegar nesse número a noite aparece como LOTADA.'],
-   ['valor_ingresso', 40, 'R$ por pessoa (público geral), pago junto à quitação da comanda na noite.'],
+   ['valor_ingresso', 40, 'R$ por pessoa em dias fora da regra de qua/qui/sex/sáb (ex.: evento especial sem valor próprio), pago na comanda. Qua e qui = entrada livre.'],
+   ['couvert_artistico', 20, 'Couvert artístico por pessoa nas sextas e sábados com banda ao vivo (show às 22h). Quem sair antes do show não paga.'],
+   ['consumacao_minima', 100, 'Alternativa ao couvert: consumação mínima por pessoa nas sextas e sábados.'],
    ['max_pessoas_reserva', 10, 'Máximo de pessoas por reserva do público (editável; de 1 a 20). Acima disso, o site orienta falar com a equipe pelo WhatsApp.'],
    ['confirmar_ate', '14h', 'Horário-limite do lembrete de confirmação por WhatsApp, no dia do evento: convites sem resposta até esse horário são considerados desistência (só texto da mensagem).'],
    ['reserva_antecedencia_dias', 30, 'Reservas do público abertas para os próximos N dias (a programação além disso aparece só para consulta).'],
@@ -544,10 +561,10 @@ function atividade_(resv) {
 }
 
 /* ===== contratação das atrações (uso interno) — Programacao, colunas G a K ===== */
-var VAL_CAB = 'valor da entrada (R$; vazio = padrão 40)', TETO_CAB = 'lotação desta noite (exceção ao teto padrão)', REF_CAB = 'refeição da equipe (SIM/vazio)', SHOW_CAB = 'horário do show (HH:MM; vazio = padrão: qua/qui 20:30, sex/sáb 21:30)', SIT_CAB = 'situação (ABERTO/FECHADO; vazio = padrão: dom/seg/ter fechados)';
+var VAL_CAB = 'valor da entrada (R$; vazio = regra da casa: qua/qui livre, sex/sáb couvert R$ 20; 0 = livre)', TETO_CAB = 'lotação desta noite (exceção ao teto padrão)', REF_CAB = 'refeição da equipe (SIM/vazio)', SHOW_CAB = 'horário do show (HH:MM; vazio = padrão: qua/qui 20:30, sex/sáb 21:30)', SIT_CAB = 'situação (ABERTO/FECHADO; vazio = padrão: dom/seg/ter fechados)';
 function progColunas_(sh) {   // garante colunas 12–14 e cabeçalhos da aba Programacao
   try { if (sh.getMaxColumns() < PROG_COL_VAL) sh.insertColumnsAfter(sh.getMaxColumns(), PROG_COL_VAL - sh.getMaxColumns());
-    [[PROG_COL_TETO, TETO_CAB], [PROG_COL_REF, REF_CAB], [PROG_COL_SIT, SIT_CAB], [PROG_COL_SHOW, SHOW_CAB], [PROG_COL_VAL, VAL_CAB]].forEach(function (c) { if (!String(sh.getRange(1, c[0]).getValue() || '')) sh.getRange(1, c[0]).setValue(c[1]); }); } catch (e) {}
+    [[PROG_COL_TETO, TETO_CAB], [PROG_COL_REF, REF_CAB], [PROG_COL_SIT, SIT_CAB], [PROG_COL_SHOW, SHOW_CAB], [PROG_COL_VAL, VAL_CAB]].forEach(function (c) { var h0 = String(sh.getRange(1, c[0]).getValue() || ''); if (!h0 || (c[0] === PROG_COL_VAL && h0.indexOf('padrão 40') >= 0)) sh.getRange(1, c[0]).setValue(c[1]); }); } catch (e) {}
 }
 var CONTRATO_CAB = ['cachê (R$)', 'nº de integrantes', 'consumação por integrante (R$)', 'estadia (R$)', 'transporte (R$)'];
 function gNum_(v) {
@@ -574,7 +591,7 @@ function estadoGestao_(a) {
   var noites = ordemDias_(prog).map(function (d) {
     var c = contagem_(d, cfg, [], [], resv);
     if (a.gestao) c.contrato = contr[d] || {cache: '', integrantes: '', consumacao: '', estadia: '', transporte: ''};
-    if (c.contrato) c.contrato.refeicao = prog[d].refeicao; c.aberto = prog[d].aberto; c.show = prog[d].show; c.showPadrao = prog[d].showPadrao; c.showCustom = prog[d].showCustom; c.valor = valorDe_(cfg, prog[d]); c.valorCustom = prog[d].valorCustom; c.label = prog[d].label; c.iso = prog[d].iso; c.atracao = prog[d].atracao; c.estilo = prog[d].estilo; c.pub = prog[d].pub; c.receita = c.pagantes * c.valor;
+    if (c.contrato) c.contrato.refeicao = prog[d].refeicao; c.aberto = prog[d].aberto; c.show = prog[d].show; c.showPadrao = prog[d].showPadrao; c.showCustom = prog[d].showCustom; c.valor = valorDe_(cfg, prog[d]); c.entrada = entradaInfo_(cfg, prog[d]); c.valorCustom = prog[d].valorCustom; c.label = prog[d].label; c.iso = prog[d].iso; c.atracao = prog[d].atracao; c.estilo = prog[d].estilo; c.pub = prog[d].pub; c.receita = c.pagantes * c.valor;
     return c;
   });
   var gr = {}, ordem = [];
@@ -599,7 +616,7 @@ function estadoGestao_(a) {
       .filter(function (x) { return x.status !== 'ENVIADO' && x.status !== 'CANCELADO'; }).slice(-30).forEach(function (x) { wh.push(x); });
   }
   return {ok: true, hoje: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), perfil: a.gestao ? 'GESTAO' : 'CONSULTA', atividade: atividade_(resv), whats: {ativo: cfg.waAtivo, contagem: cw, pendencias: wh}, quem: a.nome, geradoEm: Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm:ss'), teto: cfg.teto, capacidade: cfg.capacidade,
-          valor: cfg.valor, maxPessoas: cfg.maxPessoas, confirmarAte: cfg.confirmarAte, noites: noites,
+          valor: cfg.valor, couvert: cfg.couvert, consumacao: cfg.consumacao, maxPessoas: cfg.maxPessoas, confirmarAte: cfg.confirmarAte, noites: noites,
           reservas: ordem.map(function (p) { return gr[p]; }), auditoria: aud, legado: a.gestao ? gLegadoEstado_() : null};
 }
 

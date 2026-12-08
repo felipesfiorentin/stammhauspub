@@ -13,11 +13,11 @@ function ss_() {
 /* programação pública (lida pelo site institucional): só dados já públicos, vindos da aba Programacao gerida pela equipe */
 function programacaoPublica_() {
   var ch = cacheGet_('prog_v2'); if (ch) return ch;
-  var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
-  var lim = isoMais_(hoje, cfg_().reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
+  var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), cfgP = cfg_();
+  var lim = isoMais_(hoje, cfgP.reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
   var out = {ok: true, noites: ordemDias_(prog).filter(function (d) { return prog[d].iso && prog[d].iso >= hoje && prog[d].iso <= lim && prog[d].aberto; }).map(function (d) {
-    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show};
-  })};
+    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
+  }), politica: {couvert: cfgP.couvert, consumacao: cfgP.consumacao}};
   cachePut_('prog_v2', out, 60); return out;
 }
 
@@ -38,7 +38,7 @@ function normNome_(s) {
 }
 
 function pubInfo_(cfg) {
-  return {valor: cfg.valor, ate: cfg.reservaAte, max: cfg.maxPessoas, whatsapp: cfg.whatsapp, dias: cfg.reservaDias};
+  return {valor: cfg.valor, couvert: cfg.couvert, consumacao: cfg.consumacao, ate: cfg.reservaAte, max: cfg.maxPessoas, whatsapp: cfg.whatsapp, dias: cfg.reservaDias};
 }
 
 /* Noites, com situação (Disponível/Lotado). Não expõe contagens: só "vagas" até o máximo por reserva. */
@@ -56,7 +56,7 @@ function dados_() {
   var conv = dias.length ? convLeve_() : [], confs = dias.length ? confs_() : [], resv = dias.length ? reservas_() : [];
   var noites = dias.map(function (d) {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
-    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, valor: valorDe_(cfg, p), reservavel: true, lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
+    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
   var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg)};
   cachePut_('dados_v2', out, 25); return out;
@@ -86,7 +86,7 @@ function validarReserva_(p, cfg, prog, off) {
 
 function resumoRes_(prot, dia, prog, pessoas, cfg, andar) {
   var p = prog[dia] || {};
-  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), ate: cfg.reservaAte, andar: andar || ''};
+  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: cfg.reservaAte, andar: andar || ''};
 }
 
 function reservar_(p) {

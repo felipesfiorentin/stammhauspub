@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 2026-12-07 — nova política de entrada
+- Quarta e quinta: entrada livre. Sexta e sábado com banda ao vivo: couvert artístico de R$ 20 ou consumação de R$ 100 por pessoa; show pontualmente às 22h (novo horário padrão de sex/sáb); quem sair antes do show não paga couvert. Noite com valor próprio na coluna P da Programacao (evento especial) usa esse valor (0 = livre). Outros dias: `valor_ingresso` da Config.
+- Config: novas chaves `couvert_artistico` (20) e `consumacao_minima` (100), editáveis na planilha; a regra vale sem precisar preencher a Programacao.
+- Site: página Programação com o bloco "Como funciona a entrada" e a entrada de cada noite; cards/tickets e calendário das reservas mostram "Livre" ou "Couvert R$ 20"; aviso na reserva e texto do ingresso/WhatsApp seguem a regra. Painel: placeholder do valor da noite mostra a regra da casa, linha "Entrada" na noite, texto do WhatsApp atualizado.
+- Testes: e2e32 (política), e2e27/e2e28 ajustados; e2e9 (convites por WhatsApp) arquivado.
+
+
 ## 2026-11-25 — operação só com reservas
 - Fim da lista de convidados: a lotação, o painel, a lista de portaria e os relatórios vêm só da aba Reservas. Removidos a página de convidados (/convidados/ redireciona para /reservas/), busca de nomes, sincronização da lista, convites/lembretes por WhatsApp e métricas de acesso do convite.
 - Legado: `Legado.src.gs` migra os convites da inauguração para Reservas (protocolo G###, coluna N "origem" = legado · …): confirmado → uma linha por pessoa (titular e acompanhante, status Confirmado); sem resposta/recusa → status Cancelado. Idempotente, roda sozinha no gatilho de 5 min, com conferência de pessoas. Cartão "Legado dos convites" no painel e botão "Apagar abas Convidados e Confirmacoes" (só se a conferência bater; guarda antes uma cópia em abas ocultas, sem exigir novo acesso ao Drive). Legado não aparece na consulta do público nem trava celular em reservas novas.

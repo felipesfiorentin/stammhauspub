@@ -284,18 +284,21 @@ CARD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inaug
 FOTOS = sus(15937644, 'Fotos', 'As fotos da casa também ficam para depois da inauguração. Estamos preparando as melhores imagens e, por ora, mantemos o suspense 😉', '✦')
 
 
-PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Semana de Inauguração</span><h1>Programação</h1>
+PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
 <p class="lead">Música ao vivo, com vagas limitadas. Reserve a sua noite.</p></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="card" id="politica" style="max-width:860px;margin:0 auto"><span class="n">ENTRADA</span><h3>Como funciona a entrada</h3><ul style="margin:.6em 0 0 1.1em;line-height:1.7"><li><b>Quarta e quinta:</b> entrada livre.</li><li><b>Sexta e sábado, com banda ao vivo:</b> <span id="pcv">couvert artístico de R$ 20 ou consumação de R$ 100 por pessoa</span>. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.</li><li><b>Eventos especiais:</b> podem ter valor próprio, informado na própria noite.</li></ul></div></div></section>
 <section><div class="wrap"><div class="days" id="prog"><p class="mut" id="progmsg">Carregando programação…</p></div>
 <div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></div></section>
 <script>
 (function(){var el=document.getElementById('prog'),msg=document.getElementById('progmsg');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m0(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))}
+function ent(n){var e=n.entrada;if(!e)return '';var h=n.show?'Show '+String(n.show).replace(/^0/,'').replace(':00','h').replace(':','h')+' · ':'';return h+(e.tipo==='livre'?'Entrada livre':e.tipo==='couvert'?'Couvert '+m0(e.valor)+' ou consumação '+m0(e.consumacao):'Entrada '+m0(e.valor))}
 fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(d){
- var L=(d&&d.noites)||[];if(!L.length){msg.textContent='Programação em breve.';return}
+ var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='couvert artístico de '+m0(P.couvert)+' ou consumação de '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  el.innerHTML=L.map(function(n){var p=String(n.iso||'').split('-'),sem=String(n.label||'').split(',')[0].replace('-feira',''),a=String(n.atracao||'').split(' \u00b7 ');
-  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a">'+esc(a[0]||'A confirmar')+'</div><div class="s">'+esc(a.slice(1).join(' \u00b7 '))+'</div></div>'}).join('')
+  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a">'+esc(a[0]||'A confirmar')+'</div><div class="s">'+esc(a.slice(1).join(' \u00b7 '))+'</div><div class="s" style="margin-top:6px;color:var(--ouro2)">'+esc(ent(n))+'</div></div>'}).join('')
 }).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 

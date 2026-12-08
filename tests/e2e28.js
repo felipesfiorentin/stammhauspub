@@ -51,8 +51,8 @@ const R=x=>JSON.parse(JSON.stringify(x));
  w.guest.gDiaSalvar(K,'2026-11-28','Banda Paga','Rock',true,{cache:'',integrantes:'',consumacao:'',estadia:'',transporte:'',aberto:true,valor:'35,5'});
  let pg=await pagina(w.pub,'/tmp/out/publico/Index.html');await pg.setViewportSize({width:390,height:800});await pg.reload();await pg.waitForSelector('#noites .noite');
  const tx=await pg.evaluate(()=>[...document.querySelectorAll('#noites .noite')].map(x=>x.innerText.replace(/\s+/g,' ')));console.log(tx.filter(t=>/Banda (Gratis|Paga)/.test(t)).join('\n'));
- ok(tx.some(t=>/Banda Gratis/.test(t)&&/entrada gr[aá]tis/i.test(t)),'lista: noite grátis marcada como entrada grátis');ok(tx.some(t=>/Banda Paga/.test(t)&&!/gr[aá]tis/i.test(t)),'lista: noite paga sem marcação');
- await pg.click('#noites .noite:has-text("Banda Gratis")');await pg.waitForSelector('#tk-note');const nt=await pg.evaluate(()=>document.getElementById('tk-note').innerText);ok(/gratuita/.test(nt),'reserva: aviso de entrada gratuita ('+nt+')');
- await pg.setViewportSize({width:1280,height:900});await pg.reload();await pg.waitForSelector('#cal .cd.ev');const ct=await pg.evaluate(()=>[...document.querySelectorAll('#cal .cd.ev')].map(x=>x.innerText.replace(/\s+/g,' ')));ok(ct.some(t=>/Banda Gratis/.test(t)&&/Entrada grátis/.test(t))&&ct.some(t=>/Banda Paga/.test(t)&&!/grátis/.test(t)),'calendário: marcação de entrada grátis');
+ ok(tx.some(t=>/Banda Gratis/.test(t)&&/entrada livre/i.test(t)),'lista: noite livre marcada como entrada livre');ok(tx.some(t=>/Banda Paga/.test(t)&&!/entrada livre/i.test(t)),'lista: noite paga sem marcação');
+ await pg.click('#noites .noite:has-text("Banda Gratis")');await pg.waitForSelector('#tk-note');const nt=await pg.evaluate(()=>document.getElementById('tk-note').innerText);ok(/livre/.test(nt),'reserva: aviso de entrada livre ('+nt+')');
+ await pg.setViewportSize({width:1280,height:900});await pg.reload();await pg.waitForSelector('#cal .cd.ev');const ct=await pg.evaluate(()=>[...document.querySelectorAll('#cal .cd.ev')].map(x=>x.innerText.replace(/\s+/g,' ')));ok(ct.some(t=>/Banda Gratis/.test(t)&&/Entrada livre/.test(t))&&ct.some(t=>/Banda Paga/.test(t)&&!/livre/.test(t)),'calendário: marcação de entrada livre');
  await br.close();console.log(out.join('\n'));process.exit(0)
 })();
