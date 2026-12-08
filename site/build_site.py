@@ -107,12 +107,14 @@ section{padding:90px 0}
 .ent-note b{color:var(--ouro2)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 @media(max-width:620px){.ent{grid-template-columns:1fr}}
-.day .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.day .a em{font:800 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a5400;white-space:nowrap;font-style:normal}
-.day .s{padding:0 20px 8px}
-.day .ch{display:block;margin:6px 20px 20px;padding:9px 12px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.04em;text-align:center;background:#0D5B1D;color:#fff}
-.day .ch.c{background:#7c2a0b;color:#fff}
-.day .ch.v{background:#471600;color:#EAE7DA}
+.day .d{justify-content:space-between;align-items:flex-start}
+.day .d .l{display:flex;align-items:baseline;gap:10px}
+.day .d .h{text-align:right;font:800 11px/1.5 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a5400;white-space:nowrap;padding-top:4px}
+.day .d .h b{font:800 12px/1.5 Inter,sans-serif;color:#16241b;letter-spacing:.1em}
+.day .a{padding:14px 20px 12px;text-align:center;font:700 22px/1.2 'Playfair Display',Georgia,serif}
+.day .ch{display:block;margin:0 20px 20px;padding:10px 8px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.03em;text-align:center;white-space:nowrap;overflow:hidden;background:#2a8a3f;color:#fff}
+.day .ch.c{background:#113325;color:#e8c25a}
+.day .ch.v{background:#0b2217;color:#e8c25a}
 .day:after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(22,36,27,.6);border-radius:6px;pointer-events:none}
 /* teasers */
 .tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px}
@@ -319,8 +321,8 @@ fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(
  var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='ou consuma '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  el.innerHTML=L.map(function(n){var p=String(n.iso||'').split('-'),sem=String(n.label||'').split(',')[0].replace('-feira',''),a=String(n.atracao||'').split(' \u00b7 ');
-  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a"><span>'+esc(a[0]||'A confirmar')+'</span>'+(n.show?'<em>Início '+esc(hh(n.show))+'</em>':'')+'</div><div class="s">'+esc(a.slice(1).join(' \u00b7 '))+'</div>'+chip(n)+'</div>'}).join('')
-}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
+  return'<div class="day"><div class="d"><div class="l"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="h">Abertura <b>18h</b>'+(n.show?'<br>Show <b>'+esc(hh(n.show))+'</b>':'')+'</div></div><div class="a">'+esc(a[0]||'A confirmar')+'</div>'+chip(n)+'</div>'}).join('')
+;[].forEach.call(el.querySelectorAll('.ch'),function(c){var f=13;while(c.scrollWidth>c.clientWidth&&f>8){f-=.5;c.style.fontSize=f+'px'}})}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 
 os.makedirs(OUT + '/assets/site', exist_ok=True)
