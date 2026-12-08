@@ -94,6 +94,25 @@ section{padding:90px 0}
 .day .d span{font:800 11px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a5400}
 .day .a{padding:10px 20px 4px;font:700 20px/1.2 'Playfair Display',Georgia,serif}
 .day .s{padding:0 20px 20px;font-style:italic;opacity:.8}
+.ent{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto}
+.ent .t{position:relative;border-radius:16px;padding:22px 22px 20px;border:1px solid rgba(180,126,0,.5);background:linear-gradient(160deg,rgba(13,91,29,.55),rgba(7,28,18,.8));overflow:hidden;transition:transform .25s}
+.ent .t.c{background:linear-gradient(160deg,rgba(71,22,0,.85),rgba(25,14,13,.9))}
+.ent .t:hover{transform:translateY(-4px) rotate(-.4deg)}
+.ent .ic{font-size:30px;display:inline-block;animation:bob 2.8s ease-in-out infinite}
+.ent .t.c .ic{animation-delay:.6s}
+.ent .dd{font:800 12px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--ouro2);margin:10px 0 6px}
+.ent .bg2{font:800 clamp(26px,4vw,34px)/1.05 'Playfair Display',Georgia,serif;color:var(--off)}
+.ent .sm{margin-top:6px;font-size:14.5px;opacity:.85}
+.ent-note{max-width:860px;margin:14px auto 0;text-align:center;font-size:15px;opacity:.9}
+.ent-note b{color:var(--ouro2)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@media(max-width:620px){.ent{grid-template-columns:1fr}}
+.day .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.day .a em{font:800 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a5400;white-space:nowrap;font-style:normal}
+.day .s{padding:0 20px 8px}
+.day .ch{display:block;margin:6px 20px 20px;padding:9px 12px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.04em;text-align:center;background:#0D5B1D;color:#fff}
+.day .ch.c{background:#7c2a0b;color:#fff}
+.day .ch.v{background:#471600;color:#EAE7DA}
 .day:after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(22,36,27,.6);border-radius:6px;pointer-events:none}
 /* teasers */
 .tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px}
@@ -286,19 +305,21 @@ FOTOS = sus(15937644, 'Fotos', 'As fotos da casa também ficam para depois da in
 
 PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
 <p class="lead">Música ao vivo, com vagas limitadas. Reserve a sua noite.</p></div></section>
-<section style="padding-bottom:0"><div class="wrap"><div class="card" id="politica" style="max-width:860px;margin:0 auto"><span class="n">ENTRADA</span><h3>Como funciona a entrada</h3><ul style="margin:.6em 0 0 1.1em;line-height:1.7"><li><b>Quarta e quinta:</b> entrada livre.</li><li><b>Sexta e sábado, com banda ao vivo:</b> <span id="pcv">couvert artístico de R$ 20 ou consumação de R$ 100 por pessoa</span>. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.</li><li><b>Eventos especiais:</b> podem ter valor próprio, informado na própria noite.</li></ul></div></div></section>
+<section style="padding-bottom:0"><div class="wrap" id="politica"><div class="ent rv"><div class="t"><span class="ic">🎶</span><div class="dd">QUARTA &amp; QUINTA</div><div class="bg2">Entrada livre</div><div class="sm">Chegou, sentou, curtiu.</div></div><div class="t c"><span class="ic">🎸</span><div class="dd">SEXTA &amp; SÁBADO · SHOW 22H</div><div class="bg2" id="pcv">Couvert R$&nbsp;20</div><div class="sm" id="pcs">ou consuma R$&nbsp;100 por pessoa</div></div></div>
+<p class="ent-note rv">Saiu antes do show começar? <b>Sem couvert.</b> Eventos especiais têm valor próprio, sempre indicado na noite.</p></div></section>
 <section><div class="wrap"><div class="days" id="prog"><p class="mut" id="progmsg">Carregando programação…</p></div>
 <div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></div></section>
 <script>
 (function(){var el=document.getElementById('prog'),msg=document.getElementById('progmsg');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function m0(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))}
-function ent(n){var e=n.entrada;if(!e)return '';var h=n.show?'Show '+String(n.show).replace(/^0/,'').replace(':00','h').replace(':','h')+' · ':'';return h+(e.tipo==='livre'?'Entrada livre':e.tipo==='couvert'?'Couvert '+m0(e.valor)+' ou consumação '+m0(e.consumacao):'Entrada '+m0(e.valor))}
+function hh(t){return String(t||'').replace(/^0/,'').replace(':00','h').replace(':','h')}
+function chip(n){var e=n.entrada;if(!e)return '';if(e.tipo==='livre')return '<span class="ch">Entrada livre</span>';if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+' / Consuma '+m0(e.consumacao)+'</span>';return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'}
 fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(d){
- var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='couvert artístico de '+m0(P.couvert)+' ou consumação de '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
+ var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='ou consuma '+m0(P.consumacao)+' por pessoa'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  el.innerHTML=L.map(function(n){var p=String(n.iso||'').split('-'),sem=String(n.label||'').split(',')[0].replace('-feira',''),a=String(n.atracao||'').split(' \u00b7 ');
-  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a">'+esc(a[0]||'A confirmar')+'</div><div class="s">'+esc(a.slice(1).join(' \u00b7 '))+'</div><div class="s" style="margin-top:6px;color:var(--ouro2)">'+esc(ent(n))+'</div></div>'}).join('')
+  return'<div class="day"><div class="d"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="a"><span>'+esc(a[0]||'A confirmar')+'</span>'+(n.show?'<em>Início '+esc(hh(n.show))+'</em>':'')+'</div><div class="s">'+esc(a.slice(1).join(' \u00b7 '))+'</div>'+chip(n)+'</div>'}).join('')
 }).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 
