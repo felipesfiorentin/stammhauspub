@@ -195,7 +195,7 @@ def page(cur, title, desc, body, hero_sol=True):
 <meta name="theme-color" content="#113325">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site/site.css?v=9"></head><body{'' if cur=='home' else ' data-sol'}>
+<link rel="stylesheet" href="/assets/site/site.css?v=10"></head><body{'' if cur=='home' else ' data-sol'}>
 {nav(cur)}
 {body}
 {FOOT}
@@ -207,7 +207,7 @@ def ph(i, w=1200): return f"background-image:url('{PX(i,w)}')"
 HOME = f'''
 <section class="hero"><img class="poster" alt="" src="{PX(5858067,1600)}">
 <video muted loop playsinline autoplay preload="metadata" poster="{PX(5858067,1600)}" data-lg="{VID('4752641/4752641-hd_1280_720_25fps')}" data-sm="{VID('4752641/4752641-sd_960_540_25fps')}"></video>
-<div class="in"><a class="sel" href="/programacao/">Semana de Inauguração · 18 a 21 de novembro</a>
+<div class="in"><a class="sel" href="/programacao/">Música ao vivo · Veja a programação</a>
 <h1>O que é bom <em>resiste ao tempo.</em></h1>
 <p class="lead">Um pub de estilo europeu clássico em um casarão histórico de Canoinhas. Chopp de qualidade, música ao vivo e conversa sem pressa.</p>
 <div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a><a class="btn o" href="#casa">Conhecer a casa</a></div></div>
@@ -222,15 +222,15 @@ HOME = f'''
 <div class="cards rv">
 <div class="card"><span class="n">01</span><h3>Chopp bem tirado</h3><p>Chopp gelado, no ponto, e bebidas bem servidas.</p></div>
 <div class="card"><span class="n">02</span><h3>Música de qualidade</h3><p>Som profissional em volume que convida à conversa.</p></div>
-<div class="card"><span class="n">03</span><h3>Gastronomia descomplicada</h3><p>Especialidades alemãs com eficiência e qualidade. Detalhes em segredo até a inauguração.</p></div>
+<div class="card"><span class="n">03</span><h3>Gastronomia descomplicada</h3><p>Especialidades alemãs com eficiência e qualidade. Veja o cardápio completo.</p></div>
 <div class="card"><span class="n">04</span><h3>Casarão com história</h3><p>Arquitetura preservada e herança madeireira em cada canto.</p></div>
 </div></div></section>
 
 <section id="casa"><div class="wrap split">
-<div class="ph tall rv" style="background-image:url('/assets/site/casarao-pre-obra.jpg')" role="img" aria-label="O casarão antes da obra"></div>
+<div class="ph tall rv" style="background-image:url('/assets/site/casa-arcos.jpg')" role="img" aria-label="Nichos em arco de tijolo à vista, com iluminação quente, sobre painel de madeira"></div>
 <div class="rv"><span class="eb">O casarão</span><h2>Dois andares de herança madeireira</h2>
 <p class="lead">Um casarão restaurado que preserva a arquitetura e a cultura madeireira e europeia que formaram Canoinhas.</p>
-<p class="mut" style="font-size:14px">Na foto, o casarão antes da obra. A revelação acontece na inauguração, dia 18/11.</p><a class="btn o" href="/historia/">Nossa história</a></div></div></section>
+<p class="mut" style="font-size:14px">Tijolo à vista, madeira e luz quente: o casarão restaurado por dentro.</p><div class="row"><a class="btn o" href="/historia/">Nossa história</a><a class="btn o" href="/fotos/">Ver fotos da casa</a></div></div></div></section>
 
 <section class="parc rv"><div class="wrap"><div class="pgrid">
 <div class="pbadge"><img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Heineken_logo.svg" alt="Heineken" loading="lazy"><span>Parceria exclusiva</span></div>
@@ -242,10 +242,10 @@ HOME = f'''
 <p class="lead">Casais, famílias e amigos que querem chopp gelado, boa música e tempo para conversar.</p></div>
 <div class="ph rv" style="{ph(1089930)}" role="img" aria-label="Brinde com chopp (imagem ilustrativa)"></div></div></section>
 
-<section><div class="wrap"><div class="center rv"><span class="eb">Em breve</span><h2>O que vem por aí</h2></div>
+<section><div class="wrap"><div class="center rv"><span class="eb">Explore</span><h2>Conheça a casa</h2></div>
 <div class="tz rv">
 <a href="/cardapio/" style="{ph(5858067,900)}"><div><h3>Cardápio</h3><p>Petiscos, chopp e drinks da casa.</p><span class="go">Ver →</span></div></a>
-<a href="/fotos/" style="{ph(9315792,900)}"><div><h3>Fotos</h3><p>As melhores imagens da casa, em breve.</p><span class="go">Ver →</span></div></a>
+<a href="/fotos/" style="background-image:url('/assets/site/casa-salao-t.jpg')"><div><h3>Fotos</h3><p>A casa por dentro.</p><span class="go">Ver →</span></div></a>
 <a href="/equipe/" style="background-image:url('/assets/site/equipe-card.jpg')"><div><h3>Equipe</h3><p>Quem faz a casa acontecer.</p><span class="go">Ver →</span></div></a>
 </div></div></section>
 
@@ -278,7 +278,7 @@ HIST = f'''
 <div class="t"><span class="eb">O casarão</span><h3>Um casarão de dois andares na Rua Getúlio Vargas</h3><p>É dessa herança que o Das Stammhaus tira a madeira nobre, a marcenaria fina e o respeito pelo que dura. O casarão histórico de dois andares foi restaurado para abrigar o pub e preservar o caráter da casa.</p></div>
 <div class="t"><span class="eb">Hoje</span><h3>Um pub europeu no coração de Canoinhas</h3><p>Canoinhas tinha poucas opções de lazer com substância para o público maduro, que muitas vezes viaja para outras cidades ou deixa de sair. O Das Stammhaus nasce para ser o ponto de encontro: chopp Heineken tirado do jeito certo, música ao vivo e um menu pensado para trazer as melhores especialidades alemãs, com eficiência e qualidade. Daí o nome: Stammhaus, a casa-raiz, o lugar de quem se reconhece.</p></div>
 </div>
-<div class="split rv" style="margin-top:56px"><div class="ph tall" style="background-image:url('/assets/site/casarao-pre-obra.jpg')" role="img" aria-label="O casarão há nove meses, antes da obra"></div><div><span class="eb">Ponto de partida</span><h3>O casarão há nove meses</h3><p>Assim ele estava antes da obra. Hoje está todo reformado, e a revelação acontece na inauguração, dia 18/11/2026.</p><a class="btn" href="/reservas/">Reservar minha noite</a></div></div>
+<div class="split rv" style="margin-top:56px"><div class="ph tall" style="background-image:url('/assets/site/casarao-pre-obra.jpg')" role="img" aria-label="O casarão há nove meses, antes da obra"></div><div><span class="eb">Ponto de partida</span><h3>O casarão há nove meses</h3><p>Assim ele estava antes da obra. Hoje está todo reformado, com tijolo à vista, madeira e luz quente por dentro.</p><div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a><a class="btn o" href="/fotos/">Ver fotos da casa</a></div></div></div>
 <p class="quote rv" style="margin-top:50px">Honre suas raízes, embriague-se aqui.<small>Nosso brinde</small></p>
 </div></section>
 <section class="alt"><div class="wrap"><div class="center rv"><span class="eb">Os fundadores</span><h2>Quem está por trás da casa</h2></div>
@@ -441,8 +441,18 @@ MENU_CSS = """
 """
 
 
+GAL_CSS = """
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.gal a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/14;border:1px solid rgba(234,231,218,.12)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
+"""
 CARD_OLD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inauguração. Por ora, vamos manter o suspense para surpreender a todos 😉', '🍺')
-FOTOS = sus(15937644, 'Fotos', 'As fotos da casa também ficam para depois da inauguração. Estamos preparando as melhores imagens e, por ora, mantemos o suspense 😉', '✦')
+FOTOS = """<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jpg')"><div class="wrap"><span class="eb">Fotos</span><h1>A casa por dentro</h1>
+<p class="lead">Tijolo à vista, madeira e luz quente no casarão restaurado.</p></div></section>
+<section><div class="wrap"><div class="gal rv">
+<a href="/assets/site/casa-arcos.jpg" target="_blank" rel="noopener"><img src="/assets/site/casa-arcos-t.jpg" alt="Nichos em arco de tijolo à vista com iluminação quente, sobre painel de madeira e banco estofado" loading="lazy"></a>
+<a href="/assets/site/casa-salao.jpg" target="_blank" rel="noopener"><img src="/assets/site/casa-salao-t.jpg" alt="Salão com mesas e cadeiras pretas, parede de tijolo, painel de madeira e luminária" loading="lazy"></a>
+<a href="/assets/site/casa-painel.jpg" target="_blank" rel="noopener"><img src="/assets/site/casa-painel-t.jpg" alt="Painel de madeira com TV entre paredes de tijolo à vista, com a luz da janela" loading="lazy"></a>
+</div></div></section>
+<section class="cta rv"><div class="wrap"><h2>Venha conhecer de perto.</h2><div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></section>"""
 
 
 PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
@@ -481,17 +491,17 @@ def embed_nav(h):
     return h
 
 os.makedirs(OUT + '/assets/site', exist_ok=True)
-open(OUT + '/assets/site/site.css', 'w').write(CSS + MENU_CSS)
+open(OUT + '/assets/site/site.css', 'w').write(CSS + MENU_CSS + GAL_CSS)
 open(OUT + '/assets/site/site.js', 'w').write(JS)
 for f in os.listdir(os.path.join(HERE, 'img')):
     shutil.copy(os.path.join(HERE, 'img', f), OUT + '/assets/site/' + f)
 pages = {
- 'index.html': page('home', 'Das Stammhaus Pub · Canoinhas, SC', 'Pub de estilo europeu em um casarão histórico de Canoinhas-SC. Chopp de qualidade, música ao vivo e conversa sem pressa. Semana de inauguração: 18 a 21 de novembro.', HOME),
+ 'index.html': page('home', 'Das Stammhaus Pub · Canoinhas, SC', 'Pub de estilo europeu em um casarão histórico de Canoinhas-SC. Chopp de qualidade, música ao vivo e conversa sem pressa. Música ao vivo e reservas online.', HOME),
  'historia/index.html': page('historia', 'História · Das Stammhaus Pub', 'A história do casarão, da cidade e dos fundadores do Das Stammhaus Pub, em Canoinhas-SC.', HIST),
- 'programacao/index.html': page('programacao', 'Programação · Das Stammhaus Pub', 'Programação da Semana de Inauguração do Das Stammhaus Pub, em Canoinhas-SC.', PROG),
+ 'programacao/index.html': page('programacao', 'Programação · Das Stammhaus Pub', 'Programação de música ao vivo do Das Stammhaus Pub, em Canoinhas-SC.', PROG),
  'equipe/index.html': page('equipe', 'Equipe · Das Stammhaus Pub', 'Equipe do Das Stammhaus Pub: em construção.', EQ),
  'cardapio/index.html': page('cardapio', 'Cardápio · Das Stammhaus Pub', 'Cardápio do Das Stammhaus Pub: petiscos para compartilhar, especialidades alemãs, hambúrgueres, chopp, drinks clássicos e autorais, vinhos e destilados.', MENU),
- 'fotos/index.html': page('fotos', 'Fotos · Das Stammhaus Pub', 'As fotos do Das Stammhaus Pub serão reveladas depois da inauguração.', FOTOS),
+ 'fotos/index.html': page('fotos', 'Fotos · Das Stammhaus Pub', 'Fotos do casarão restaurado do Das Stammhaus Pub, em Canoinhas-SC: tijolo à vista, madeira e luz quente.', FOTOS),
 }
 for p, h in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, p)) or OUT, exist_ok=True)
