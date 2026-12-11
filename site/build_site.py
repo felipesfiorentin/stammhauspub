@@ -184,7 +184,7 @@ def nav(cur):
 
 FOOT = '''<footer><div class="wrap"><div class="ft">
 <div><img src="/assets/site/logo-padrao.png" alt="Das Stammhaus Pub"><p class="mut">Um pub europeu no coração de Canoinhas - SC</p><p style="font-style:italic;font-family:'Playfair Display',serif;color:#d9a62e">O que é bom resiste ao tempo.</p></div>
-<div><h4>A casa</h4><ul><li><a href="/historia/">História e fundadores</a></li><li><a href="/equipe/">Equipe</a></li><li><a href="/programacao/">Programação</a></li><li><a href="/cardapio/">Cardápio</a></li><li><a href="/fotos/">Fotos</a></li></ul></div>
+<div><h4>A casa</h4><ul><li><a href="/historia/">História</a></li><li><a href="/equipe/">Equipe</a></li><li><a href="/programacao/">Programação</a></li><li><a href="/cardapio/">Cardápio</a></li><li><a href="/fotos/">Fotos</a></li></ul></div>
 <div><h4>Visite</h4><ul><li>Rua Getúlio Vargas, 839<br>Canoinhas · SC</li><li><a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Get%C3%BAlio+Vargas+839+Canoinhas+SC" target="_blank" rel="noopener">Como chegar? →</a></li><li style="margin-top:14px"><a class="wab" href="https://wa.me/5547992505290" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt=""><span>Fale conosco no WhatsApp<small>(47) 99250-5290</small></span></a></li><li><a href="/reservas/">Reservar minha noite</a></li><li><a href="/painel/">Gestão (acesso interno)</a></li></ul></div>
 </div><div class="copy"><span>© 2026 Das Stammhaus Pub · Canoinhas, SC</span><span>Imagens ilustrativas de banco de imagens (Pexels) · fotos reais em breve</span></div></div></footer>'''
 
@@ -289,7 +289,7 @@ EQ = f'''
 <p class="lead">Atendimento atento, conversa de verdade e capricho em cada chopp.</p></div></section>
 <section><div class="wrap center"><div class="draft rv" style="max-width:620px;margin:0 auto 10px"><b>Em construção.</b> Vamos apresentar a nossa equipe aqui, em breve.</div>
 <div class="team rv"><div class="m"><i></i>Em breve</div><div class="m"><i></i>Em breve</div><div class="m"><i></i>Em breve</div><div class="m"><i></i>Em breve</div></div>
-<p class="lead rv" style="margin:44px auto 0">Enquanto isso, conheça <a href="/historia/" style="color:#d9a62e">a história da casa e dos fundadores</a>.</p></div></section>
+<p class="lead rv" style="margin:44px auto 0">Enquanto isso, conheça <a href="/historia/" style="color:#d9a62e">a história da casa</a>.</p></div></section>
 '''
 
 def sus(cur_img, title, text, icon='✦'):
@@ -491,7 +491,7 @@ for f in os.listdir(os.path.join(HERE, 'img')):
     shutil.copy(os.path.join(HERE, 'img', f), OUT + '/assets/site/' + f)
 pages = {
  'index.html': page('home', 'Das Stammhaus Pub · Canoinhas, SC', 'Pub de estilo europeu em um casarão histórico de Canoinhas-SC. Chopp de qualidade, música ao vivo e conversa sem pressa. Música ao vivo e reservas online.', HOME),
- 'historia/index.html': page('historia', 'História · Das Stammhaus Pub', 'A história do casarão, da cidade e dos fundadores do Das Stammhaus Pub, em Canoinhas-SC.', HIST),
+ 'historia/index.html': page('historia', 'História · Das Stammhaus Pub', 'A história do casarão e da cidade do Das Stammhaus Pub, em Canoinhas-SC.', HIST),
  'programacao/index.html': page('programacao', 'Programação · Das Stammhaus Pub', 'Programação de música ao vivo do Das Stammhaus Pub, em Canoinhas-SC.', PROG),
  'equipe/index.html': page('equipe', 'Equipe · Das Stammhaus Pub', 'Equipe do Das Stammhaus Pub: em construção.', EQ),
  'cardapio/index.html': page('cardapio', 'Cardápio · Das Stammhaus Pub', 'Cardápio do Das Stammhaus Pub: petiscos para compartilhar, especialidades alemãs, hambúrgueres, chopp, drinks clássicos e autorais, vinhos e destilados.', MENU),
