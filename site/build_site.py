@@ -281,12 +281,6 @@ HIST = f'''
 <div class="split rv" style="margin-top:56px"><div class="ph tall" style="background-image:url('/assets/site/casarao-pre-obra.jpg')" role="img" aria-label="O casarão há nove meses, antes da obra"></div><div><span class="eb">Ponto de partida</span><h3>O casarão há nove meses</h3><p>Assim ele estava antes da obra. Hoje está todo reformado, com tijolo à vista, madeira e luz quente por dentro.</p><div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a><a class="btn o" href="/fotos/">Ver fotos da casa</a></div></div></div>
 <p class="quote rv" style="margin-top:50px">Honre suas raízes, embriague-se aqui.<small>Nosso brinde</small></p>
 </div></section>
-<section class="alt"><div class="wrap"><div class="center rv"><span class="eb">Os fundadores</span><h2>Quem está por trás da casa</h2></div>
-<div class="fnd rv">
-<div class="card"><img class="pf" src="/assets/site/felipe.jpg" alt="Felipe Schadeck Fiorentin" loading="lazy"><div class="role">Co-fundador</div><h3>Felipe Schadeck Fiorentin</h3><p>Engenheiro agrônomo com carreira em agricultura digital. Traz rigor de gestão, análise de dados e processos para uma casa que quer ser impecável e duradoura.</p></div>
-<div class="card"><img class="pf" src="/assets/site/regina.jpg" alt="Mirian Regina Strack Schadeck" loading="lazy"><div class="role">Co-fundadora</div><h3>Mirian Regina Strack Schadeck</h3><p>Advogada e Agente de Perícia Criminal da Polícia Científica. Cuida de gestão financeira e conformidade e da cultura de hospitalidade e do relacionamento com o público.</p></div>
-</div>
-</div></section>
 <section class="cta rv"><div class="wrap"><h2>Venha fazer parte dessa história.</h2><div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></section>
 '''
 
