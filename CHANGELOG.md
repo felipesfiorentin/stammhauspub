@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-11 — reservas encerram às 18h45 e avisos de confirmação
+- Reservas online do próprio dia são encerradas às 18:45 (Config `reserva_encerra_as`, padrão 18:45): a noite aparece como "Reservas encerradas" e o servidor recusa reservas e inclusão de pessoas após o horário (a recusa orienta a vir sem reserva).
+- Avisos na home de reservas, no formulário, na tela de confirmação e na Programação: reserva e escolha térreo/andar superior confirmadas pela equipe; reservas atendidas por ordem de chegada. Botão "Enviar reserva"; tela final "Recebemos a sua reserva!".
+- Teste: tests/e2e33.js.
+
 ## 2026-12-08 — texto "Sem couvert"
 - "Entrada livre" trocado por "Sem couvert" (site, cards, reserva, painel, WhatsApp e ingresso), para não confundir com o couvert artístico.
 

@@ -101,7 +101,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 .and{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.and button{margin:0;padding:12px 8px;line-height:1.25}.and b{display:block;font:700 16px/1.2 'Playfair Display',Georgia,serif}.and small{display:block;font-size:12.5px;font-weight:400;opacity:.85;margin-top:2px}.and .on{background:var(--ouro);color:#0a2016;border-color:var(--ouro)}
 .pess{border-top:1px solid rgba(234,231,218,.18);margin-top:14px;padding-top:2px}.pess h3{font:700 16px/1.2 'Playfair Display',Georgia,serif;margin:12px 0 0;color:#d9a62e}
 .aviso-box{background:rgba(180,126,0,.14);border:1px solid rgba(180,126,0,.6);border-radius:10px;padding:12px 14px;font-size:14.5px;color:#f1e6c6;margin:0 0 14px}
-.porta{background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14.5px;line-height:1.45;color:#EAE7DA}.porta b{display:block;font:700 16px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
+.porta{background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14.5px;line-height:1.45;color:#EAE7DA}.porta .pnota{display:block;margin-top:8px;font-size:13.5px;opacity:.85}.porta b{display:block;font:700 16px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
 .cal{display:none}
 .cal-h,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-h{margin:14px 0 6px}.cal-h span{font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;color:#d9a62e;text-align:center}
 .cd{min-height:138px;border-radius:10px;padding:8px 9px;background:rgba(234,231,218,.04);border:1px solid rgba(234,231,218,.1);display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:#EAE7DA;margin:0;width:auto}
@@ -124,7 +124,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     <p class="eyebrow">Próximas noites · Canoinhas</p>
     <h1>Reserve a sua noite no Das Stammhaus</h1>
     <p class="lead">Música ao vivo, chopp de qualidade e a atmosfera de um pub europeu feito para durar. Escolha a sua noite e garanta o seu lugar.</p>
-    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span></div>
+    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior são confirmadas pela nossa equipe. Reservas online até as <span class="enc">18h45</span> do dia.</span></div>
     <div id="noites"><p class="hint">Carregando as noites…</p></div>
     <div id="cal" class="cal"></div>
     <p class="err" id="home-msg"></p>
@@ -133,7 +133,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   </section>
 
   <section id="s-form" class="hide">
-    <h1>Garanta o seu lugar nesta noite</h1>
+    <h1>Reserve o seu lugar nesta noite</h1>
     <div class="tk" id="tk" role="img" aria-label="Ingresso da noite"></div>
     <p class="tk-note" id="tk-note"></p>
     <div class="who"><b id="f-dia"></b><span id="f-at"></span></div>
@@ -145,20 +145,21 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <label>Onde prefere ficar?</label>
       <div class="and" id="andar"><button type="button" class="ghost" data-a="Térreo"><b>Térreo</b><small>Mais perto do palco</small></button><button type="button" class="ghost" data-a="Andar superior"><b>Andar superior</b><small>Mais calmo</small></button></div>
       <p class="err" id="e-andar"></p>
+      <p class="hint">A sua reserva e a escolha entre térreo e andar superior serão confirmadas pela nossa equipe, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h45</span> do dia da noite.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="consent">Ao tocar em “Garantir meu lugar”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
+      <p class="consent">Ao tocar em “Enviar reserva”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
       <p class="err" id="e-geral"></p>
-      <button class="btn" id="btn-res">Garantir meu lugar</button>
+      <button class="btn" id="btn-res">Enviar reserva</button>
       <button class="ghost" id="f-voltar">Voltar</button>
     </div>
   </section>
 
   <section id="s-ok" class="hide center">
     <div class="tick">✓</div>
-    <h1>Seu lugar está garantido!</h1>
+    <h1>Recebemos a sua reserva!</h1>
     <p class="lead" id="ok-lead"></p>
     <div class="card" style="text-align:left"><dl class="sum" id="ok-sum" style="margin:0"></dl></div>
-    <div class="aviso-box" style="text-align:left"><b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span>. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
+    <div class="aviso-box" style="text-align:left"><b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente escolhido (térreo ou andar superior). Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
     <button class="btn" id="ok-add">Adicionar mais pessoas</button>
     <button class="danger" id="ok-cancel">Cancelar esta reserva</button>
     <button class="ghost" id="ok-home">Voltar ao início</button>
@@ -245,6 +246,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     if(d.length)o='('+d.slice(0,2);if(d.length>2)o+=') '+d.slice(2,7);if(d.length>7)o+='-'+d.slice(7);el.value=o})}
   function aplicaInfo(){
     [].forEach.call(document.querySelectorAll('.ate'),function(e){e.textContent=INFO.ate});
+    [].forEach.call(document.querySelectorAll('.enc'),function(e){var c=String(INFO.corte||'18:45').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)});e.textContent=c});
     [].forEach.call(document.querySelectorAll('.mx'),function(e){e.textContent=INFO.max});
     var d=String(INFO.whatsapp||'').replace(/\D/g,'');if(d.length>=12){ZAP=d;$('zap-rodape').href=zapLink()}}
 
@@ -253,7 +255,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     $('home-msg').textContent='';
     run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';aplicaInfo();listar()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
   var HOJE='',MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
-  function statusN(n){return n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d','Disponível'])}
+  function statusN(n){return n.encerrada?['l','Reservas encerradas']:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d','Disponível'])}
   function isoD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null}
   function isoS(d){return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
   /* calendário (PC): semana de domingo a sábado, de hoje até hoje + 30 dias */
@@ -266,7 +268,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     for(var d=new Date(ini.getTime());d<=ult;d=new Date(d.getTime()+864e5)){
       var s=isoS(d),n=by[s],fora=d<h0||d>fim,mes=(d.getUTCDate()===1||d.getTime()===ini.getTime())?'<i>'+MESES[d.getUTCMonth()+1].toUpperCase()+'</i>':'';
       if(n&&!fora){var v=statusN(n);
-        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
+        h+='<button type="button" class="cd ev" data-i="'+s+'"'+((n.lotado||n.encerrada)?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
       else h+='<div class="cd'+(fora?' out':'')+'"><span class="dn">'+d.getUTCDate()+mes+'</span></div>'}
     C.innerHTML=h+'</div>';
     [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){abrir(by[b.getAttribute('data-i')])}})}
@@ -279,10 +281,10 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     var L=$('noites');L.innerHTML='';
     NOITES.forEach(function(n){
       var b=document.createElement('button');b.className='noite tkc';b.type='button';
-      var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d','Disponível']);
+      var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l','Reservas encerradas']:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d','Disponível']);
       b.setAttribute('aria-label',n.label+' · '+v[1]);
       b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>';
-      if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){abrir(n)};
+      if(n.lotado||n.encerrada||n.reservavel===false){b.disabled=true}else b.onclick=function(){abrir(n)};
       L.appendChild(b)});
     fitTk(L);
     if(!NOITES.length)L.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>'}

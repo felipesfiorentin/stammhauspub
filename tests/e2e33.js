@@ -1,0 +1,12 @@
+const vm=require('vm'),fs=require('fs');
+const src=fs.readFileSync('/home/claude/stammhauspub/src/Comum.src.gs','utf8');
+const fmt=(d,tz,f)=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});return f==='yyyy-MM-dd'?`${p.year}-${p.month}-${p.day}`:`${p.hour}:${p.minute}`};
+const ctx={Utilities:{formatDate:fmt},TZ:'America/Sao_Paulo',console};vm.createContext(ctx);vm.runInContext(src,ctx);
+let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad=1};
+const at=h=>new Date('2026-12-11T'+h+':00-03:00');const cfg={reservaCorte:'18:45'};
+ok(ctx.encerrada_('2026-12-11',cfg,at('18:44'))===false,'18:44 ainda aberta');
+ok(ctx.encerrada_('2026-12-11',cfg,at('18:45'))===true,'18:45 encerrada');
+ok(ctx.encerrada_('2026-12-11',cfg,at('23:10'))===true,'23:10 encerrada (mesmo dia)');
+ok(ctx.encerrada_('2026-12-12',cfg,at('23:10'))===false,'noite de amanhã não é afetada');
+ok(ctx.corteMin_({reservaCorte:'18h45'})===1125&&ctx.corteMin_({reservaCorte:'19h'})===1140&&ctx.corteMin_({})===1125,'parse do horário (18:45, 18h45, 19h, padrão)');
+process.exit(bad);

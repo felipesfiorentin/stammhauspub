@@ -195,7 +195,7 @@ def page(cur, title, desc, body, hero_sol=True):
 <meta name="theme-color" content="#113325">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site/site.css?v=11"></head><body{'' if cur=='home' else ' data-sol'}>
+<link rel="stylesheet" href="/assets/site/site.css?v=12"></head><body{'' if cur=='home' else ' data-sol'}>
 {nav(cur)}
 {body}
 {FOOT}
@@ -436,7 +436,7 @@ MENU_CSS = """
 
 
 GAL_CSS = """
-.porta{max-width:860px;margin:0 auto 16px;background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.5}.porta b{display:block;font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
+.porta{max-width:860px;margin:0 auto 16px;background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.5}.porta .pnota{display:block;margin-top:8px;font-size:13.5px;opacity:.85}.porta b{display:block;font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.gal a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/14;border:1px solid rgba(234,231,218,.12)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
 """
 CARD_OLD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inauguração. Por ora, vamos manter o suspense para surpreender a todos 😉', '🍺')
@@ -452,7 +452,7 @@ FOTOS = """<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jp
 
 PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
 <p class="lead">Música ao vivo, com vagas limitadas. Reserve a sua noite.</p></div></section>
-<section style="padding-bottom:0"><div class="wrap" id="politica"><div class="porta rv"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span></div><div class="ent rv"><div class="t"><span class="ic">🎶</span><div class="dd">QUARTA &amp; QUINTA</div><div class="bg2">Sem couvert</div><div class="sm">Chegou, sentou, curtiu.</div></div><div class="t c"><span class="ic">🎸</span><div class="dd">SEXTA &amp; SÁBADO · SHOW 22H</div><div class="bg2" id="pcv">Couvert R$&nbsp;20</div><div class="sm" id="pcs">ou consuma R$&nbsp;100 por pessoa</div></div></div>
+<section style="padding-bottom:0"><div class="wrap" id="politica"><div class="porta rv"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior são confirmadas pela nossa equipe. Reservas online até as 18h45 do dia.</span></div><div class="ent rv"><div class="t"><span class="ic">🎶</span><div class="dd">QUARTA &amp; QUINTA</div><div class="bg2">Sem couvert</div><div class="sm">Chegou, sentou, curtiu.</div></div><div class="t c"><span class="ic">🎸</span><div class="dd">SEXTA &amp; SÁBADO · SHOW 22H</div><div class="bg2" id="pcv">Couvert R$&nbsp;20</div><div class="sm" id="pcs">ou consuma R$&nbsp;100 por pessoa</div></div></div>
 <p class="ent-note rv">Saiu antes do show começar? <b>Sem couvert.</b> Eventos especiais têm valor próprio, sempre indicado na noite.</p></div></section>
 <section><div class="wrap"><div class="days" id="prog"><p class="mut" id="progmsg">Carregando programação…</p></div>
 <div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></div></section>
