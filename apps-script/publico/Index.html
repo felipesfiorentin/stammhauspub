@@ -100,6 +100,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 .qtd .on{background:var(--ouro);color:#0a2016;border-color:var(--ouro)}
 .and{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.and button{margin:0;padding:12px 8px;line-height:1.25}.and b{display:block;font:700 16px/1.2 'Playfair Display',Georgia,serif}.and small{display:block;font-size:12.5px;font-weight:400;opacity:.85;margin-top:2px}.and .on{background:var(--ouro);color:#0a2016;border-color:var(--ouro)}
 .pess{border-top:1px solid rgba(234,231,218,.18);margin-top:14px;padding-top:2px}.pess h3{font:700 16px/1.2 'Playfair Display',Georgia,serif;margin:12px 0 0;color:#d9a62e}
+.encav{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.encbox{background:#14281c;border:1px solid #B47E00;border-radius:14px;padding:22px 20px;max-width:380px;text-align:center}.encbox p{margin:0 0 16px;font-size:16px;line-height:1.45}
 .aviso-box{background:rgba(180,126,0,.14);border:1px solid rgba(180,126,0,.6);border-radius:10px;padding:12px 14px;font-size:14.5px;color:#f1e6c6;margin:0 0 14px}
 .porta{background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14.5px;line-height:1.45;color:#EAE7DA}.porta .pnota{display:block;margin-top:8px;font-size:13.5px;opacity:.85}.porta b{display:block;font:700 16px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
 .cal{display:none}
@@ -268,7 +269,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     for(var d=new Date(ini.getTime());d<=ult;d=new Date(d.getTime()+864e5)){
       var s=isoS(d),n=by[s],fora=d<h0||d>fim,mes=(d.getUTCDate()===1||d.getTime()===ini.getTime())?'<i>'+MESES[d.getUTCMonth()+1].toUpperCase()+'</i>':'';
       if(n&&!fora){var v=statusN(n);
-        h+='<button type="button" class="cd ev" data-i="'+s+'"'+((n.lotado||n.encerrada)?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
+        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
       else h+='<div class="cd'+(fora?' out':'')+'"><span class="dn">'+d.getUTCDate()+mes+'</span></div>'}
     C.innerHTML=h+'</div>';
     [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){abrir(by[b.getAttribute('data-i')])}})}
@@ -284,7 +285,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l','Reservas encerradas']:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d','Disponível']);
       b.setAttribute('aria-label',n.label+' · '+v[1]);
       b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>';
-      if(n.lotado||n.encerrada||n.reservavel===false){b.disabled=true}else b.onclick=function(){abrir(n)};
+      if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){abrir(n)};
       L.appendChild(b)});
     fitTk(L);
     if(!NOITES.length)L.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>'}
@@ -327,7 +328,12 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     t.classList.toggle('wide',ehWide(N));t.innerHTML=tkHTML(N);t.classList.remove('hide');fitTk(t)}
 
   /* ---- FORMULÁRIO ---- */
+  function avisoEnc(){
+    var c=String(INFO.corte||'18:45').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)}),o=$('enc-av');
+    if(!o){o=document.createElement('div');o.id='enc-av';o.className='encav';o.setAttribute('role','alertdialog');document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.style.display='none'}}
+    o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Você pode vir sem reserva: é só chegar.</p><button type="button" class="btn">Entendi</button></div>';o.style.display='flex'}
   function abrir(n){
+    if(n&&n.encerrada){avisoEnc();return}
     N=n;QTD=1;ANDAR='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
     $('pessoas').innerHTML='';pessoas(true);ticket();carregaArtes(n);ir('s-form')}
   function qtdInput(box,mx,get,set){
