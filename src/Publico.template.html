@@ -21,6 +21,7 @@ p.lead{margin:0 0 18px;color:#cfcabb}
 .card{background:rgba(7,28,18,.42);border:1px solid rgba(180,126,0,.6);border-radius:14px;padding:20px;margin-bottom:16px}
 label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
 .hint{font-size:13.5px;color:#b9b5a6;margin:6px 0 0}
+textarea{width:100%;padding:14px 14px;font-size:17px;border-radius:10px;border:1.5px solid rgba(234,231,218,.35);background:var(--fundo-escuro);color:var(--off);outline:none;font-family:inherit;resize:vertical}
 input[type=text],input[type=tel],input[type=number]{width:100%;padding:14px 14px;font-size:17px;border-radius:10px;border:1.5px solid rgba(234,231,218,.35);background:var(--fundo-escuro);color:var(--off);outline:none}
 input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(180,126,0,.25)}
 input.bad{border-color:var(--laranja)}
@@ -146,6 +147,8 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <label>Onde prefere ficar?</label>
       <div class="and" id="andar"><button type="button" class="ghost" data-a="Térreo"><b>Térreo</b><small>Mais perto do palco</small></button><button type="button" class="ghost" data-a="Andar superior"><b>Andar superior</b><small>Mais calmo</small></button></div>
       <p class="err" id="e-andar"></p>
+      <label for="obs" style="margin-top:14px">Observações <small style="font-weight:400;color:#b9b5a6">(opcional)</small></label>
+      <textarea id="obs" rows="3" maxlength="300" placeholder="Algo importante que queira nos contar (comemoração, acessibilidade, restrição alimentar…)"></textarea>
       <p class="hint">A sua reserva e a escolha entre térreo e andar superior serão confirmadas pela nossa equipe, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h45</span> do dia da noite.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="consent">Ao tocar em “Enviar reserva”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
@@ -334,7 +337,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Você pode vir sem reserva: é só chegar.</p><button type="button" class="btn">Entendi</button></div>';o.style.display='flex'}
   function abrir(n){
     if(n&&n.encerrada){avisoEnc();return}
-    N=n;QTD=1;ANDAR='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
+    N=n;QTD=1;ANDAR='';$('obs').value='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
     $('pessoas').innerHTML='';pessoas(true);ticket();carregaArtes(n);ir('s-form')}
   function qtdInput(box,mx,get,set){
     var el=box.querySelector('input');
@@ -374,7 +377,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     return ok}
   $('btn-res').onclick=function(){
     if(!validar())return;var b=$('btn-res');busy(b,true,'Reservando…');
-    run('reservar',{dia:N.dia,pessoas:coleta(),andar:ANDAR,cli:CLI,site:$('site').value}).then(function(r){busy(b,false);trata(r)},function(e){busy(b,false);falha($('e-geral'),e,'reservar')})};
+    run('reservar',{dia:N.dia,pessoas:coleta(),andar:ANDAR,obs:$('obs').value,cli:CLI,site:$('site').value}).then(function(r){busy(b,false);trata(r)},function(e){busy(b,false);falha($('e-geral'),e,'reservar')})};
   function trata(r){
     if(r.ok){RES=r.resumo;RES_NOME=RES.pessoas[0].nome;RES_TEL=RES.pessoas[0].tel;sucesso(RES);return}
     if(r.code==='invalido'||r.code==='ja_consta'){erro(r.campo==='geral'||!r.campo?'geral':r.campo,r.msg||'Confira os dados informados.');if(r.code==='ja_consta')$('e-geral').innerHTML+=contato('Olá! A reserva bloqueou meu cadastro ('+r.code+') para a noite '+N.label+'.');return}

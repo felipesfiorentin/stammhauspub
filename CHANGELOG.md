@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-17 — observações na reserva e mesa no painel
+- Formulário público: campo "Observações" (opcional, até 300 caracteres); gravado na coluna O da aba Reservas (1ª pessoa da reserva).
+- Painel de gestão: botão "Definir mesa" por reserva (coluna P, todas as pessoas da reserva; pessoas incluídas depois herdam a mesa); observação e mesa aparecem na reserva e na lista impressa.
+- Testes: tests/e2e34.js.
+
 ## 2026-12-11 — reservas encerram às 18h45 e avisos de confirmação
 - Reservas online do próprio dia são encerradas às 18:45 (Config `reserva_encerra_as`, padrão 18:45): a noite aparece como "Reservas encerradas" e o servidor recusa reservas e inclusão de pessoas após o horário (a recusa orienta a vir sem reserva).
 - Avisos na home de reservas, no formulário, na tela de confirmação e na Programação: reserva e escolha térreo/andar superior confirmadas pela equipe; reservas atendidas por ordem de chegada. Botão "Enviar reserva"; tela final "Recebemos a sua reserva!".
