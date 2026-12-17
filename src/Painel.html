@@ -79,6 +79,10 @@ input[type=text],input[type=search],input[type=password],select,textarea{backgro
 .res{border:1px solid rgba(234,231,218,.15);border-radius:10px;padding:9px;margin:8px 0}
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
 .mod{background:#143a2a;border:1.5px solid var(--ouro);border-radius:14px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.cq{position:relative;margin:8px 0;border-radius:8px;overflow:hidden;background:#fff}.cq img{width:100%;display:block}
+.mz{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;border-radius:13px;border:2px solid #0D5B1D;background:rgba(13,91,29,.8);color:#fff;font:700 12px/20px inherit;padding:0 6px;cursor:pointer}
+.mz.oc{background:rgba(224,78,39,.88);border-color:#7a1f0a;cursor:not-allowed}.mz.sel{background:#B47E00;border-color:#471600;color:#190E0D}.mz.sg{box-shadow:0 0 0 3px #fff,0 0 0 5px #B47E00}.mz.nd{border-style:dashed;background:rgba(90,90,90,.85)}
+.sgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sgs button{font-size:13px}
 .mod label,.lg label{display:block;font-size:12.5px;color:#cfcbbb;margin:9px 0 3px}.mod input,.mod select,.mod textarea,.lg input{width:100%;box-sizing:border-box;font:inherit}
 .warn{background:#5a3b0a;border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13px}.bad{color:#ffb59f;font-size:13px;margin-top:8px}
 .aud{font-size:12.5px;color:#cfcbbb}.aud div{padding:3px 0;border-bottom:1px solid rgba(234,231,218,.08)}
@@ -291,6 +295,48 @@ function whatsCard(){var w=S.whats;if(!w)return'';var c=w.contagem||{};var h='<h
  return h+'</div>'}
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()}
 function opcoesDia(sel,sem){return S.noites.filter(function(n){return n.dia!==sem&&n.iso>=S.hoje}).map(function(n){return'<option value="'+n.dia+'"'+(n.dia===sel?' selected':'')+'>'+esc(n.label)+' ('+n.total+'/'+n.teto+')</option>'}).join('')}
+/* ---- Croqui das mesas: capacidades informadas por Felipe (min = confortável, max = lotado). x,y = posição no croqui (628x568) */
+var CROQUI='data:image/jpeg;base64,__CROQUI__';
+var MESAS=[
+ {id:'1',a:'Térreo',min:4,max:5,x:441,y:103},{id:'2',a:'Térreo',min:4,max:5,x:391,y:103},{id:'3',a:'Térreo',min:4,max:5,x:337,y:103},{id:'4',a:'Térreo',min:4,max:5,x:289,y:103},
+ {id:'5',a:'Térreo',min:2,max:3,x:409,y:145,nota:'3 com banqueta extra'},{id:'6',a:'Térreo',min:2,max:3,x:357,y:144,nota:'3 com banqueta extra'},{id:'7',a:'Térreo',min:2,max:3,x:308,y:144,nota:'3 com banqueta extra'},
+ {id:'8',a:'Térreo',min:8,max:8,x:286,y:205},
+ {id:'Sofá',a:'Térreo',min:2,max:2,x:213,y:190},{id:'Bancada',a:'Térreo',min:4,max:4,x:498,y:222},{id:'Palco',a:'Térreo',min:null,max:null,x:458,y:146,nota:'capacidade a definir'},
+ {id:'9',a:'Andar superior',min:4,max:4,x:334,y:533},{id:'10',a:'Andar superior',min:4,max:4,x:382,y:530},{id:'11',a:'Andar superior',min:2,max:2,x:420,y:530},
+ {id:'12',a:'Andar superior',min:4,max:5,x:416,y:467},{id:'13',a:'Andar superior',min:4,max:5,x:366,y:467},{id:'14',a:'Andar superior',min:2,max:3,x:242,y:484},
+ {id:'15',a:'Andar superior',min:4,max:4,x:162,y:484},{id:'18',a:'Andar superior',min:4,max:4,x:100,y:484},
+ {id:'16',a:'Andar superior',min:7,max:7,x:160,y:406,nota:'até 7'},{id:'17',a:'Andar superior',min:7,max:7,x:101,y:406,nota:'até 7'}];
+var MZ_JUNTAVEIS=['1','2','3','4'];   /* só 1 a 4 podem ser juntadas; cada mesa a mais soma 3 lugares (4–5 → 7–8 → 10–11 → 13–14) */
+function mzTokens(s){return String(s||'').split(/[+,]/).map(function(x){return x.trim()}).filter(Boolean)}
+function mzById(id){return MESAS.filter(function(m){return m.id===id})[0]}
+function mzCap(ids){var ms=ids.map(mzById).filter(Boolean);if(!ms.length)return null;
+ var jn=ms.length>1&&ms.every(function(m){return MZ_JUNTAVEIS.indexOf(m.id)>=0});
+ if(jn){var n=ms.length;return{min:3*n+1,max:3*n+2,juntas:true}}
+ var mn=0,mx=0,nd=false;ms.forEach(function(m){if(m.min==null){nd=true}else{mn+=m.min;mx+=m.max}});return{min:mn,max:mx,nd:nd}}
+function mzOcupadas(r){var o={};S.reservas.forEach(function(x){if(x.prot===r.prot||x.dia!==r.dia||!x.mesa)return;mzTokens(x.mesa).forEach(function(t){o[t]=x.prot})});return o}
+function mzSugerir(r,oc){var N=r.pessoas.length,and=r.andar||'',out=[];
+ var liv=MESAS.filter(function(m){return m.min!=null&&!oc[m.id]&&(!and||m.a===and)});
+ liv.filter(function(m){return m.max>=N}).sort(function(a,b){return(a.min>=N?0:1)-(b.min>=N?0:1)||(a.max-N)-(b.max-N)}).slice(0,3).forEach(function(m){out.push({ids:[m.id],cap:{min:m.min,max:m.max}})});
+ if(N>5||!out.length){if(!and||and==='Térreo'){var ord=['1','2','3','4'],livre=function(i){return !oc[ord[i]]};
+  for(var n=2;n<=4;n++){var achou=null;for(var i=0;i+n<=4&&!achou;i++){var ok=true;for(var k=i;k<i+n;k++)if(!livre(k))ok=false;if(ok&&3*n+2>=N)achou=ord.slice(i,i+n)}
+   if(achou){out.push({ids:achou,cap:{min:3*n+1,max:3*n+2,juntas:true}});break}}}}
+ return out}
+function abrirMesa(r){var N=r.pessoas.length,oc=mzOcupadas(r),SEL=mzTokens(r.mesa),sg=mzSugerir(r,oc);
+ var h='<p>'+esc(r.pessoas[0].nome)+' · <b>'+N+' pessoa(s)</b>'+(r.andar?' · '+esc(r.andar):'')+'</p>'+(r.obs?'<p class="mut"><b>Obs. do cliente:</b> '+esc(r.obs)+'</p>':'');
+ h+='<div class="sgs" id="mzSg">'+(sg.length?'<span class="mut">Sugestões:</span>'+sg.map(function(s,i){return'<button class="s" data-i="'+i+'">'+(s.cap.juntas?'Juntar mesas ':(/^\d+$/.test(s.ids[0])?'Mesa ':''))+esc(s.ids.join(' + '))+' · '+s.cap.min+(s.cap.max!==s.cap.min?'–'+s.cap.max:'')+' lugares</button>'}).join(''):'<span class="mut">Nenhuma mesa livre comporta o grupo'+(r.andar?' em '+esc(r.andar):'')+'. Combine manualmente no croqui.</span>')+'</div>';
+ h+='<div class="cq">'+'<img src="'+CROQUI+'" alt="Croqui das mesas">'+MESAS.map(function(m){var lab=m.id==='Bancada'?'Banc.':m.id;return'<button type="button" class="mz'+(m.min==null?' nd':'')+'" data-id="'+esc(m.id)+'" style="left:'+(m.x/628*100).toFixed(2)+'%;top:'+(m.y/568*100).toFixed(2)+'%" title="'+esc((/^\d+$/.test(m.id)?'Mesa ':'')+m.id+(m.min!=null?' · '+m.min+(m.max!==m.min?'–'+m.max:'')+' lugares':'')+(m.nota?' ('+m.nota+')':''))+'">'+esc(lab)+'</button>'}).join('')+'</div>';
+ h+='<p class="mut" id="mzInf" style="margin:2px 0"></p><p class="mut" style="margin:2px 0;font-size:12px">Verde: livre · Vermelho: já reservada nesta noite · Dourado: selecionada · Borda branca: sugerida · Cinza tracejado: capacidade a definir.</p><label>Mesa (pode digitar livremente; use + para mais de uma)</label><input type="text" id="f1" maxlength="30" value="'+esc(r.mesa||'')+'" placeholder="Ex.: 12 ou 1+2"><p class="mut" style="margin:4px 0 0">Deixe em branco para limpar.</p>';
+ modal('Mesa da reserva '+esc(r.prot),h,'Salvar mesa',function(f,cb){run('gReservaMesa',[SES,r.prot,val('f1')],cb)});
+ var md=document.querySelector('.mod');md.style.maxWidth='680px';
+ function pinta(){var sug={};sg.forEach(function(s){s.ids.forEach(function(i){sug[i]=1})});
+  [].forEach.call(md.querySelectorAll('.mz'),function(b){var id=b.getAttribute('data-id');b.classList.toggle('oc',!!oc[id]);b.classList.toggle('sel',SEL.indexOf(id)>=0);b.classList.toggle('sg',!!sug[id]&&SEL.indexOf(id)<0&&!oc[id]);if(oc[id])b.title=b.title+' · reservada: '+oc[id]});
+  var c=mzCap(SEL),t='';if(c){t='Selecionado: <b>'+esc(SEL.join(' + '))+'</b> · '+c.min+(c.max!==c.min?'–':'')+(c.max!==c.min?c.max:'')+' lugares'+(c.juntas?' (mesas juntas)':'')+(c.nd?' (há mesa com capacidade a definir)':'');if(!c.nd&&c.max<N)t+=' · <b style="color:#ffb39e">menor que o grupo ('+N+')</b>'}
+  md.querySelector('#mzInf').innerHTML=t;}
+ function sync(){md.querySelector('#f1').value=SEL.join('+');pinta()}
+ md.querySelector('.cq').addEventListener('click',function(e){var b=e.target.closest('.mz');if(!b)return;var id=b.getAttribute('data-id');if(oc[id])return;var i=SEL.indexOf(id);if(i>=0)SEL.splice(i,1);else SEL.push(id);sync()});
+ md.querySelector('#mzSg').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;SEL=sg[+b.getAttribute('data-i')].ids.slice();sync()});
+ md.querySelector('#f1').addEventListener('input',function(){SEL=mzTokens(this.value);pinta()});
+ pinta()}
 function modal(titulo,corpo,botao,envia){var m=document.createElement('div');m.className='mask';m.innerHTML='<div class="mod"><h2>'+titulo+'</h2>'+corpo+'<div class="bad" id="mErr"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button id="mX">Fechar</button><button class="p" id="mOk">'+botao+'</button></div></div>';document.body.appendChild(m);
  var forcar=false;$('mX').onclick=function(){m.remove()};
  $('mOk').onclick=function(){if(busy)return;busy=true;$('mOk').disabled=true;$('mErr').textContent='';
@@ -310,7 +356,7 @@ document.addEventListener('click',function(e){var t=e.target;
  if(a==='wr'){if(busy)return;busy=true;run('gWhatsReenviar',[SES,Number(l)],function(r){busy=false;if(sessaoExpirou(r))return;if(r&&r.ok===false){toast(msgErro(r));return}S=r;toast('Reenvio na fila');render()});return}
  if(a==='rb'){var nb=r.pessoas.filter(function(p){return p.bonif}).length===r.pessoas.length;if(busy)return;busy=true;run('gReservaBonificar',[SES,id,[],!nb],function(x){busy=false;if(sessaoExpirou(x))return;if(x&&x.ok===false){toast(msgErro(x));return}S=x;toast(nb?'Bonificação removida':'Entrada bonificada marcada');render()});return}
  if(a==='rbp'){if(busy)return;busy=true;run('gReservaBonificar',[SES,id,[Number(l)],t.getAttribute('data-m')==='1'],function(x){busy=false;if(sessaoExpirou(x))return;if(x&&x.ok===false){toast(msgErro(x));return}S=x;toast(t.getAttribute('data-m')==='1'?'Entrada bonificada marcada':'Bonificação removida');render()});return}
- if(a==='rmesa')modal('Mesa da reserva '+esc(r.prot),'<p>'+esc(r.pessoas[0].nome)+' · '+r.pessoas.length+' pessoa(s)'+(r.andar?' · '+esc(r.andar):'')+'</p>'+(r.obs?'<p class="mut"><b>Obs. do cliente:</b> '+esc(r.obs)+'</p>':'')+'<label>Mesa</label><input type="text" id="f1" maxlength="30" value="'+esc(r.mesa||'')+'" placeholder="Ex.: 12 ou Balcão 3"><p class="mut" style="margin:4px 0 0">Deixe em branco para limpar.</p>','Salvar mesa',function(f,cb){run('gReservaMesa',[SES,id,val('f1')],cb)});
+ if(a==='rmesa'){abrirMesa(r);return}
  if(a==='rm')modal('Mudar reserva '+esc(r.prot)+' de noite','<label>Nova noite</label><select id="f1">'+opcoesDia(0,r.dia)+'</select>','Mover',function(f,cb){run('gReservaMover',[SES,id,Number(val('f1')),f],cb)});
  if(a==='rc')modal('Cancelar reserva '+esc(r.prot),'<p>'+r.pessoas.map(function(p){return esc(p.nome)}).join(', ')+'</p><p class="sub">A vaga é liberada na hora.</p>','Cancelar reserva',function(f,cb){run('gReservaCancelar',[SES,id],cb)});
  if(a==='rap')modal('Incluir pessoas na reserva '+esc(r.prot),'<label>Nomes completos (um por linha)</label><textarea id="f1" rows="6" placeholder="Maria Souza&#10;João Pereira"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="f2" style="width:auto"> Entrada bonificada (não cobrar)</label>','Incluir',function(f,cb){var bn=$('f2').checked,lista=val('f1').split(/\n/).map(function(x){var q=x.split(';');return{nome:(q[0]||'').trim(),tel:(q[1]||'').trim(),bonif:bn}}).filter(function(x){return x.nome||x.tel});run('gReservaPessoas',[SES,id,lista,f],cb)});

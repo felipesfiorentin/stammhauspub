@@ -20,7 +20,7 @@ g = HDR_G + rd('Comum.src.gs') + '\n' + rd('Code.src.gs') + '\n' + rd('Setup.src
 HDR_P = "/* =====================================================================\n * Das Stammhaus Pub — RESERVAS DO PÚBLICO. ARQUIVO ÚNICO (Code.gs). Projeto separado do dos convidados.\n * ===================================================================== */\n"
 p = HDR_P + rd('Comum.src.gs') + '\n' + rd('Publico.src.gs').replace("'__SHEET_ID__'", "'%s'" % sid) + '\n' + rd('Whats.src.gs')
 pt = rd('Publico.template.html').replace('__LOGO__', logo).replace('__IMGBASE__', IMGBASE).replace('__LOGOD__', base64.b64encode(rd('logo_dark.png','rb')).decode())
-for d, name, txt in (('convidados', 'Code.gs', g), ('convidados', 'Painel.html', rd('Painel.html').replace('__LOGOD__', base64.b64encode(rd('logo_dark.png','rb')).decode()).replace('__LOGOL__', base64.b64encode(rd('logo_login.png','rb')).decode())),
+for d, name, txt in (('convidados', 'Code.gs', g), ('convidados', 'Painel.html', rd('Painel.html').replace('__CROQUI__', base64.b64encode(rd('croqui.jpg','rb')).decode()).replace('__LOGOD__', base64.b64encode(rd('logo_dark.png','rb')).decode()).replace('__LOGOL__', base64.b64encode(rd('logo_login.png','rb')).decode())),
                      ('publico', 'Code.gs', p), ('publico', 'Index.html', pt)):
     os.makedirs(os.path.join(out, d), exist_ok=True)
     open(os.path.join(out, d, name), 'w', encoding='utf-8').write(txt)

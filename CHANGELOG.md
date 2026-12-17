@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-17 — croqui de mesas e sugestão de lugares no painel
+- "Definir mesa" abre o croqui (src/croqui.jpg) com as mesas clicáveis, ocupação da noite (mesas já atribuídas em outras reservas do mesmo dia) e sugestões conforme tamanho do grupo e ambiente escolhido.
+- Capacidades em MESAS (src/Painel.html), informadas por Felipe; mesas 1 a 4 podem ser juntadas (+3 lugares por mesa adicional). Mesa do palco sem capacidade definida (não é sugerida).
+- Testes: tests/e2e35.js.
+
 ## 2026-12-17 — observações na reserva e mesa no painel
 - Formulário público: campo "Observações" (opcional, até 300 caracteres); gravado na coluna O da aba Reservas (1ª pessoa da reserva).
 - Painel de gestão: botão "Definir mesa" por reserva (coluna P, todas as pessoas da reserva; pessoas incluídas depois herdam a mesa); observação e mesa aparecem na reserva e na lista impressa.
