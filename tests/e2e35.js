@@ -25,7 +25,7 @@ ok(r.s12.length===0,'grupo de 12 com mesas 1 e 2 ocupadas: só 3+4 livres (máx 
 ok(r.s20.length===0,'grupo de 20: sem sugestão automática');
 // UI
 await pg.evaluate(()=>{window.run=function(fn,a,cb){window.__ran=[fn,a];cb&&cb({ok:true})};window.SES='tok';window.val=window.val||function(i){return document.getElementById(i).value};abrirMesa({prot:'RX',dia:'2026-12-18',andar:'Térreo',mesa:'',obs:'teste',pessoas:[{nome:'Zé'},{nome:'Ana'},{nome:'Lu'}]})});
-const nb=await pg.$$eval('.mz',b=>b.length);ok(nb===21,'21 marcadores no croqui ('+nb+')');
+const nb=await pg.$$eval('.mz',b=>b.length);ok(nb===22,'22 marcadores no croqui ('+nb+')');
 ok(await pg.$eval('.mz[data-id="1"]',b=>b.classList.contains('oc')),'mesa 1 marcada ocupada');
 await pg.click('.mz[data-id="5"]');
 ok((await pg.inputValue('#f1'))==='5'&&/Selecionado/.test(await pg.textContent('#mzInf')),'clique seleciona e preenche o campo');
