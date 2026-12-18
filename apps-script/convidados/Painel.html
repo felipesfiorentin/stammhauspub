@@ -310,7 +310,7 @@ var MZ_JUNTAVEIS=['1','2','3','4'];   /* só 1 a 4 podem ser juntadas; cada mesa
 function mzTokens(s){return String(s||'').split(/[+,]/).map(function(x){return x.trim()}).filter(Boolean)}
 function mzById(id){return MESAS.filter(function(m){return m.id===id})[0]}
 function mzCap(ids){var ms=ids.map(mzById).filter(Boolean);if(!ms.length)return null;
- var jn=ms.length>1&&ms.every(function(m){return MZ_JUNTAVEIS.indexOf(m.id)>=0});
+ var ix=ms.map(function(m){return MZ_JUNTAVEIS.indexOf(m.id)}).sort(),jn=ms.length>1&&ix[0]>=0&&ix.every(function(v,i){return i===0||v===ix[i-1]+1});
  if(jn){var n=ms.length;return{min:3*n+1,max:3*n+2,juntas:true}}
  var mn=0,mx=0,nd=false;ms.forEach(function(m){if(m.min==null){nd=true}else{mn+=m.min;mx+=m.max}});return{min:mn,max:mx,nd:nd}}
 function mzOcupadas(r){var o={};S.reservas.forEach(function(x){if(x.prot===r.prot||x.dia!==r.dia||!x.mesa)return;mzTokens(x.mesa).forEach(function(t){o[t]=x.prot})});return o}
@@ -318,8 +318,8 @@ function mzSugerir(r,oc){var N=r.pessoas.length,and=r.andar||'',out=[];
  var liv=MESAS.filter(function(m){return m.min!=null&&!oc[m.id]&&(!and||m.a===and)});
  liv.filter(function(m){return m.max>=N}).sort(function(a,b){return(a.min>=N?0:1)-(b.min>=N?0:1)||(a.max-N)-(b.max-N)}).slice(0,3).forEach(function(m){out.push({ids:[m.id],cap:{min:m.min,max:m.max}})});
  if(N>5||!out.length){if(!and||and==='Térreo'){var ord=['1','2','3','4'],livre=function(i){return !oc[ord[i]]};
-  for(var n=2;n<=4;n++){var achou=null;for(var i=0;i+n<=4&&!achou;i++){var ok=true;for(var k=i;k<i+n;k++)if(!livre(k))ok=false;if(ok&&3*n+2>=N)achou=ord.slice(i,i+n)}
-   if(achou){out.push({ids:achou,cap:{min:3*n+1,max:3*n+2,juntas:true}});break}}}}
+  for(var n=2;n<=4;n++){var achou=[];for(var i=0;i+n<=4;i++){var ok=true;for(var k=i;k<i+n;k++)if(!livre(k))ok=false;if(ok&&3*n+2>=N)achou.push(ord.slice(i,i+n))}
+   if(achou.length){achou.forEach(function(a){out.push({ids:a,cap:{min:3*n+1,max:3*n+2,juntas:true}})});break}}}}
  return out}
 function abrirMesa(r){var N=r.pessoas.length,oc=mzOcupadas(r),SEL=mzTokens(r.mesa),sg=mzSugerir(r,oc);
  var h='<p>'+esc(r.pessoas[0].nome)+' · <b>'+N+' pessoa(s)</b>'+(r.andar?' · '+esc(r.andar):'')+'</p>'+(r.obs?'<p class="mut"><b>Obs. do cliente:</b> '+esc(r.obs)+'</p>':'');
