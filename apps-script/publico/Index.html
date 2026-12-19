@@ -126,7 +126,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     <p class="eyebrow">Próximas noites · Canoinhas</p>
     <h1>Reserve a sua noite no Das Stammhaus</h1>
     <p class="lead">Música ao vivo, chopp de qualidade e a atmosfera de um pub europeu feito para durar. Escolha a sua noite e garanta o seu lugar.</p>
-    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior são confirmadas pela nossa equipe. Reservas online até as <span class="enc">18h45</span> do dia.</span></div>
+    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda da noite. Reservas online até as <span class="enc">20h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</span></div>
     <div id="noites"><p class="hint">Carregando as noites…</p></div>
     <div id="cal" class="cal"></div>
     <p class="err" id="home-msg"></p>
@@ -144,12 +144,12 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <div class="qtd" id="qtd"></div>
       <p class="hint" id="qtd-h"></p>
       <div id="pessoas"></div>
-      <label>Onde prefere ficar?</label>
+      <label>Qual ambiente prefere? <small style="font-weight:400;color:#b9b5a6">(preferência, sujeita à disponibilidade)</small></label>
       <div class="and" id="andar"><button type="button" class="ghost" data-a="Térreo"><b>Térreo</b><small>Mais perto do palco</small></button><button type="button" class="ghost" data-a="Andar superior"><b>Andar superior</b><small>Mais calmo</small></button></div>
       <p class="err" id="e-andar"></p>
       <label for="obs" style="margin-top:14px">Observações <small style="font-weight:400;color:#b9b5a6">(opcional)</small></label>
       <textarea id="obs" rows="3" maxlength="300" placeholder="Algo importante que queira nos contar (comemoração, acessibilidade, restrição alimentar…)"></textarea>
-      <p class="hint">A sua reserva e a escolha entre térreo e andar superior serão confirmadas pela nossa equipe, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h45</span> do dia da noite.</p>
+      <p class="hint">A escolha entre térreo e andar superior é apenas uma <b>preferência</b>, sujeita à disponibilidade conforme a demanda da noite. A nossa equipe confirma a reserva e o ambiente, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">20h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="consent">Ao tocar em “Enviar reserva”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
       <p class="err" id="e-geral"></p>
@@ -163,7 +163,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     <h1>Recebemos a sua reserva!</h1>
     <p class="lead" id="ok-lead"></p>
     <div class="card" style="text-align:left"><dl class="sum" id="ok-sum" style="margin:0"></dl></div>
-    <div class="aviso-box" style="text-align:left"><b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente escolhido (térreo ou andar superior). Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
+    <div class="aviso-box" style="text-align:left"><b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente; a sua escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
     <button class="btn" id="ok-add">Adicionar mais pessoas</button>
     <button class="danger" id="ok-cancel">Cancelar esta reserva</button>
     <button class="ghost" id="ok-home">Voltar ao início</button>
@@ -250,7 +250,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     if(d.length)o='('+d.slice(0,2);if(d.length>2)o+=') '+d.slice(2,7);if(d.length>7)o+='-'+d.slice(7);el.value=o})}
   function aplicaInfo(){
     [].forEach.call(document.querySelectorAll('.ate'),function(e){e.textContent=INFO.ate});
-    [].forEach.call(document.querySelectorAll('.enc'),function(e){var c=String(INFO.corte||'18:45').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)});e.textContent=c});
+    [].forEach.call(document.querySelectorAll('.enc'),function(e){var c=String(INFO.corte||'20:00').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)});e.textContent=c});
     [].forEach.call(document.querySelectorAll('.mx'),function(e){e.textContent=INFO.max});
     var d=String(INFO.whatsapp||'').replace(/\D/g,'');if(d.length>=12){ZAP=d;$('zap-rodape').href=zapLink()}}
 
@@ -332,9 +332,9 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 
   /* ---- FORMULÁRIO ---- */
   function avisoEnc(){
-    var c=String(INFO.corte||'18:45').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)}),o=$('enc-av');
-    if(!o){o=document.createElement('div');o.id='enc-av';o.className='encav';o.setAttribute('role','alertdialog');document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.style.display='none'}}
-    o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Você pode vir sem reserva: é só chegar.</p><button type="button" class="btn">Entendi</button></div>';o.style.display='flex'}
+    var c=String(INFO.corte||'20:00').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)}),o=$('enc-av');
+    if(!o){o=document.createElement('div');o.id='enc-av';o.className='encav';o.setAttribute('role','alertdialog');document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'||e.target.tagName==='A')o.style.display='none'}}
+    o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Para reservar agora, fale conosco pelo WhatsApp <b>(47) 99250-5290</b>. Você também pode vir sem reserva: é só chegar.</p><a class="btn" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px" href="https://wa.me/5547992505290?text='+encodeURIComponent('Olá! Gostaria de fazer uma reserva para hoje no Das Stammhaus.')+'">Chamar no WhatsApp</a><button type="button" class="btn" style="background:transparent;border:1px solid #B47E00;color:#EAE7DA">Fechar</button></div>';o.style.display='flex'}
   function abrir(n){
     if(n&&n.encerrada){avisoEnc();return}
     N=n;QTD=1;ANDAR='';$('obs').value='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
@@ -373,7 +373,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       if(!NOME_RE.test(p.nome)||p.nome.split(' ').length<2){erro('nome'+i,'Informe o nome completo '+quem+' (nome e sobrenome).');ok=false}
       else{var k=p.nome.toLowerCase();if(ns[k]){erro('nome'+i,'Este nome aparece duas vezes na reserva.');ok=false}ns[k]=1}
       if(i===0&&!TEL_RE.test(p.tel)){erro('tel'+i,'Informe o seu celular no formato (42) 99999-9999.');ok=false}});
-    if(!ANDAR){erro('andar','Escolha onde prefere ficar: térreo ou andar superior.');ok=false}
+    if(!ANDAR){erro('andar','Escolha o ambiente de sua preferência: térreo ou andar superior.');ok=false}
     return ok}
   $('btn-res').onclick=function(){
     if(!validar())return;var b=$('btn-res');busy(b,true,'Reservando…');
@@ -391,7 +391,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     $('ok-lead').textContent='Mal podemos esperar para receber '+(s.pessoas.length>1?'vocês':'você')+' nesta noite especial, '+s.pessoas[0].nome.split(' ')[0]+'.';
     $('ok-sum').innerHTML='<dt>Noite</dt><dd>'+esc(s.diaLabel)+(s.atracao?' · '+esc(s.atracao):'')+'</dd>'
       +'<dt>Pessoas ('+s.pessoas.length+')</dt><dd>'+s.pessoas.map(function(p,i){return esc(p.nome)+(p.tel||i===0?'<br><span class="hint">'+esc(p.tel)+(i===0?(p.tel?' · ':'')+'titular':'')+'</span>':'')}).join('<br>')+'</dd>'
-      +(s.andar?'<dt>Ambiente</dt><dd>'+esc(s.andar)+(s.andar==='Térreo'?' · mais perto do palco':' · mais calmo')+'</dd>':'')
+      +(s.andar?'<dt>Ambiente (preferência)</dt><dd>'+esc(s.andar)+(s.andar==='Térreo'?' · mais perto do palco':' · mais calmo')+' · sujeito à disponibilidade</dd>':'')
       +'<dt>Reserva válida até</dt><dd>'+esc(s.ate||INFO.ate)+'</dd>'
       +'<dt>Protocolo</dt><dd><b>'+esc(s.protocolo)+'</b></dd>';
     $('ok-cancel').classList.remove('hide');$('ok-add').classList.toggle('hide',s.pessoas.length>=INFO.max);ir('s-ok')}

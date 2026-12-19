@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 2026-12-19 — reservas online até as 20h, data/hora da reserva e ambiente como preferência
+- Reservas online encerram às 20h do dia da noite (Config `reserva_limite_hora`, padrão 20:00; a chave antiga `reserva_encerra_as` deixou de ser usada). Depois disso o site e o servidor orientam falar no WhatsApp (47) 99250-5290 (botão no aviso).
+- Data e hora em que a reserva foi feita (coluna A da aba Reservas) aparecem no painel, na lista de portaria e nos PDFs (alfabético: na linha da 1ª pessoa; por grupo: no cabeçalho do grupo).
+- Textos do formulário, aviso de sucesso, ingresso e programação: escolha térreo/andar superior é preferência, sujeita à disponibilidade.
+- Testes: tests/e2e36.js (rodar com FAKE_AT e EXPECT, ver fakedate2.js).
+
 ## 2026-12-17 — croqui de mesas e sugestão de lugares no painel
 - "Definir mesa" abre o croqui (src/croqui.jpg) com as mesas clicáveis, ocupação da noite (mesas já atribuídas em outras reservas do mesmo dia) e sugestões conforme tamanho do grupo e ambiente escolhido.
 - Capacidades em MESAS (src/Painel.html), informadas por Felipe; mesas 1 a 4 podem ser juntadas (+3 lugares por mesa adicional). Mesa do palco sem capacidade definida (não é sugerida).
