@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 2026-12-19 (3) — limite 18h e noite de 24/12
+- Padrão de `reserva_limite_hora` agora 18:00.
+- Noites especiais (`NOITES_ESPECIAIS_` em Comum.src.gs): 24/12/2026 abre às 23h e a reserva vale até 00h; exibido no calendário, ingresso, programação do site e comprovante.
+
 ## 2026-12-19 (2) — limite de reservas online passa para 19h
 - Padrão de `reserva_limite_hora` agora 19:00 (textos do site e testes ajustados). A validade da reserva ("vale até as 20h") não mudou.
 

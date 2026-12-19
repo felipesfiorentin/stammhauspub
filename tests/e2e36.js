@@ -37,15 +37,15 @@ const R=x=>JSON.parse(JSON.stringify(x));
  ok(!!n0,'noite de hoje existe na programação de teste ('+isoHoje+')');
  const mk=(nome,tel)=>({dia:n0.dia,pessoas:[{nome,tel}],andar:'Térreo',cli:'c'+nome,site:''});
  if(process.env.EXPECT==='aberto'){
-  ok(n0.encerrada===false,'18h30: noite ainda aberta (corte 19h)');
-  const r=R(w.pub.reservar(mk('Hora Certa Silva','(42) 99777-0001')));ok(r.ok===true,'18h30: reserva aceita');
+  ok(n0.encerrada===false,'17h30: noite ainda aberta (corte 18h)');
+  const r=R(w.pub.reservar(mk('Hora Certa Silva','(42) 99777-0001')));ok(r.ok===true,'17h30: reserva aceita');
   const e=R(w.guest.painel(K));const g=e.reservas.find(x=>x.pessoas.some(p=>p.nome==='Hora Certa Silva'));
-  ok(g&&/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(g.criada)&&/ 18:3\d$/.test(g.criada),'painel traz data/hora da reserva ('+(g&&g.criada)+')');
+  ok(g&&/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(g.criada)&&/ 17:3\d$/.test(g.criada),'painel traz data/hora da reserva ('+(g&&g.criada)+')');
  } else {
-  ok(n0.encerrada===true,'19h05: noite encerrada');
+  ok(n0.encerrada===true,'18h05: noite encerrada');
   const r=R(w.pub.reservar(mk('Tarde Demais Souza','(42) 99777-0002')));
-  ok(r.ok===false&&/19h/.test(r.msg)&&/\(47\) 99250-5290/.test(r.msg),'19h05: recusada com aviso de WhatsApp ('+(r.msg||'').slice(0,90)+')');
-  ok(!rows().find(x=>x[4]==='Tarde Demais Souza'),'19h05: nada gravado');
+  ok(r.ok===false&&/18h/.test(r.msg)&&/\(47\) 99250-5290/.test(r.msg),'18h05: recusada com aviso de WhatsApp ('+(r.msg||'').slice(0,90)+')');
+  ok(!rows().find(x=>x[4]==='Tarde Demais Souza'),'18h05: nada gravado');
  }
  console.log(out.join('\n'));process.exit(0)
 })();

@@ -93,7 +93,7 @@ function cfg_() {
     consumacao: (o.consumacao_minima === '' || o.consumacao_minima == null || !isFinite(Number(o.consumacao_minima)) || Number(o.consumacao_minima) < 0) ? 100 : Number(o.consumacao_minima),   // alternativa ao couvert: consumação mínima por pessoa (R$)
     maxPessoas: Math.max(1, Math.min(Math.floor(Number(o.max_pessoas_reserva)) || 10, 20)),   // hiperparâmetro (aba Config): pessoas por reserva do público; padrão 10, limite de segurança 20
     reservaAte: String(o.reserva_valida_ate || '20h').trim(),
-    reservaCorte: String(o.reserva_limite_hora || '19:00').trim(),   // reservas online do dia fecham nesse horário (padrão 19:00; chave nova, a antiga reserva_encerra_as é ignorada)
+    reservaCorte: String(o.reserva_limite_hora || '18:00').trim(),   // reservas online do dia fecham nesse horário (padrão 18:00; chave nova, a antiga reserva_encerra_as é ignorada)
     confirmarAte: String(o.confirmar_ate || '14h').trim(),   // prazo pedido no lembrete de confirmação (meio-dia do dia do evento)
     urlApp: String(o.url_app_convidados || '').trim(),
     pendAc: String(o.pendente_conta_acompanhante || 'SIM').trim().toUpperCase() !== 'NAO',
@@ -109,9 +109,13 @@ function cfg_() {
 var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
+/* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
+var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}};
+function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
+function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
-/* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 19:00) */
-function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '19:00')); var h = m ? +m[1] : 19, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
+/* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 18:00) */
+function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '18:00')); var h = m ? +m[1] : 18, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
 function encerrada_(iso, cfg, agora) {
   agora = agora || new Date();
   if (String(iso) !== Utilities.formatDate(agora, TZ, 'yyyy-MM-dd')) return false;
@@ -374,7 +378,7 @@ function programacaoPublica_() {
   var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), cfgP = cfg_();
   var lim = isoMais_(hoje, cfgP.reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
   var out = {ok: true, noites: ordemDias_(prog).filter(function (d) { return prog[d].iso && prog[d].iso >= hoje && prog[d].iso <= lim && prog[d].aberto; }).map(function (d) {
-    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
+    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, abre: abreDe_(p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
   }), politica: {couvert: cfgP.couvert, consumacao: cfgP.consumacao}};
   cachePut_('prog_v2', out, 60); return out;
 }
@@ -414,7 +418,7 @@ function dados_() {
   var conv = dias.length ? convLeve_() : [], confs = dias.length ? confs_() : [], resv = dias.length ? reservas_() : [];
   var noites = dias.map(function (d) {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
-    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
+    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
   var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg)};
   cachePut_('dados_v2', out, 25); return out;
@@ -445,7 +449,7 @@ function validarReserva_(p, cfg, prog, off) {
 
 function resumoRes_(prot, dia, prog, pessoas, cfg, andar) {
   var p = prog[dia] || {};
-  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: cfg.reservaAte, andar: andar || ''};
+  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: ateDe_(cfg, p.iso), abre: abreDe_(p.iso), andar: andar || ''};
 }
 
 function reservar_(p) {
