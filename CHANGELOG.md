@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-19 (4) — reserva é solicitação
+- Textos do formulário, comprovante e avisos do site deixam claro que é uma solicitação de reserva e que não garante mesa automaticamente.
+
 ## 2026-12-19 (3) — limite 18h e noite de 24/12
 - Padrão de `reserva_limite_hora` agora 18:00.
 - Noites especiais (`NOITES_ESPECIAIS_` em Comum.src.gs): 24/12/2026 abre às 23h e a reserva vale até 00h; exibido no calendário, ingresso, programação do site e comprovante.

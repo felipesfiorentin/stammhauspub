@@ -125,8 +125,8 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   <section id="s-home">
     <p class="eyebrow">Próximas noites · Canoinhas</p>
     <h1>Reserve a sua noite no Das Stammhaus</h1>
-    <p class="lead">Música ao vivo, chopp de qualidade e a atmosfera de um pub europeu feito para durar. Escolha a sua noite e garanta o seu lugar.</p>
-    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é um extra, para garantir o seu lugar quando a casa lotar ou para ficar no seu canto favorito, pertinho do palco ou nas áreas do andar de cima.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda da noite. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</span></div>
+    <p class="lead">Música ao vivo, chopp de qualidade e a atmosfera de um pub europeu feito para durar. Escolha a sua noite e envie a sua solicitação de reserva.</p>
+    <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é uma solicitação opcional, para quem quer o seu canto favorito, pertinho do palco ou nas áreas do andar de cima. Ela não garante mesa automaticamente: depende da confirmação da nossa equipe e da disponibilidade.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda da noite. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</span></div>
     <div id="noites"><p class="hint">Carregando as noites…</p></div>
     <div id="cal" class="cal"></div>
     <p class="err" id="home-msg"></p>
@@ -135,7 +135,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   </section>
 
   <section id="s-form" class="hide">
-    <h1>Reserve o seu lugar nesta noite</h1>
+    <h1>Solicite a sua reserva nesta noite</h1>
     <div class="tk" id="tk" role="img" aria-label="Ingresso da noite"></div>
     <p class="tk-note" id="tk-note"></p>
     <div class="who"><b id="f-dia"></b><span id="f-at"></span></div>
@@ -149,21 +149,21 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <p class="err" id="e-andar"></p>
       <label for="obs" style="margin-top:14px">Observações <small style="font-weight:400;color:#b9b5a6">(opcional)</small></label>
       <textarea id="obs" rows="3" maxlength="300" placeholder="Algo importante que queira nos contar (comemoração, acessibilidade, restrição alimentar…)"></textarea>
-      <p class="hint">A escolha entre térreo e andar superior é apenas uma <b>preferência</b>, sujeita à disponibilidade conforme a demanda da noite. A nossa equipe confirma a reserva e o ambiente, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
+      <p class="hint"><b>Isto é uma solicitação de reserva e não garante mesa automaticamente:</b> a mesa depende da confirmação da nossa equipe e da disponibilidade. A escolha entre térreo e andar superior é apenas uma <b>preferência</b>, sujeita à disponibilidade conforme a demanda da noite. A nossa equipe confirma a reserva e o ambiente, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="consent">Ao tocar em “Enviar reserva”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
+      <p class="consent">Ao tocar em “Enviar solicitação de reserva”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. A reserva vale somente até as <span class="ate">20h</span>.</p>
       <p class="err" id="e-geral"></p>
-      <button class="btn" id="btn-res">Enviar reserva</button>
+      <button class="btn" id="btn-res">Enviar solicitação de reserva</button>
       <button class="ghost" id="f-voltar">Voltar</button>
     </div>
   </section>
 
   <section id="s-ok" class="hide center">
     <div class="tick">✓</div>
-    <h1>Recebemos a sua reserva!</h1>
+    <h1>Recebemos a sua solicitação de reserva!</h1>
     <p class="lead" id="ok-lead"></p>
     <div class="card" style="text-align:left"><dl class="sum" id="ok-sum" style="margin:0"></dl></div>
-    <div class="aviso-box" style="text-align:left"><b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente; a sua escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
+    <div class="aviso-box" style="text-align:left"><b>Esta é uma solicitação de reserva e não garante mesa automaticamente:</b> a mesa depende da confirmação da nossa equipe e da disponibilidade. <b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente; a sua escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
     <button class="btn" id="ok-add">Adicionar mais pessoas</button>
     <button class="danger" id="ok-cancel">Cancelar esta reserva</button>
     <button class="ghost" id="ok-home">Voltar ao início</button>
