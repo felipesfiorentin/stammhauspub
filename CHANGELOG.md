@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-19 (2) — limite de reservas online passa para 19h
+- Padrão de `reserva_limite_hora` agora 19:00 (textos do site e testes ajustados). A validade da reserva ("vale até as 20h") não mudou.
+
 ## 2026-12-19 — reservas online até as 20h, data/hora da reserva e ambiente como preferência
 - Reservas online encerram às 20h do dia da noite (Config `reserva_limite_hora`, padrão 20:00; a chave antiga `reserva_encerra_as` deixou de ser usada). Depois disso o site e o servidor orientam falar no WhatsApp (47) 99250-5290 (botão no aviso).
 - Data e hora em que a reserva foi feita (coluna A da aba Reservas) aparecem no painel, na lista de portaria e nos PDFs (alfabético: na linha da 1ª pessoa; por grupo: no cabeçalho do grupo).

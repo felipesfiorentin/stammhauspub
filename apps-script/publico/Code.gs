@@ -93,7 +93,7 @@ function cfg_() {
     consumacao: (o.consumacao_minima === '' || o.consumacao_minima == null || !isFinite(Number(o.consumacao_minima)) || Number(o.consumacao_minima) < 0) ? 100 : Number(o.consumacao_minima),   // alternativa ao couvert: consumação mínima por pessoa (R$)
     maxPessoas: Math.max(1, Math.min(Math.floor(Number(o.max_pessoas_reserva)) || 10, 20)),   // hiperparâmetro (aba Config): pessoas por reserva do público; padrão 10, limite de segurança 20
     reservaAte: String(o.reserva_valida_ate || '20h').trim(),
-    reservaCorte: String(o.reserva_limite_hora || '20:00').trim(),   // reservas online do dia fecham nesse horário (padrão 20:00; chave nova, a antiga reserva_encerra_as é ignorada)
+    reservaCorte: String(o.reserva_limite_hora || '19:00').trim(),   // reservas online do dia fecham nesse horário (padrão 19:00; chave nova, a antiga reserva_encerra_as é ignorada)
     confirmarAte: String(o.confirmar_ate || '14h').trim(),   // prazo pedido no lembrete de confirmação (meio-dia do dia do evento)
     urlApp: String(o.url_app_convidados || '').trim(),
     pendAc: String(o.pendente_conta_acompanhante || 'SIM').trim().toUpperCase() !== 'NAO',
@@ -110,8 +110,8 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
-/* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 20:00) */
-function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '20:00')); var h = m ? +m[1] : 20, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
+/* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 19:00) */
+function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '19:00')); var h = m ? +m[1] : 19, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
 function encerrada_(iso, cfg, agora) {
   agora = agora || new Date();
   if (String(iso) !== Utilities.formatDate(agora, TZ, 'yyyy-MM-dd')) return false;
