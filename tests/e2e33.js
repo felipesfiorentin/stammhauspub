@@ -10,4 +10,5 @@ ok(ctx.encerrada_('2026-12-11',cfg,at('23:10'))===true,'23:10 encerrada (mesmo d
 ok(ctx.encerrada_('2026-12-12',cfg,at('23:10'))===false,'noite de amanhã não é afetada');
 ok(ctx.corteMin_({reservaCorte:'18h45'})===1125&&ctx.corteMin_({reservaCorte:'19h'})===1140&&ctx.corteMin_({})===1080&&ctx.corteMin_({reservaCorte:'20:00'})===1200,'parse do horário (18:45, 18h45, 19h, padrão 18h)');
 ok(ctx.abreDe_('2026-12-24')==='23h'&&ctx.ateDe_({reservaAte:'20h'},'2026-12-24')==='00h'&&ctx.abreDe_('2026-12-23')==='18h'&&ctx.ateDe_({reservaAte:'20h'},'2026-12-23')==='20h','noite 24/12: abre 23h, reserva até 00h; demais dias padrão');
+ok(ctx.abreDe_('2026-12-27')==='14h','27/12 abre às 14h');
 process.exit(bad);

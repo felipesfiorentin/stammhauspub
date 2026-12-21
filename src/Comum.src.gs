@@ -107,7 +107,7 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
-var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}, '2026-12-27': {lista: true}};   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
+var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}, '2026-12-27': {lista: true, abre: '14h'}};   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
 function listaDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return !!(e && e.lista); }
 function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
 function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
