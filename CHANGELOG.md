@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 2026-12-21 — domingo 27/12 em modo lista; couvert mais claro
+- `NOITES_ESPECIAIS_['2026-12-27'] = {lista: true}`: a noite é criada/aberta automaticamente (não depende da aba Programacao; FECHADO a desliga), sem reserva de mesa nem escolha de ambiente; o público insere nome(s) na lista (mesmos limites, protocolo e cancelamento).
+- Programação/ingresso: couvert agora diz "Consumindo R$ 100 ou mais por pessoa, não paga o couvert".
+
 ## 2026-12-19 (4) — reserva é solicitação
 - Textos do formulário, comprovante e avisos do site deixam claro que é uma solicitação de reserva e que não garante mesa automaticamente.
 

@@ -110,7 +110,8 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
-var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}};
+var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}, '2026-12-27': {lista: true}};   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
+function listaDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return !!(e && e.lista); }
 function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
 function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
@@ -149,6 +150,7 @@ function valorDe_(cfg, p) {
 function entradaInfo_(cfg, p) {
   var custom = !!(p && p.valorCustom !== '' && p.valorCustom != null), v = valorDe_(cfg, p), t = custom ? (v === 0 ? 'livre' : 'valor') : entradaPadraoTipo_(p && p.iso);
   if (t === 'couvert' && !(v > 0)) t = 'livre';
+  if (p && listaDe_(p.iso) && !custom) return {tipo: 'lista', valor: 0, custom: false};
   var o = {tipo: t, valor: v, custom: custom};
   if (t === 'couvert') o.consumacao = cfg.consumacao;
   if (p && p.extra) o.extra = p.extra;
@@ -288,7 +290,14 @@ function prog_() {
     var vn = Number(String(ee[3] == null ? '' : ee[3]).replace(',', '.')); m[key].valorCustom = isFinite(vn) && vn >= 0 && String(ee[3] == null ? '' : ee[3]).trim() !== '' ? Math.round(vn * 100) / 100 : '';
     var sit = String(ee[1] || '').trim().toUpperCase(), isoP = m[key].iso;
     m[key].aberto = sit === 'FECHADO' ? false : sit === 'ABERTO' ? true : (m[key].atracao ? true : !padraoFechado_(isoP));
+    if (listaDe_(isoP) && sit !== 'FECHADO') m[key].aberto = true;
     m[key].showPadrao = showPadrao_(isoP); m[key].show = m[key].showCustom || m[key].showPadrao;
+  });
+  Object.keys(NOITES_ESPECIAIS_).forEach(function (iso) {   // noite de lista sem linha na Programacao: cria em memória
+    if (!listaDe_(iso)) return;
+    for (var k in m) { if (m[k].iso === iso) return; }
+    var q = iso.split('-'), key = Number(q.join('')), sem = DIAS_SEMANA[new Date(Date.UTC(+q[0], +q[1] - 1, +q[2])).getUTCDay() || 7];
+    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: ''};
   });
   return m;
 }
@@ -378,7 +387,7 @@ function programacaoPublica_() {
   var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), cfgP = cfg_();
   var lim = isoMais_(hoje, cfgP.reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
   var out = {ok: true, noites: ordemDias_(prog).filter(function (d) { return prog[d].iso && prog[d].iso >= hoje && prog[d].iso <= lim && prog[d].aberto; }).map(function (d) {
-    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, abre: abreDe_(p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
+    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
   }), politica: {couvert: cfgP.couvert, consumacao: cfgP.consumacao}};
   cachePut_('prog_v2', out, 60); return out;
 }
@@ -418,7 +427,7 @@ function dados_() {
   var conv = dias.length ? convLeve_() : [], confs = dias.length ? confs_() : [], resv = dias.length ? reservas_() : [];
   var noites = dias.map(function (d) {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
-    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
+    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
   var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg)};
   cachePut_('dados_v2', out, 25); return out;
@@ -442,6 +451,7 @@ function validarReserva_(p, cfg, prog, off) {
     if (nomes[nn]) return {campo: 'nome' + i, msg: 'Este nome aparece duas vezes na reserva.'};
     nomes[nn] = 1; out.push({nome: n, tel: t});
   }
+  if (listaDe_(prog[dia].iso)) p.andar = '';   // noite de lista: sem ambiente
   var andar = String(p.andar == null ? '' : p.andar).trim() === '' ? '' : andarNorm_(p.andar);
   if (String(p.andar == null ? '' : p.andar).trim() !== '' && !andar) return {campo: 'andar', msg: 'Escolha o ambiente: Térreo ou Andar superior.'};
   return {dia: dia, pessoas: out, andar: andar, obs: obsLimpa_(p.obs)};
@@ -449,7 +459,7 @@ function validarReserva_(p, cfg, prog, off) {
 
 function resumoRes_(prot, dia, prog, pessoas, cfg, andar) {
   var p = prog[dia] || {};
-  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: ateDe_(cfg, p.iso), abre: abreDe_(p.iso), andar: andar || ''};
+  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: ateDe_(cfg, p.iso), abre: abreDe_(p.iso), lista: listaDe_(p.iso), andar: andar || ''};
 }
 
 function reservar_(p) {
