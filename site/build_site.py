@@ -114,6 +114,7 @@ section{padding:90px 0}
 .day .a{padding:14px 20px 12px;text-align:center;font:700 22px/1.2 'Playfair Display',Georgia,serif}
 .day .ch{display:block;margin:0 20px 20px;padding:10px 8px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;letter-spacing:.03em;text-align:center;white-space:nowrap;overflow:hidden;background:#2a8a3f;color:#fff}
 .day .ch.c{background:#113325;color:#e8c25a}
+.day .ln{margin:-8px 20px 20px;padding:0;list-style:none;font:500 13px/1.4 Inter,sans-serif;color:#d9d4c3;text-align:left}.day .ln li{padding:6px 0;border-top:1px solid rgba(180,126,0,.3)}
 .day .ch.v{background:#0b2217;color:#e8c25a}
 .day .ch.x{background:transparent;color:#113325;border:1.5px dashed #113325;margin-top:-10px}
 .day:after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(22,36,27,.6);border-radius:6px;pointer-events:none}
@@ -462,12 +463,13 @@ PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function m0(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))}
 function hh(t){return String(t||'').replace(/^0/,'').replace(':00','h').replace(':','h')}
+function det(n){var e=n.entrada,L=e&&e.linhas;return L&&L.length?'<ul class="ln">'+L.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
 function chip(n){var e=n.entrada;if(!e)return '';var x=e.extra?'<span class="ch x">'+esc(e.extra)+'</span>':'';if(e.tipo==='lista')return '<span class="ch">Lista de nomes</span>'+x;if(e.tipo==='livre')return '<span class="ch">Sem couvert</span>'+x;if(e.tipo==='couvert')return '<span class="ch c">Couvert '+m0(e.valor)+'<br>Sem couvert se consumir '+m0(e.consumacao)+'+</span>'+x;return '<span class="ch v">Entrada '+m0(e.valor)+'</span>'+x}
 fetch('@@APP@@?p=programacao').then(function(r){return r.json()}).then(function(d){
  var L=(d&&d.noites)||[];if(d&&d.politica){var P=d.politica,m0=function(v){return 'R$ '+String(Number(v)%1?Number(v).toFixed(2).replace('.',','):Number(v))};document.getElementById('pcv').textContent='Couvert '+m0(P.couvert);document.getElementById('pcs').textContent='Consumindo '+m0(P.consumacao)+' ou mais por pessoa, não paga o couvert'}if(!L.length){msg.textContent='Programação em breve.';return}
  var M=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  el.innerHTML=L.map(function(n){var p=String(n.iso||'').split('-'),sem=String(n.label||'').split(',')[0].replace('-feira',''),a=String(n.atracao||'').split(' \u00b7 ');
-  return'<div class="day"><div class="d"><div class="l"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="h">Abertura <b>'+esc(n.abre||'18h')+'</b>'+(n.show?'<br>Show <b>'+esc(hh(n.show))+'</b>':'')+'</div></div><div class="a">'+esc(a[0]||'A confirmar')+'</div>'+chip(n)+'</div>'}).join('')
+  return'<div class="day"><div class="d"><div class="l"><b>'+esc(p[2])+'</b><span>'+esc(sem)+'<br>'+esc(M[+p[1]]||'')+'</span></div><div class="h">Abertura <b>'+esc(n.abre||'18h')+'</b>'+(n.show?'<br>Show <b>'+esc(hh(n.show))+'</b>':'')+'</div></div><div class="a">'+esc(a[0]||'A confirmar')+'</div>'+chip(n)+det(n)+'</div>'}).join('')
 ;[].forEach.call(el.querySelectorAll('.ch'),function(c){var f=13;while(c.scrollWidth>c.clientWidth&&f>8){f-=.5;c.style.fontSize=f+'px'}})}).catch(function(){msg.innerHTML='Não foi possível carregar a programação agora. <a href="/reservas/">Ver noites e reservar</a>.'})})();
 </script>'''.replace('@@IMG@@', PX(5858067,1600)).replace('@@APP@@', APP_PUB)
 

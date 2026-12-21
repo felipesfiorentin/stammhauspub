@@ -110,7 +110,15 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
-var NOITES_ESPECIAIS_ = {'2026-12-24': {abre: '23h', ate: '00h'}, '2026-12-27': {lista: true, abre: '14h', show: '16:30', extra: 'Chopp em dobro das 14h às 16h'}};   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
+var NOITES_ESPECIAIS_ = {
+  '2026-12-24': {abre: '23h', ate: '00h', show: ''},
+  '2026-12-27': {lista: true, abre: '14h', show: '15:30', linhas: [
+    'Chope em dobro: das 14h às 16h',
+    'Pagode ao vivo: a partir das 15h30',
+    'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação.',
+    'Eles: R$ 25 na lista antecipada ou R$ 40 na portaria.',
+    'Vai com as amigas? 5 mulheres chegando juntas ganham uma garrafa de espumante!']}
+};   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
 function listaDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return !!(e && e.lista); }
 function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
 function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
@@ -150,7 +158,7 @@ function valorDe_(cfg, p) {
 function entradaInfo_(cfg, p) {
   var custom = !!(p && p.valorCustom !== '' && p.valorCustom != null), v = valorDe_(cfg, p), t = custom ? (v === 0 ? 'livre' : 'valor') : entradaPadraoTipo_(p && p.iso);
   if (t === 'couvert' && !(v > 0)) t = 'livre';
-  if (p && listaDe_(p.iso) && !custom) { var ol = {tipo: 'lista', valor: 0, custom: false}; if (p.extra) ol.extra = p.extra; return ol; }
+  if (p && listaDe_(p.iso)) { var ol = {tipo: 'lista', valor: 0, custom: false, linhas: NOITES_ESPECIAIS_[p.iso].linhas || []}; if (p.extra) ol.extra = p.extra; return ol; }
   var o = {tipo: t, valor: v, custom: custom};
   if (t === 'couvert') o.consumacao = cfg.consumacao;
   if (p && p.extra) o.extra = p.extra;
@@ -295,14 +303,14 @@ function prog_() {
   });
   Object.keys(m).forEach(function (k) {   // show/adicional próprios de noites especiais (a Programacao tem prioridade se preenchida)
     var e = NOITES_ESPECIAIS_[m[k].iso]; if (!e) return;
-    if (e.show) m[k].show = e.show;   // o show definido aqui vale mesmo que a Programacao tenha outro horário
+    if (e.show !== undefined) m[k].show = e.show;   // o show definido aqui vale mesmo que a Programacao tenha outro horário
     if (e.extra && !m[k].extra) m[k].extra = e.extra;
   });
   Object.keys(NOITES_ESPECIAIS_).forEach(function (iso) {   // noite de lista sem linha na Programacao: cria em memória
     if (!listaDe_(iso)) return;
     for (var k in m) { if (m[k].iso === iso) return; }
     var q = iso.split('-'), key = Number(q.join('')), sem = DIAS_SEMANA[new Date(Date.UTC(+q[0], +q[1] - 1, +q[2])).getUTCDay() || 7];
-    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, refeicao: false, showCustom: '', extra: NOITES_ESPECIAIS_[iso].extra || '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
+    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
   });
   return m;
 }

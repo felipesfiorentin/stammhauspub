@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 2026-12-21 (5) — 27/12 detalhes da noite; 24/12 sem horário de show
+- 27/12: show 15h30; linhas (chope em dobro 14–16h, pagode ao vivo, regras Elas/Eles, espumante p/ 5 mulheres) no ingresso e na página Programação; a entrada R$ 25 da planilha deixa de ser exibida (as regras estão nas linhas).
+- 24/12: sem horário de show (oculto no ingresso e na Programação).
+
 ## 2026-12-21 (4) — show do 27/12 prevalece sobre a planilha
 - A Programacao já tinha linha do 27/12 (Pagode no Casarão, show 14:00, entrada R$ 25); o show definido em `NOITES_ESPECIAIS_` (16:30) agora tem prioridade. Ingresso da lista mostra a entrada quando há valor.
 
