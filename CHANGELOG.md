@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-21 (4) — show do 27/12 prevalece sobre a planilha
+- A Programacao já tinha linha do 27/12 (Pagode no Casarão, show 14:00, entrada R$ 25); o show definido em `NOITES_ESPECIAIS_` (16:30) agora tem prioridade. Ingresso da lista mostra a entrada quando há valor.
+
 ## 2026-12-21 (3) — 27/12: show 16:30 e chopp em dobro
 - Noite especial 27/12: show 16:30 e adicional "Chopp em dobro das 14h às 16h" (Programacao tem prioridade se preencher show/adicional); ingresso da lista mostra Abertura, Show e Vagas.
 

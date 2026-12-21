@@ -296,7 +296,7 @@ function prog_() {
   });
   Object.keys(m).forEach(function (k) {   // show/adicional próprios de noites especiais (a Programacao tem prioridade se preenchida)
     var e = NOITES_ESPECIAIS_[m[k].iso]; if (!e) return;
-    if (e.show && !m[k].showCustom) m[k].show = e.show;
+    if (e.show) m[k].show = e.show;   // o show definido aqui vale mesmo que a Programacao tenha outro horário
     if (e.extra && !m[k].extra) m[k].extra = e.extra;
   });
   Object.keys(NOITES_ESPECIAIS_).forEach(function (iso) {   // noite de lista sem linha na Programacao: cria em memória
