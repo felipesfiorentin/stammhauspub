@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-21 (3) — 27/12: show 16:30 e chopp em dobro
+- Noite especial 27/12: show 16:30 e adicional "Chopp em dobro das 14h às 16h" (Programacao tem prioridade se preencher show/adicional); ingresso da lista mostra Abertura, Show e Vagas.
+
 ## 2026-12-21 (2) — 27/12 abre às 14h
 - `NOITES_ESPECIAIS_['2026-12-27']` com `abre: '14h'`.
 

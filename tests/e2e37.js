@@ -43,5 +43,6 @@ const R=x=>JSON.parse(JSON.stringify(x));
  ok(r2.ok===true&&!r2.resumo.andar,'ambiente é ignorado na noite de lista');
  const n24=R(w.pub.programacaoPublica_()).noites.find(x=>x.iso==='2026-12-27');
  ok(n24&&n24.lista===true,'programação pública marca a noite como lista');
+ ok(l.show==='16:30'&&l.abre==='14h'&&/Chopp em dobro/.test(l.entrada.extra||''),'27/12: abre 14h, show 16:30, chopp em dobro ('+l.show+','+l.abre+','+JSON.stringify(l.entrada)+')');
  console.log(out.join('\n'));
 })();
