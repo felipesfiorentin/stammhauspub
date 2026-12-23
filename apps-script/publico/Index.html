@@ -34,6 +34,7 @@ button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:0;p
 .ghost{background:transparent;color:var(--off);border:1.5px solid rgba(234,231,218,.4)}
 .danger{background:transparent;color:#ff9d83;border:1.5px solid rgba(224,78,39,.6)}
 .who{background:rgba(7,28,18,.45);border-left:3px solid var(--ouro);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.pro{display:none;align-items:center;gap:12px;background:rgba(7,28,18,.45);border:1px solid rgba(180,126,0,.45);border-radius:12px;padding:10px 14px;margin:12px 0}.pro.on{display:flex}.pro .av{width:54px;height:54px;border-radius:50%;flex:none;background:#B47E00 center/cover;color:#190E0D;font:700 22px 'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.pro .av img{width:100%;height:100%;object-fit:cover}.pro small{display:block;opacity:.75}.pro a{color:var(--ouro);text-decoration:none}
 .who b{display:block;font-size:18px;font-family:'Playfair Display',Georgia,serif}
 .cand{display:block;text-align:left;background:var(--fundo-escuro);color:var(--off);border:1.5px solid rgba(234,231,218,.35);margin-top:10px}
 .cand small{display:block;color:#b9b5a6;font-weight:400}
@@ -136,6 +137,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 
   <section id="s-form" class="hide">
     <h1><span class="r-only">Solicite a sua reserva nesta noite</span><span class="l-only">Coloque o seu nome na lista desta noite</span></h1>
+    <div class="pro" id="pro"></div>
     <div class="tk" id="tk" role="img" aria-label="Ingresso da noite"></div>
     <p class="tk-note" id="tk-note"></p>
     <div class="who"><b id="f-dia"></b><span id="f-at"></span></div>
@@ -257,9 +259,18 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     var d=String(INFO.whatsapp||'').replace(/\D/g,'');if(d.length>=12){ZAP=d;$('zap-rodape').href=zapLink()}}
 
   /* ---- HOME ---- */
+  var PROMOS=[],PROMO='',LINKED=false;
+  function promoSlug(){var m=/[?&]lista=([^&#]*)/.exec(location.search||'');return m?decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9_-]/g,''):''}
+  function promoHeader(p){var b=$('pro');if(!p){b.className='pro';b.innerHTML='';return}
+    var ini=String(p.nome||'?').charAt(0).toUpperCase();
+    b.className='pro on';
+    b.innerHTML='<span class="av">'+ini+'</span><span><b>Lista da '+esc(p.nome)+'</b><small>Seu nome entra na lista de <b style="display:inline">'+esc(p.nome)+'</b> · <a target="_blank" rel="noopener" href="https://instagram.com/'+encodeURIComponent(p.ig)+'">@'+esc(p.ig)+'</a></small></span>';
+    var im=new Image();im.onload=function(){var a=b.querySelector('.av');if(a){a.textContent='';a.appendChild(im)}};im.src='promoters/'+p.slug+'.jpg'}
+  function linkLista(){var s=promoSlug();if(!s||LINKED)return;var p=PROMOS.filter(function(x){return x.slug===s})[0];if(!p)return;
+    var n=NOITES.filter(function(x){return x.lista&&!x.encerrada})[0];if(!n)return;LINKED=true;PROMO=p.slug;abrir(n);promoHeader(p)}
   function carregar(){
     $('home-msg').textContent='';
-    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';aplicaInfo();listar()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
+    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];aplicaInfo();listar();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
   var HOJE='',MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
   function statusN(n){return n.encerrada?['l','Reservas encerradas']:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível'])}
   function isoD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null}
@@ -339,7 +350,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Para reservar agora, fale conosco pelo WhatsApp <b>(47) 99250-5290</b>. Você também pode vir sem reserva: é só chegar.</p><a class="btn" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px" href="https://wa.me/5547992505290?text='+encodeURIComponent('Olá! Gostaria de fazer uma reserva para hoje no Das Stammhaus.')+'">Chamar no WhatsApp</a><button type="button" class="btn" style="background:transparent;border:1px solid #B47E00;color:#EAE7DA">Fechar</button></div>';o.style.display='flex'}
   function abrir(n){
     if(n&&n.encerrada){avisoEnc();return}
-    N=n;document.body.classList.toggle('lst',!!n.lista);$('btn-res').textContent=n.lista?'Inserir nome na lista':'Enviar solicitação de reserva';[].forEach.call(document.querySelectorAll('.ate'),function(e){e.textContent=n.ate||INFO.ate});QTD=1;ANDAR='';$('obs').value='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
+    N=n;if(!LINKED||!n.lista){PROMO='';promoHeader(null)}document.body.classList.toggle('lst',!!n.lista);$('btn-res').textContent=n.lista?'Inserir nome na lista':'Enviar solicitação de reserva';[].forEach.call(document.querySelectorAll('.ate'),function(e){e.textContent=n.ate||INFO.ate});QTD=1;ANDAR='';$('obs').value='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
     $('pessoas').innerHTML='';pessoas(true);ticket();carregaArtes(n);ir('s-form')}
   function qtdInput(box,mx,get,set){
     var el=box.querySelector('input');
@@ -379,7 +390,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     return ok}
   $('btn-res').onclick=function(){
     if(!validar())return;var b=$('btn-res');busy(b,true,N.lista?'Enviando…':'Reservando…');
-    run('reservar',{dia:N.dia,pessoas:coleta(),andar:ANDAR,obs:$('obs').value,cli:CLI,site:$('site').value}).then(function(r){busy(b,false);trata(r)},function(e){busy(b,false);falha($('e-geral'),e,'reservar')})};
+    run('reservar',{dia:N.dia,pessoas:coleta(),promoter:PROMO,andar:ANDAR,obs:$('obs').value,cli:CLI,site:$('site').value}).then(function(r){busy(b,false);trata(r)},function(e){busy(b,false);falha($('e-geral'),e,'reservar')})};
   function trata(r){
     if(r.ok){RES=r.resumo;RES_NOME=RES.pessoas[0].nome;RES_TEL=RES.pessoas[0].tel;sucesso(RES);return}
     if(r.code==='invalido'||r.code==='ja_consta'){erro(r.campo==='geral'||!r.campo?'geral':r.campo,r.msg||'Confira os dados informados.');if(r.code==='ja_consta')$('e-geral').innerHTML+=contato('Olá! A reserva bloqueou meu cadastro ('+r.code+') para a noite '+N.label+'.');return}
@@ -393,6 +404,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     document.body.classList.toggle('lst',!!s.lista);
     $('ok-lead').textContent=s.lista?(s.pessoas.length>1?'Os nomes estão':'O seu nome está')+' na lista desta noite, '+s.pessoas[0].nome.split(' ')[0]+'.':'Mal podemos esperar para receber '+(s.pessoas.length>1?'vocês':'você')+' nesta noite especial, '+s.pessoas[0].nome.split(' ')[0]+'.';
     $('ok-sum').innerHTML='<dt>Noite</dt><dd>'+esc(s.diaLabel)+(s.atracao?' · '+esc(s.atracao):'')+'</dd>'
+      +(s.promoter?'<dt>Lista</dt><dd>'+esc(s.promoter)+'</dd>':'')
       +'<dt>Pessoas ('+s.pessoas.length+')</dt><dd>'+s.pessoas.map(function(p,i){return esc(p.nome)+(p.tel||i===0?'<br><span class="hint">'+esc(p.tel)+(i===0?(p.tel?' · ':'')+'titular':'')+'</span>':'')}).join('<br>')+'</dd>'
       +(s.andar?'<dt>Ambiente (preferência)</dt><dd>'+esc(s.andar)+(s.andar==='Térreo'?' · mais perto do palco':' · mais calmo')+' · sujeito à disponibilidade</dd>':'')
       +(s.lista?'':'<dt>Reserva válida até</dt><dd>'+esc(s.ate||INFO.ate)+'</dd>')
