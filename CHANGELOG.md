@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 2026-12-23 (2) — lista: celular obrigatório, nome/celular únicos, banda Pagonejo
+- Noite de lista exige celular de todos os nomes; nome ou celular já em qualquer lista da noite (qualquer promoter) é bloqueado.
+- Linha do show: "Pagode ao vivo com a banda Pagonejo".
+
 ## 2026-12-23 — listas por promoter (27/12)
 - `PROMOTERS_` (Comum): Fabi, Vanessa, Mari. Link: `/reservas/?lista=<slug>`; abre direto o formulário da noite de lista com cabeçalho do promoter (foto `site/promoters/<slug>.jpg` ou inicial).
 - Planilha Reservas, coluna Q `promoter`; herdado ao adicionar pessoas; painel mostra tag, contagem por promoter e promoter nos PDFs.

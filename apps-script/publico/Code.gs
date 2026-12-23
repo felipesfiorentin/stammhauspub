@@ -114,7 +114,7 @@ var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
   '2026-12-27': {lista: true, abre: '14h', show: '15:30', linhas: [
     'Chope em dobro: das 14h às 16h',
-    'Pagode ao vivo: a partir das 15h30',
+    'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação.',
     'Eles: R$ 25 na lista antecipada ou R$ 40 na portaria.',
     'Vai com as amigas? 5 mulheres chegando juntas ganham uma garrafa de espumante!']}
@@ -464,11 +464,11 @@ function validarReserva_(p, cfg, prog, off) {
   if (encerrada_(prog[dia].iso, cfg)) return {campo: 'geral', msg: 'As reservas online desta noite foram encerradas às ' + String(cfg.reservaCorte).replace(':', 'h').replace(/h00$/, 'h') + '. Para reservar agora, fale conosco pelo WhatsApp (47) 99250-5290. Você também pode vir sem reserva: é só chegar.'};
   var ps = Array.isArray(p.pessoas) ? p.pessoas : [];
   if (ps.length < 1 || ps.length > cfg.maxPessoas) return {campo: 'qtd', msg: 'Cada reserva é de 1 a ' + cfg.maxPessoas + ' pessoas.'};
-  var out = [], tels = {}, nomes = {};
+  var out = [], tels = {}, nomes = {}, lst = !!listaDe_(prog[dia].iso);   // na lista, o celular é obrigatório para todos os nomes
   for (var i = 0; i < ps.length; i++) {
-    var n = limpaNome_(ps[i] && ps[i].nome), t = i + off === 0 ? String(ps[i] && ps[i].tel || '').trim() : '', q = i + off === 0 ? 'Você' : 'Pessoa ' + (i + off + 1);
+    var n = limpaNome_(ps[i] && ps[i].nome), t = (i + off === 0 || lst) ? String(ps[i] && ps[i].tel || '').trim() : '', q = i + off === 0 ? 'Você' : 'Pessoa ' + (i + off + 1);
     if (!NOME_RE.test(n) || n.split(' ').length < 2) return {campo: 'nome' + i, msg: (i + off === 0 ? 'Informe o seu nome completo (nome e sobrenome).' : 'Informe o nome completo da pessoa ' + (i + off + 1) + ' (nome e sobrenome).')};
-    if (i + off === 0 && !TEL_RE.test(t)) return {campo: 'tel' + i, msg: (i + off === 0 ? 'Informe o seu celular' : 'Informe o celular da pessoa ' + (i + off + 1)) + ' no formato (42) 99999-9999.'};
+    if ((i + off === 0 || lst) && !TEL_RE.test(t)) return {campo: 'tel' + i, msg: (i + off === 0 ? 'Informe o seu celular' : 'Informe o celular da pessoa ' + (i + off + 1)) + ' no formato (42) 99999-9999.'};
     var d = digitos_(t), nn = normNome_(n);
     if (nomes[nn]) return {campo: 'nome' + i, msg: 'Este nome aparece duas vezes na reserva.'};
     nomes[nn] = 1; out.push({nome: n, tel: t});
@@ -503,8 +503,8 @@ function reservar_(p) {
       usadosNome[normNome_(c.titNome)] = 1; if (c.acNome) usadosNome[normNome_(c.acNome)] = 1;
     });
     for (var i = 0; i < n; i++) {
-      if (digitos_(v.pessoas[i].tel) && usadosTel[digitos_(v.pessoas[i].tel)]) return {ok: false, code: 'ja_consta', campo: 'tel' + i, msg: 'Este celular já consta em uma reserva ou confirmação para esta noite. Se for seu, fale com a nossa equipe.'};
-      if (usadosNome[normNome_(v.pessoas[i].nome)]) return {ok: false, code: 'ja_consta', campo: 'nome' + i, msg: 'Este nome já consta em uma reserva ou confirmação para esta noite. Se for você, fale com a nossa equipe.'};
+      if (digitos_(v.pessoas[i].tel) && usadosTel[digitos_(v.pessoas[i].tel)]) return {ok: false, code: 'ja_consta', campo: 'tel' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este celular já consta em uma lista desta noite. Cada pessoa pode estar em apenas uma lista. Se for seu, fale com a nossa equipe.' : 'Este celular já consta em uma reserva ou confirmação para esta noite. Se for seu, fale com a nossa equipe.'};
+      if (usadosNome[normNome_(v.pessoas[i].nome)]) return {ok: false, code: 'ja_consta', campo: 'nome' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este nome já consta em uma lista desta noite. Cada pessoa pode estar em apenas uma lista. Se for você, fale com a nossa equipe.' : 'Este nome já consta em uma reserva ou confirmação para esta noite. Se for você, fale com a nossa equipe.'};
     }
     var sh = aba_(ABA.RES), linha = proximaLinha_(sh), prot = 'R' + linha, agora = new Date();
     if (linha + n - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);

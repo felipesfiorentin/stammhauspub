@@ -48,6 +48,12 @@ const R=x=>JSON.parse(JSON.stringify(x));
  if(nn){const r4=R(w.pub.reservar({dia:nn.dia,pessoas:[{nome:'Cliente Normal Um',tel:'(42) 99999-0104'}],andar:'Térreo',promoter:'fabi',cli:'p4',site:''}));ok(r4.ok&&!r4.resumo.promoter,'promoter é ignorado em noite que não é lista')}
  const add=R(w.pub.adicionarPessoas_(r.resumo.protocolo,'Cliente Da Fabi','(42) 99999-0101',[{nome:'Amiga Da Fabi',tel:'(42) 99999-0105'}],'p1'));
  ok(add.ok&&add.resumo.promoter==='Fabi'&&rows().filter(x=>x[1]===r.resumo.protocolo).every(x=>x[16]==='fabi'),'pessoas adicionadas herdam o promoter ('+(add.code||'')+')');
- const est=R(w.guest.gEstado?w.guest.gEstado(K.token||K.t):{});
+ const sp=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Titular Com Amiga',tel:'(42) 99999-0201'},{nome:'Amiga Sem Telefone',tel:''}],promoter:'fabi',cli:'p5',site:''}));
+ ok(sp.ok===false&&sp.campo==='tel1','lista exige celular de todas as pessoas ('+sp.campo+')');
+ const dn=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Cliente Da Fabi',tel:'(42) 99999-0999'}],promoter:'mari',cli:'p6',site:''}));
+ ok(dn.ok===false&&dn.campo==='nome0'&&/lista/.test(dn.msg),'mesmo nome em lista de outro promoter é bloqueado ('+dn.msg+')');
+ const dt=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Outro Nome Diferente',tel:'(42) 99999-0101'}],promoter:'vanessa',cli:'p7',site:''}));
+ ok(dt.ok===false&&dt.campo==='tel0','mesmo celular em lista de outro promoter é bloqueado');
+ const l2=nt.find(x=>x.iso==='2026-12-27');ok(/Pagonejo/.test(l2.entrada.linhas.join(' ')),'linha cita a banda Pagonejo');
  console.log(out.join('\n'));
 })();

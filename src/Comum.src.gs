@@ -111,7 +111,7 @@ var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
   '2026-12-27': {lista: true, abre: '14h', show: '15:30', linhas: [
     'Chope em dobro: das 14h às 16h',
-    'Pagode ao vivo: a partir das 15h30',
+    'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação.',
     'Eles: R$ 25 na lista antecipada ou R$ 40 na portaria.',
     'Vai com as amigas? 5 mulheres chegando juntas ganham uma garrafa de espumante!']}

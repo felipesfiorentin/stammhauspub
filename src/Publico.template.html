@@ -370,7 +370,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       var d=document.createElement('div');d.className='pess';
       d.innerHTML='<h3>'+(i===0?'Titular da reserva':'Pessoa '+(i+1))+'</h3>'
         +'<label for="pn'+i+'">Nome completo</label><input class="pn" id="pn'+i+'" type="text" autocapitalize="words" autocomplete="'+(i===0?'name':'off')+'"><p class="err" id="e-nome'+i+'"></p>'
-        +(i===0?'<label for="pt'+i+'">Celular do titular (com DDD)</label><input class="pt" id="pt'+i+'" type="tel" inputmode="numeric" placeholder="(42) 99999-9999" maxlength="15" autocomplete="tel"><p class="err" id="e-tel'+i+'"></p>':'');
+        +((i===0||(N&&N.lista))?'<label for="pt'+i+'">'+(i===0?'Celular do titular (com DDD)':'Celular (com DDD)')+'</label><input class="pt" id="pt'+i+'" type="tel" inputmode="numeric" placeholder="(42) 99999-9999" maxlength="15" autocomplete="tel"><p class="err" id="e-tel'+i+'"></p>':'');
       box.appendChild(d);var a=d.querySelector('.pn'),b=d.querySelector('.pt');
       if(!zera&&old[i]){a.value=old[i][0];if(b)b.value=old[i][1]}
       if(b){mascara(b);b.addEventListener('input',function(){$('e-tel'+i).textContent='';b.classList.remove('bad')})}a.addEventListener('input',function(){$('e-nome'+i).textContent='';a.classList.remove('bad')})})(i)}
@@ -385,7 +385,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       var quem=i===0?'seu':'da pessoa '+(i+1);
       if(!NOME_RE.test(p.nome)||p.nome.split(' ').length<2){erro('nome'+i,'Informe o nome completo '+quem+' (nome e sobrenome).');ok=false}
       else{var k=p.nome.toLowerCase();if(ns[k]){erro('nome'+i,'Este nome aparece duas vezes na reserva.');ok=false}ns[k]=1}
-      if(i===0&&!TEL_RE.test(p.tel)){erro('tel'+i,'Informe o seu celular no formato (42) 99999-9999.');ok=false}});
+      if((i===0||N.lista)&&!TEL_RE.test(p.tel)){erro('tel'+i,(i===0?'Informe o seu celular':'Informe o celular da pessoa '+(i+1))+' no formato (42) 99999-9999.');ok=false}});
     if(!ANDAR&&!N.lista){erro('andar','Escolha o ambiente de sua preferência: térreo ou andar superior.');ok=false}
     return ok}
   $('btn-res').onclick=function(){
