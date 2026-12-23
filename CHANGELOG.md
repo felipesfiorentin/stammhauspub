@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (10) — 27/12: nomes na lista só até as 12h do dia (corte por noite em NOITES_ESPECIAIS_)
+
 ## 2026-12-23 (9) — 27/12: mulheres com nome na lista antecipada, free o dia todo
 
 ## 2026-12-23 (8) — clicar no card do dia 27 abre a escolha de promoter (sai o bloco no fim da página)

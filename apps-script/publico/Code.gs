@@ -112,7 +112,7 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
 var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
-  '2026-12-27': {lista: true, abre: '14h', show: '15:30', linhas: [
+  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', linhas: [
     'Chope em dobro: das 14h às 16h',
     'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação. Com o nome na lista antecipada: free o dia todo.',
@@ -125,11 +125,12 @@ function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate ||
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
 /* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 18:00) */
 function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '18:00')); var h = m ? +m[1] : 18, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
+function corteDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.corte ? String(e.corte) : String(cfg && cfg.reservaCorte || '18:00'); }   // horário-limite online da noite (noites especiais podem ter o seu)
 function encerrada_(iso, cfg, agora) {
   agora = agora || new Date();
   if (String(iso) !== Utilities.formatDate(agora, TZ, 'yyyy-MM-dd')) return false;
   var hm = Utilities.formatDate(agora, TZ, 'HH:mm').split(':');
-  return (+hm[0]) * 60 + (+hm[1]) >= corteMin_(cfg);
+  return (+hm[0]) * 60 + (+hm[1]) >= corteMin_({reservaCorte: corteDe_(cfg, iso)});
 }
 function showNorm_(v) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(v == null ? '' : v)); if (!m) return ''; var h = +m[1], mi = m[2] ? +m[2] : 0; return h > 23 || mi > 59 ? '' : ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2); }   // 13 = refeição (SIM/vazio), 14 = situação (ABERTO/FECHADO/vazio = padrão pelo dia da semana)
 /* padrão da casa: domingo, segunda e terça fechados; uma linha com atração ou com situação ABERTO é exceção */
@@ -409,7 +410,7 @@ function programacaoPublica_() {
   var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), cfgP = cfg_();
   var lim = isoMais_(hoje, cfgP.reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
   var out = {ok: true, noites: ordemDias_(prog).filter(function (d) { return prog[d].iso && prog[d].iso >= hoje && prog[d].iso <= lim && prog[d].aberto; }).map(function (d) {
-    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
+    var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), corte: corteDe_(cfgP, p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
   }), politica: {couvert: cfgP.couvert, consumacao: cfgP.consumacao}};
   cachePut_('prog_v2', out, 60); return out;
 }
@@ -449,7 +450,7 @@ function dados_() {
   var conv = dias.length ? convLeve_() : [], confs = dias.length ? confs_() : [], resv = dias.length ? reservas_() : [];
   var noites = dias.map(function (d) {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
-    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
+    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), corte: corteDe_(cfg, p.iso), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
   var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg), promoters: promoLista_()};
   cachePut_('dados_v2', out, 25); return out;
@@ -461,7 +462,12 @@ function validarReserva_(p, cfg, prog, off) {
   if (!prog[dia] || !prog[dia].pub || !prog[dia].aberto) return {campo: 'geral', msg: 'Noite inválida. Escolha uma das noites da programação.'};
   var hojeV = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
   if (prog[dia].iso < hojeV || prog[dia].iso > isoMais_(hojeV, cfg.reservaDias)) return {campo: 'geral', msg: 'As reservas ' + (listaDe_(prog[dia].iso) ? 'deste dia' : 'desta noite') + ' ainda não estão abertas. Reservamos os próximos ' + cfg.reservaDias + ' dias.'};
-  if (encerrada_(prog[dia].iso, cfg)) return {campo: 'geral', msg: 'As reservas online ' + (listaDe_(prog[dia].iso) ? 'deste dia' : 'desta noite') + ' foram encerradas às ' + String(cfg.reservaCorte).replace(':', 'h').replace(/h00$/, 'h') + '. Para reservar agora, fale conosco pelo WhatsApp (47) 99250-5290. Você também pode vir sem reserva: é só chegar.'};
+  if (encerrada_(prog[dia].iso, cfg)) {
+    var ct = String(corteDe_(cfg, prog[dia].iso)).replace(':', 'h').replace(/h00$/, 'h');
+    return {campo: 'geral', msg: listaDe_(prog[dia].iso)
+      ? 'A lista de nomes deste dia foi encerrada às ' + ct + '. Para incluir um nome agora, fale conosco pelo WhatsApp (47) 99250-5290.'
+      : 'As reservas online desta noite foram encerradas às ' + ct + '. Para reservar agora, fale conosco pelo WhatsApp (47) 99250-5290. Você também pode vir sem reserva: é só chegar.'};
+  }
   var ps = Array.isArray(p.pessoas) ? p.pessoas : [];
   if (ps.length < 1 || ps.length > cfg.maxPessoas) return {campo: 'qtd', msg: 'Cada reserva é de 1 a ' + cfg.maxPessoas + ' pessoas.'};
   var out = [], tels = {}, nomes = {}, lst = !!listaDe_(prog[dia].iso);   // na lista, o celular é obrigatório para todos os nomes

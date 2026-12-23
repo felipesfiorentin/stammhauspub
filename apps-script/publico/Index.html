@@ -285,7 +285,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     $('home-msg').textContent='';
     run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];aplicaInfo();listar();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
   var HOJE='',MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
-  function encTxt(n){return n.lotado?'Reservas encerradas':'Reservas encerradas, mas há lugares disponíveis'}
+  function encTxt(n){return n.lotado?(n.lista?'Lista encerrada':'Reservas encerradas'):(n.lista?'Lista encerrada, mas há lugares disponíveis':'Reservas encerradas, mas há lugares disponíveis')}
   function statusN(n){return n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível'])}
   function isoD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null}
   function isoS(d){return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
@@ -314,7 +314,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       var b=document.createElement('button');b.className='noite tkc';b.type='button';
       var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível']);
       b.setAttribute('aria-label',n.label+' · '+v[1]);
-      b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>'+(n.encerrada&&!n.lotado?'<span class="enc-n">Reservas encerradas, mas ainda há lugares disponíveis.</span>':'');
+      b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>'+(n.encerrada&&!n.lotado?'<span class="enc-n">'+(n.lista?'Lista encerrada':'Reservas encerradas')+', mas ainda há lugares disponíveis.</span>':'');
       if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){clique(n)};
       L.appendChild(b)});
     fitTk(L);
@@ -341,7 +341,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     run('arte',[n.atracao]).then(function(r){DYN[k]=r&&r.ok&&((r.fotos&&r.fotos.length)||r.logo)?r:false;if(DYN[k]){listar();if(N&&!$('s-form').classList.contains('hide'))ticket()}},function(){DYN[k]=false})})}
   function ehWide(n){var a=arteDe(n);return !a||!!a.w||(!a.l&&!a.r)}
   /* barra inferior: Abertura · Show · Entrada · Vagas (4 campos de mesma largura; o texto é reduzido até caber) */
-  function vagasTxt(n){var v=statusN(n);return[v[0],v[1]==='Últimas vagas'?'Últimas':v[1]==='Reservas encerradas, mas há lugares disponíveis'?'Encerradas · há lugares':v[1]]}
+  function vagasTxt(n){var v=statusN(n);return[v[0],v[1]==='Últimas vagas'?'Últimas':/, mas há lugares disponíveis$/.test(v[1])?'Encerrada · há lugares':v[1]]}
   function hrHTML(n){var v=vagasTxt(n);if(n.lista)return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+''+(eOf(n).tipo==='lista'?'<div><small>Dia</small><b>Lista</b></div>':'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div>')+'<div><small>Vagas</small><b class="st '+v[0]+'">'+(v[1]==='Lista de nomes'?'Abertas':v[1])+'</b></div></div>';return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div><div><small>Vagas</small><b class="st '+v[0]+'">'+v[1]+'</b></div></div>'}
   function fitTk(root){(root||document).querySelectorAll('.tk-hr b').forEach(function(x){x.style.fontSize='';var s=parseFloat(getComputedStyle(x).fontSize)||16,w=x.parentNode.clientWidth-4;while(x.scrollWidth>w&&s>8){s-=.5;x.style.fontSize=s+'px'}})}
   function tkHTML(n){
@@ -358,12 +358,12 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     t.classList.toggle('wide',ehWide(N));t.innerHTML=tkHTML(N);t.classList.remove('hide');fitTk(t)}
 
   /* ---- FORMULÁRIO ---- */
-  function avisoEnc(){
-    var c=String(INFO.corte||'18:00').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)}),o=$('enc-av');
+  function avisoEnc(n){
+    var c=String((n&&n.corte)||INFO.corte||'18:00').replace(/^(\d{1,2})[:hH](\d{2})$/,function(_,h,m){return +h+'h'+(m==='00'?'':m)}),o=$('enc-av');
     if(!o){o=document.createElement('div');o.id='enc-av';o.className='encav';o.setAttribute('role','alertdialog');document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'||e.target.tagName==='A')o.style.display='none'}}
-    o.innerHTML='<div class="encbox"><p>As reservas online desta noite foram encerradas às '+esc(c)+'. Para reservar agora, fale conosco pelo WhatsApp <b>(47) 99250-5290</b>. Você também pode vir sem reserva: é só chegar.</p><a class="btn" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px" href="https://wa.me/5547992505290?text='+encodeURIComponent('Olá! Gostaria de fazer uma reserva para hoje no Das Stammhaus.')+'">Chamar no WhatsApp</a><button type="button" class="btn" style="background:transparent;border:1px solid #B47E00;color:#EAE7DA">Fechar</button></div>';o.style.display='flex'}
+    o.innerHTML='<div class="encbox"><p>'+(n&&n.lista?'A lista de nomes deste dia foi encerrada às '+esc(c)+'. Para incluir um nome agora, fale conosco pelo WhatsApp <b>(47) 99250-5290</b>.':'As reservas online desta noite foram encerradas às '+esc(c)+'. Para reservar agora, fale conosco pelo WhatsApp <b>(47) 99250-5290</b>. Você também pode vir sem reserva: é só chegar.')+'</p><a class="btn" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px" href="https://wa.me/5547992505290?text='+encodeURIComponent('Olá! Gostaria de fazer uma reserva para hoje no Das Stammhaus.')+'">Chamar no WhatsApp</a><button type="button" class="btn" style="background:transparent;border:1px solid #B47E00;color:#EAE7DA">Fechar</button></div>';o.style.display='flex'}
   function abrir(n){
-    if(n&&n.encerrada){avisoEnc();return}
+    if(n&&n.encerrada){avisoEnc(n);return}
     N=n;if(!LINKED||!n.lista){PROMO='';promoHeader(null)}document.body.classList.toggle('lst',!!n.lista);$('btn-res').textContent=n.lista?'Inserir nome na lista':'Enviar solicitação de reserva';[].forEach.call(document.querySelectorAll('.ate'),function(e){e.textContent=n.ate||INFO.ate});QTD=1;ANDAR='';$('obs').value='';[].forEach.call(document.querySelectorAll('#andar button'),function(x){x.classList.remove('on')});$('tk-note').innerHTML=entNote(n);$('f-dia').textContent=n.label;$('f-at').textContent=n.atracao?' · '+n.atracao:'';$('e-geral').textContent='';$('site').value='';
     $('pessoas').innerHTML='';pessoas(true);ticket();carregaArtes(n);ir('s-form')}
   function qtdInput(box,mx,get,set){

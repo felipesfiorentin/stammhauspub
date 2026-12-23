@@ -113,7 +113,7 @@ var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
 var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
-  '2026-12-27': {lista: true, abre: '14h', show: '15:30', linhas: [
+  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', linhas: [
     'Chope em dobro: das 14h às 16h',
     'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação. Com o nome na lista antecipada: free o dia todo.',
@@ -126,11 +126,12 @@ function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate ||
 function showPadrao_(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return ''; var w = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return (w === 3 || w === 4) ? '20:30' : (w === 5 || w === 6) ? '22:00' : ''; }
 /* reservas online encerradas: a noite é hoje e já passou do horário de corte (reserva_limite_hora, padrão 18:00) */
 function corteMin_(cfg) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(cfg && cfg.reservaCorte || '18:00')); var h = m ? +m[1] : 18, mi = m && m[2] ? +m[2] : 0; return h * 60 + mi; }
+function corteDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.corte ? String(e.corte) : String(cfg && cfg.reservaCorte || '18:00'); }   // horário-limite online da noite (noites especiais podem ter o seu)
 function encerrada_(iso, cfg, agora) {
   agora = agora || new Date();
   if (String(iso) !== Utilities.formatDate(agora, TZ, 'yyyy-MM-dd')) return false;
   var hm = Utilities.formatDate(agora, TZ, 'HH:mm').split(':');
-  return (+hm[0]) * 60 + (+hm[1]) >= corteMin_(cfg);
+  return (+hm[0]) * 60 + (+hm[1]) >= corteMin_({reservaCorte: corteDe_(cfg, iso)});
 }
 function showNorm_(v) { var m = /^\s*(\d{1,2})\s*[:hH]\s*(\d{2})?\s*$/.exec(String(v == null ? '' : v)); if (!m) return ''; var h = +m[1], mi = m[2] ? +m[2] : 0; return h > 23 || mi > 59 ? '' : ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2); }   // 13 = refeição (SIM/vazio), 14 = situação (ABERTO/FECHADO/vazio = padrão pelo dia da semana)
 /* padrão da casa: domingo, segunda e terça fechados; uma linha com atração ou com situação ABERTO é exceção */
