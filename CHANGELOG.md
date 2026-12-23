@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-23 — listas por promoter (27/12)
+- `PROMOTERS_` (Comum): Fabi, Vanessa, Mari. Link: `/reservas/?lista=<slug>`; abre direto o formulário da noite de lista com cabeçalho do promoter (foto `site/promoters/<slug>.jpg` ou inicial).
+- Planilha Reservas, coluna Q `promoter`; herdado ao adicionar pessoas; painel mostra tag, contagem por promoter e promoter nos PDFs.
+- Testes: e2e38, ui38.
+
 ## 2026-12-21 (5) — 27/12 detalhes da noite; 24/12 sem horário de show
 - 27/12: show 15h30; linhas (chope em dobro 14–16h, pagode ao vivo, regras Elas/Eles, espumante p/ 5 mulheres) no ingresso e na página Programação; a entrada R$ 25 da planilha deixa de ser exibida (as regras estão nas linhas).
 - 24/12: sem horário de show (oculto no ingresso e na Programação).

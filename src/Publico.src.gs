@@ -58,7 +58,7 @@ function dados_() {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
     return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerrada_(p.iso, cfg), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
-  var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg)};
+  var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg), promoters: promoLista_()};
   cachePut_('dados_v2', out, 25); return out;
 }
 
@@ -83,12 +83,12 @@ function validarReserva_(p, cfg, prog, off) {
   if (listaDe_(prog[dia].iso)) p.andar = '';   // noite de lista: sem ambiente
   var andar = String(p.andar == null ? '' : p.andar).trim() === '' ? '' : andarNorm_(p.andar);
   if (String(p.andar == null ? '' : p.andar).trim() !== '' && !andar) return {campo: 'andar', msg: 'Escolha o ambiente: Térreo ou Andar superior.'};
-  return {dia: dia, pessoas: out, andar: andar, obs: obsLimpa_(p.obs)};
+  return {dia: dia, pessoas: out, andar: andar, obs: obsLimpa_(p.obs), promo: listaDe_(prog[dia].iso) ? promoNorm_(p.promoter) : ''};
 }
 
-function resumoRes_(prot, dia, prog, pessoas, cfg, andar) {
+function resumoRes_(prot, dia, prog, pessoas, cfg, andar, promo) {
   var p = prog[dia] || {};
-  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: ateDe_(cfg, p.iso), abre: abreDe_(p.iso), lista: listaDe_(p.iso), andar: andar || ''};
+  return {protocolo: prot, dia: dia, diaLabel: p.label || '', atracao: p.atracao || '', pessoas: pessoas, valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), ate: ateDe_(cfg, p.iso), abre: abreDe_(p.iso), lista: listaDe_(p.iso), andar: andar || '', promoter: promoNome_(promo)};
 }
 
 function reservar_(p) {
@@ -118,13 +118,14 @@ function reservar_(p) {
     var rows = v.pessoas.map(function (x, i) { return [agora, prot, v.dia, i + 1, x.nome, x.tel, 'Confirmado', v.pessoas[0].tel, 'Sim (aceite ao reservar)', '', agora]; });
     sh.getRange(linha, 1, n, 11).setValues(rows);
     if (v.andar) { if (sh.getMaxColumns() < RES_COL_ANDAR) sh.insertColumnsAfter(sh.getMaxColumns(), RES_COL_ANDAR - sh.getMaxColumns()); if (!String(sh.getRange(1, RES_COL_ANDAR).getValue() || '')) sh.getRange(1, RES_COL_ANDAR).setValue(ANDAR_CAB); sh.getRange(linha, RES_COL_ANDAR, n, 1).setValues(rows.map(function () { return [v.andar]; })); }
+    if (v.promo) { resColunas_(sh); sh.getRange(linha, RES_COL_PROMO, n, 1).setValues(rows.map(function () { return [v.promo]; })); }
     if (v.obs) { resColunas_(sh); sh.getRange(linha, RES_COL_OBS).setNumberFormat('@').setValue(v.obs); }   // observação fica só na 1ª pessoa da reserva
     SpreadsheetApp.flush();
     if (String(sh.getRange(linha, 2).getValue()) !== prot || String(sh.getRange(linha + n - 1, 5).getValue()) !== v.pessoas[n - 1].nome) throw new Error('ESCRITA_FALHOU: linha ' + linha + ' não confirmada');
     atualizarPainelSeguro_();
     enfileirarWhats_('R', prot, v.dia, v.pessoas.filter(function (x) { return digitos_(x.tel); }));
     cacheLimpa_();
-    return {ok: true, resumo: resumoRes_(prot, v.dia, prog, v.pessoas, cfg, v.andar)};
+    return {ok: true, resumo: resumoRes_(prot, v.dia, prog, v.pessoas, cfg, v.andar, v.promo)};
   } finally { lock.releaseLock(); }
 }
 
@@ -177,12 +178,13 @@ function adicionarPessoas_(prot, nome, tel, pessoas, cliId) {
     var rows = v.pessoas.map(function (x, i) { return [agora, grupo[0].prot, dia, ja + i + 1, x.nome, x.tel, 'Confirmado', grupo[0].tel, 'Sim (aceite ao reservar)', '', agora]; });
     sh.getRange(linha, 1, n, 11).setValues(rows);
     if (andar) { if (sh.getMaxColumns() < RES_COL_ANDAR) sh.insertColumnsAfter(sh.getMaxColumns(), RES_COL_ANDAR - sh.getMaxColumns()); sh.getRange(linha, RES_COL_ANDAR, n, 1).setValues(rows.map(function () { return [andar]; })); }
+    if (grupo[0].promo) { resColunas_(sh); sh.getRange(linha, RES_COL_PROMO, n, 1).setValues(rows.map(function () { return [grupo[0].promo]; })); }
     SpreadsheetApp.flush();
     if (String(sh.getRange(linha, 2).getValue()) !== grupo[0].prot || String(sh.getRange(linha + n - 1, 5).getValue()) !== v.pessoas[n - 1].nome) throw new Error('ESCRITA_FALHOU: linha ' + linha + ' não confirmada');
     atualizarPainelSeguro_();
     cacheLimpa_();
     var todas = grupo.map(function (r) { return {nome: r.nome, tel: r.tel}; }).concat(v.pessoas);
-    return {ok: true, resumo: resumoRes_(grupo[0].prot, dia, prog, todas, cfg, andar)};
+    return {ok: true, resumo: resumoRes_(grupo[0].prot, dia, prog, todas, cfg, andar, grupo[0].promo)};
   } finally { lock.releaseLock(); }
 }
 

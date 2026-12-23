@@ -515,6 +515,12 @@ for dest, src, url in (('reservas/index.html', 'publico/Index.html', APP_PUB),):
     if dest == 'reservas/index.html':
         h = embed_nav(h)
     open(os.path.join(OUT, dest), 'w', encoding='utf-8').write(h)
+# fotos dos promoters (site/promoters/<slug>.jpg); sem foto, a página mostra a inicial
+_pd = os.path.join(HERE, 'promoters')
+if os.path.isdir(_pd):
+    os.makedirs(os.path.join(OUT, 'reservas/promoters'), exist_ok=True)
+    for f in os.listdir(_pd):
+        shutil.copy(os.path.join(_pd, f), os.path.join(OUT, 'reservas/promoters', f))
 # a página de convidados foi desativada (só reservas): quem abrir o link antigo é levado para /reservas/
 os.makedirs(os.path.join(OUT, 'convidados'), exist_ok=True)
 open(os.path.join(OUT, 'convidados/index.html'), 'w', encoding='utf-8').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das Stammhaus Pub · Reservas</title><meta http-equiv="refresh" content="0;url=/reservas/"><link rel="canonical" href="/reservas/"></head><body style="background:#190E0D;color:#EAE7DA;font-family:sans-serif;text-align:center;padding:40px"><p>Redirecionando para as <a href="/reservas/" style="color:#B47E00">reservas</a>…</p><script>location.replace("/reservas/")</script></body></html>')
