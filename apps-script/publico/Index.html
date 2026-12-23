@@ -34,7 +34,7 @@ button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:0;p
 .ghost{background:transparent;color:var(--off);border:1.5px solid rgba(234,231,218,.4)}
 .danger{background:transparent;color:#ff9d83;border:1.5px solid rgba(224,78,39,.6)}
 .who{background:rgba(7,28,18,.45);border-left:3px solid var(--ouro);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
-.enc-n{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--ouro);text-align:center}.promos{margin-top:22px}.promos:empty{display:none}.pbox h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:0 0 4px}.pbox .hint{margin:0 0 10px}.nw .pbox{border:1px solid rgba(180,126,0,.5);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px;background:rgba(7,28,18,.35);margin-top:-8px}.nw{margin:0 0 12px}.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(7,28,18,.55);border:1px solid rgba(180,126,0,.5);border-radius:12px;padding:10px 14px;margin:8px 0;color:inherit;font:inherit;cursor:pointer}.pl .av{width:48px;height:48px;border-radius:50%;flex:none;background:#B47E00;color:#190E0D;font:700 20px 'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.pl .av img{width:100%;height:100%;object-fit:cover}.pl b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--ouro)}.pl small{opacity:.8}.pl .go{margin-left:auto;color:var(--ouro);font-weight:700}.pro .nm{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.1;color:var(--ouro);margin:2px 0}.pro{display:none;align-items:center;gap:12px;background:rgba(7,28,18,.45);border:1px solid rgba(180,126,0,.45);border-radius:12px;padding:10px 14px;margin:12px 0}.pro.on{display:flex}.pro .av{width:54px;height:54px;border-radius:50%;flex:none;background:#B47E00 center/cover;color:#190E0D;font:700 22px 'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.pro .av img{width:100%;height:100%;object-fit:cover}.pro small{display:block;opacity:.75}.pro a{color:var(--ouro);text-decoration:none}
+.enc-n{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--ouro);text-align:center}.pkbox{width:100%;max-width:420px;text-align:left;max-height:90vh;overflow:auto}.pkbox h2{margin:0 0 6px}.promos:empty{display:none}.pbox h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:0 0 4px}.pbox .hint{margin:0 0 10px}.nw .pbox{border:1px solid rgba(180,126,0,.5);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px;background:rgba(7,28,18,.35);margin-top:-8px}.nw{margin:0 0 12px}.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(7,28,18,.55);border:1px solid rgba(180,126,0,.5);border-radius:12px;padding:10px 14px;margin:8px 0;color:inherit;font:inherit;cursor:pointer}.pl .av{width:48px;height:48px;border-radius:50%;flex:none;background:#B47E00;color:#190E0D;font:700 20px 'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.pl .av img{width:100%;height:100%;object-fit:cover}.pl b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--ouro)}.pl small{opacity:.8}.pl .go{margin-left:auto;color:var(--ouro);font-weight:700}.pro .nm{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.1;color:var(--ouro);margin:2px 0}.pro{display:none;align-items:center;gap:12px;background:rgba(7,28,18,.45);border:1px solid rgba(180,126,0,.45);border-radius:12px;padding:10px 14px;margin:12px 0}.pro.on{display:flex}.pro .av{width:54px;height:54px;border-radius:50%;flex:none;background:#B47E00 center/cover;color:#190E0D;font:700 22px 'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.pro .av img{width:100%;height:100%;object-fit:cover}.pro small{display:block;opacity:.75}.pro a{color:var(--ouro);text-decoration:none}
 .who b{display:block;font-size:18px;font-family:'Playfair Display',Georgia,serif}
 .cand{display:block;text-align:left;background:var(--fundo-escuro);color:var(--off);border:1.5px solid rgba(234,231,218,.35);margin-top:10px}
 .cand small{display:block;color:#b9b5a6;font-weight:400}
@@ -130,7 +130,6 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     <div class="porta"><b>A porta está aberta para todos.</b><span>Não precisa de reserva para entrar na casa: é só chegar. A reserva de mesa é uma solicitação opcional, para quem quer o seu canto favorito, pertinho do palco ou nas áreas do andar de cima. Ela não garante mesa automaticamente: depende da confirmação da nossa equipe e da disponibilidade.</span><span class="pnota">As reservas são atendidas por ordem de chegada, e a reserva e a escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda da noite. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</span></div>
     <div id="noites"><p class="hint">Carregando as noites…</p></div>
     <div id="cal" class="cal"></div>
-    <div id="promos" class="promos"></div>
     <p class="err" id="home-msg"></p>
     <hr class="sep">
     <button class="ghost" id="b-look">Já tenho uma reserva</button>
@@ -268,18 +267,23 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     b.innerHTML='<span class="av">'+ini+'</span><span><small>Lista de nomes de</small><span class="nm">'+esc(p.nome)+'</span><small><a target="_blank" rel="noopener" href="https://instagram.com/'+encodeURIComponent(p.ig)+'">@'+esc(p.ig)+'</a></small></span>';
     var im=new Image();im.onload=function(){var a=b.querySelector('.av');if(a){a.textContent='';a.appendChild(im)}};im.src='promoters/'+p.slug+'.jpg'}
   function avImg(el,slug){var im=new Image();im.onload=function(){el.textContent='';el.appendChild(im)};im.src='promoters/'+slug+'.jpg'}
-  function promoBox(n,tit){var d=document.createElement('div');d.className='pbox';
-    d.innerHTML='<h2>'+(tit?'Listas de nomes · '+esc(n.label):'Entre na lista do seu promoter')+'</h2><p class="hint">Escolha a lista do seu promoter para inserir o seu nome.</p>';
+  function clique(n){if(n&&n.lista&&!n.encerrada&&PROMOS.length)escolheLista(n);else abrir(n)}
+  function escolheLista(n){var o=$('pk-av');
+    if(!o){o=document.createElement('div');o.id='pk-av';o.className='encav';o.setAttribute('role','dialog');document.body.appendChild(o);o.onclick=function(e){if(e.target===o)o.style.display='none'}}
+    o.innerHTML='<div class="encbox pkbox"><h2>Listas de nomes · '+esc(n.label)+'</h2><p class="hint">Escolha a lista do seu promoter para inserir o seu nome.</p></div>';
+    var bx=o.firstChild;
     PROMOS.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='pl';
-      b.innerHTML='<span class="av">'+esc(String(p.nome).charAt(0).toUpperCase())+'</span><span><b>'+esc(p.nome)+'</b><small>@'+esc(p.ig)+'</small></span><span class="go">Entrar na lista →</span>';
+      b.innerHTML='<span class="av">'+esc(String(p.nome).charAt(0).toUpperCase())+'</span><span><b>'+esc(p.nome)+'</b><small>@'+esc(p.ig)+'</small></span><span class="go">Entrar →</span>';
       avImg(b.querySelector('.av'),p.slug);
-      b.onclick=function(){LINKED=true;PROMO=p.slug;abrir(n);promoHeader(p)};d.appendChild(b)});return d}
-  function listaPromos(){var box=$('promos');box.innerHTML='';if(!(MQ&&MQ.matches))return;var n=NOITES.filter(function(x){return x.lista&&!x.encerrada})[0];if(!n||!PROMOS.length)return;box.appendChild(promoBox(n,true))}
+      b.onclick=function(){o.style.display='none';LINKED=true;PROMO=p.slug;abrir(n);promoHeader(p)};bx.appendChild(b)});
+    var g=document.createElement('button');g.type='button';g.className='btn';g.style.cssText='background:transparent;border:1px solid #B47E00;color:#EAE7DA;margin-top:10px;width:100%';g.textContent='Entrar sem promoter';
+    g.onclick=function(){o.style.display='none';LINKED=false;PROMO='';abrir(n)};bx.appendChild(g);
+    o.style.display='flex'}
   function linkLista(){var s=promoSlug();if(!s||LINKED)return;var p=PROMOS.filter(function(x){return x.slug===s})[0];if(!p)return;
     var n=NOITES.filter(function(x){return x.lista&&!x.encerrada})[0];if(!n)return;LINKED=true;PROMO=p.slug;abrir(n);promoHeader(p)}
   function carregar(){
     $('home-msg').textContent='';
-    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];aplicaInfo();listar();listaPromos();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
+    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];aplicaInfo();listar();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
   var HOJE='',MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
   function encTxt(n){return n.lotado?'Reservas encerradas':'Reservas encerradas, mas há lugares disponíveis'}
   function statusN(n){return n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível'])}
@@ -298,8 +302,8 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
         h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
       else h+='<div class="cd'+(fora?' out':'')+'"><span class="dn">'+d.getUTCDate()+mes+'</span></div>'}
     C.innerHTML=h+'</div>';
-    [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){abrir(by[b.getAttribute('data-i')])}})}
-  if(MQ){var rl=function(){if(NOITES.length||$('cal').innerHTML){listar();listaPromos()}};if(MQ.addEventListener)MQ.addEventListener('change',rl);else if(MQ.addListener)MQ.addListener(rl)}
+    [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){clique(by[b.getAttribute('data-i')])}})}
+  if(MQ){var rl=function(){if(NOITES.length||$('cal').innerHTML)listar()};if(MQ.addEventListener)MQ.addEventListener('change',rl);else if(MQ.addListener)MQ.addListener(rl)}
   [].forEach.call(document.querySelectorAll('#andar button'),function(x){x.onclick=function(){ANDAR=x.getAttribute('data-a');[].forEach.call(document.querySelectorAll('#andar button'),function(y){y.classList.toggle('on',y===x)});$('e-andar').textContent=''}});
   function listar(){
     if(MQ&&MQ.matches){$('noites').innerHTML='';return calendario()}
@@ -311,8 +315,8 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível']);
       b.setAttribute('aria-label',n.label+' · '+v[1]);
       b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>'+(n.encerrada&&!n.lotado?'<span class="enc-n">Reservas encerradas, mas ainda há lugares disponíveis.</span>':'');
-      if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){abrir(n)};
-      if(n.lista&&!n.encerrada&&!n.lotado&&PROMOS.length){var w=document.createElement('div');w.className='nw';w.appendChild(b);w.appendChild(promoBox(n,false));L.appendChild(w)}else L.appendChild(b)});
+      if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){clique(n)};
+      L.appendChild(b)});
     fitTk(L);
     if(!NOITES.length)L.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>'}
   $('b-look').onclick=function(){$('lNome').value='';$('lTel').value='';$('e-look').textContent='';ir('s-look')};

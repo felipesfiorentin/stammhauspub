@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (8) — clicar no card do dia 27 abre a escolha de promoter (sai o bloco no fim da página)
+
 ## 2026-12-23 (7) — card: reservas encerradas, mas com lugares disponíveis
 
 ## 2026-12-23 (6) — botões das listas dos promoters dentro do card do dia 27 (no desktop, bloco sob o calendário)
