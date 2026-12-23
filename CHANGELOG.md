@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (9) — 27/12: mulheres com nome na lista antecipada, free o dia todo
+
 ## 2026-12-23 (8) — clicar no card do dia 27 abre a escolha de promoter (sai o bloco no fim da página)
 
 ## 2026-12-23 (7) — card: reservas encerradas, mas com lugares disponíveis
