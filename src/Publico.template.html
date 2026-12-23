@@ -136,7 +136,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   </section>
 
   <section id="s-form" class="hide">
-    <h1><span class="r-only">Solicite a sua reserva nesta noite</span><span class="l-only">Coloque o seu nome na lista desta noite</span></h1>
+    <h1><span class="r-only">Solicite a sua reserva nesta noite</span><span class="l-only">Coloque o seu nome na lista deste dia</span></h1>
     <div class="pro" id="pro"></div>
     <div class="tk" id="tk" role="img" aria-label="Ingresso da noite"></div>
     <p class="tk-note" id="tk-note"></p>
@@ -151,7 +151,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <p class="err r-only" id="e-andar"></p>
       <label for="obs" style="margin-top:14px">Observações <small style="font-weight:400;color:#b9b5a6">(opcional)</small></label>
       <textarea id="obs" rows="3" maxlength="300" placeholder="Algo importante que queira nos contar (comemoração, acessibilidade, restrição alimentar…)"></textarea>
-      <p class="hint l-only"><b>Esta noite não há reserva de mesa:</b> é uma lista de nomes, e quem estiver na lista entra por ordem de chegada. Nomes na lista online até as <span class="enc">18h</span> do dia; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
+      <p class="hint l-only"><b>Neste dia não há reserva de mesa:</b> é uma lista de nomes, e quem estiver na lista entra por ordem de chegada. Nomes na lista online até as <span class="enc">18h</span> do dia; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
       <p class="hint r-only"><b>Isto é uma solicitação de reserva e não garante mesa automaticamente:</b> a mesa depende da confirmação da nossa equipe e da disponibilidade. A escolha entre térreo e andar superior é apenas uma <b>preferência</b>, sujeita à disponibilidade conforme a demanda da noite. A nossa equipe confirma a reserva e o ambiente, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="consent">Ao tocar em “<span class="r-only">Enviar solicitação de reserva</span><span class="l-only">Inserir nome na lista</span>”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. <span class="r-only">A reserva vale somente até as <span class="ate">20h</span>.</span></p>
@@ -166,7 +166,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     <h1><span class="r-only">Recebemos a sua solicitação de reserva!</span><span class="l-only">Nome na lista!</span></h1>
     <p class="lead" id="ok-lead"></p>
     <div class="card" style="text-align:left"><dl class="sum" id="ok-sum" style="margin:0"></dl></div>
-    <div class="aviso-box l-only" style="text-align:left"><b>O seu nome está na lista desta noite.</b> Não há reserva de mesa: a entrada é por ordem de chegada. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
+    <div class="aviso-box l-only" style="text-align:left"><b>O seu nome está na lista deste dia.</b> Não há reserva de mesa: a entrada é por ordem de chegada. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
     <div class="aviso-box r-only" style="text-align:left"><b>Esta é uma solicitação de reserva e não garante mesa automaticamente:</b> a mesa depende da confirmação da nossa equipe e da disponibilidade. <b>Chegue cedo:</b> a reserva vale até as <span class="ate">20h</span> e é atendida por ordem de chegada. A nossa equipe confirma a reserva e o ambiente; a sua escolha entre térreo e andar superior é uma preferência, sujeita à disponibilidade conforme a demanda. Para consultar ou cancelar depois, basta usar o seu nome e celular.</div>
     <button class="btn" id="ok-add">Adicionar mais pessoas</button>
     <button class="danger" id="ok-cancel">Cancelar esta reserva</button>
@@ -239,7 +239,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   function vtxt(n){var e=eOf(n);return e.tipo==='livre'?'Sem couvert':e.tipo==='couvert'?'Couvert '+money(e.valor):money(e.valor)}
   function exNote(e){var x=e&&e.extra;return x?' '+String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+(/[.!?]$/.test(x)?'':'.'):''}
   function entNote(n){var e=eOf(n);return exNote(e)?entNote0(n)+exNote(e):entNote0(n)}
-  function entNote0(n){var e=eOf(n);return e.tipo==='lista'?'<b>Lista de nomes</b>: sem reserva de mesa nesta noite.'+(e.linhas&&e.linhas.length?'<br>'+e.linhas.map(function(x){return esc(x)}).join('<br>'):''):e.tipo==='livre'?'<b>Sem couvert</b> nesta noite.':e.tipo==='couvert'?'<b>Couvert artístico de '+money(e.valor)+' por pessoa.</b> Quem consumir '+money(e.consumacao)+' ou mais por pessoa não paga o couvert. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.':'Entrada de '+money(e.valor)+' por pessoa, acertada junto à comanda na noite.'}
+  function entNote0(n){var e=eOf(n);return e.tipo==='lista'?'<b>Lista de nomes</b>: sem reserva de mesa neste dia.'+(e.linhas&&e.linhas.length?'<br>'+e.linhas.map(function(x){return esc(x)}).join('<br>'):''):e.tipo==='livre'?'<b>Sem couvert</b> nesta noite.':e.tipo==='couvert'?'<b>Couvert artístico de '+money(e.valor)+' por pessoa.</b> Quem consumir '+money(e.consumacao)+' ou mais por pessoa não paga o couvert. O show começa pontualmente às 22h; quem sair antes do show não paga couvert.':'Entrada de '+money(e.valor)+' por pessoa, acertada junto à comanda na noite.'}
   function busy(b,on,txt){b.disabled=on;if(on){if(txt){b.dataset.t=b.textContent;b.textContent=txt}}else if(b.dataset.t){b.textContent=b.dataset.t;delete b.dataset.t}}
   function falha(el,e,ctx){
     var i=(e&&e.codigo)?e:{codigo:'C01',titulo:TIPOS_C.C01,funcao:ctx,detalhe:String(e&&e.message||e||'')};
@@ -328,7 +328,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   function ehWide(n){var a=arteDe(n);return !a||!!a.w||(!a.l&&!a.r)}
   /* barra inferior: Abertura · Show · Entrada · Vagas (4 campos de mesma largura; o texto é reduzido até caber) */
   function vagasTxt(n){var v=statusN(n);return[v[0],v[1]==='Últimas vagas'?'Últimas':v[1]]}
-  function hrHTML(n){var v=vagasTxt(n);if(n.lista)return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+''+(eOf(n).tipo==='lista'?'<div><small>Noite</small><b>Lista</b></div>':'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div>')+'<div><small>Vagas</small><b class="st '+v[0]+'">'+(v[1]==='Lista de nomes'?'Abertas':v[1])+'</b></div></div>';return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div><div><small>Vagas</small><b class="st '+v[0]+'">'+v[1]+'</b></div></div>'}
+  function hrHTML(n){var v=vagasTxt(n);if(n.lista)return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+''+(eOf(n).tipo==='lista'?'<div><small>Dia</small><b>Lista</b></div>':'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div>')+'<div><small>Vagas</small><b class="st '+v[0]+'">'+(v[1]==='Lista de nomes'?'Abertas':v[1])+'</b></div></div>';return'<div class="tk-hr"><div><small>Abertura</small><b>'+esc(n.abre||'18h')+'</b></div>'+(n.show?'<div><small>Show</small><b>'+showTxt(n.show)+'</b></div>':'')+'<div><small>Entrada</small><b>'+vtxt(n)+'</b></div><div><small>Vagas</small><b class="st '+v[0]+'">'+v[1]+'</b></div></div>'}
   function fitTk(root){(root||document).querySelectorAll('.tk-hr b').forEach(function(x){x.style.fontSize='';var s=parseFloat(getComputedStyle(x).fontSize)||16,w=x.parentNode.clientWidth-4;while(x.scrollWidth>w&&s>8){s-=.5;x.style.fontSize=s+'px'}})}
   function tkHTML(n){
     var a=arteDe(n),m=String(n.label||'').match(/^([^,]+),\s*(\d{2})\/(\d{2})/),at=String(n.atracao||'').split('·');
@@ -402,7 +402,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
   /* ---- SUCESSO / CONSULTA ---- */
   function sucesso(s){
     document.body.classList.toggle('lst',!!s.lista);
-    $('ok-lead').textContent=s.lista?(s.pessoas.length>1?'Os nomes estão':'O seu nome está')+' na lista desta noite, '+s.pessoas[0].nome.split(' ')[0]+'.':'Mal podemos esperar para receber '+(s.pessoas.length>1?'vocês':'você')+' nesta noite especial, '+s.pessoas[0].nome.split(' ')[0]+'.';
+    $('ok-lead').textContent=s.lista?(s.pessoas.length>1?'Os nomes estão':'O seu nome está')+' na lista deste dia, '+s.pessoas[0].nome.split(' ')[0]+'.':'Mal podemos esperar para receber '+(s.pessoas.length>1?'vocês':'você')+' nesta noite especial, '+s.pessoas[0].nome.split(' ')[0]+'.';
     $('ok-sum').innerHTML='<dt>Noite</dt><dd>'+esc(s.diaLabel)+(s.atracao?' · '+esc(s.atracao):'')+'</dd>'
       +(s.promoter?'<dt>Lista</dt><dd>'+esc(s.promoter)+'</dd>':'')
       +'<dt>Pessoas ('+s.pessoas.length+')</dt><dd>'+s.pessoas.map(function(p,i){return esc(p.nome)+(p.tel||i===0?'<br><span class="hint">'+esc(p.tel)+(i===0?(p.tel?' · ':'')+'titular':'')+'</span>':'')}).join('<br>')+'</dd>'

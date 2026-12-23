@@ -67,8 +67,8 @@ function validarReserva_(p, cfg, prog, off) {
   var dia = Number(p.dia);
   if (!prog[dia] || !prog[dia].pub || !prog[dia].aberto) return {campo: 'geral', msg: 'Noite inválida. Escolha uma das noites da programação.'};
   var hojeV = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
-  if (prog[dia].iso < hojeV || prog[dia].iso > isoMais_(hojeV, cfg.reservaDias)) return {campo: 'geral', msg: 'As reservas desta noite ainda não estão abertas. Reservamos os próximos ' + cfg.reservaDias + ' dias.'};
-  if (encerrada_(prog[dia].iso, cfg)) return {campo: 'geral', msg: 'As reservas online desta noite foram encerradas às ' + String(cfg.reservaCorte).replace(':', 'h').replace(/h00$/, 'h') + '. Para reservar agora, fale conosco pelo WhatsApp (47) 99250-5290. Você também pode vir sem reserva: é só chegar.'};
+  if (prog[dia].iso < hojeV || prog[dia].iso > isoMais_(hojeV, cfg.reservaDias)) return {campo: 'geral', msg: 'As reservas ' + (listaDe_(prog[dia].iso) ? 'deste dia' : 'desta noite') + ' ainda não estão abertas. Reservamos os próximos ' + cfg.reservaDias + ' dias.'};
+  if (encerrada_(prog[dia].iso, cfg)) return {campo: 'geral', msg: 'As reservas online ' + (listaDe_(prog[dia].iso) ? 'deste dia' : 'desta noite') + ' foram encerradas às ' + String(cfg.reservaCorte).replace(':', 'h').replace(/h00$/, 'h') + '. Para reservar agora, fale conosco pelo WhatsApp (47) 99250-5290. Você também pode vir sem reserva: é só chegar.'};
   var ps = Array.isArray(p.pessoas) ? p.pessoas : [];
   if (ps.length < 1 || ps.length > cfg.maxPessoas) return {campo: 'qtd', msg: 'Cada reserva é de 1 a ' + cfg.maxPessoas + ' pessoas.'};
   var out = [], tels = {}, nomes = {}, lst = !!listaDe_(prog[dia].iso);   // na lista, o celular é obrigatório para todos os nomes
@@ -110,8 +110,8 @@ function reservar_(p) {
       usadosNome[normNome_(c.titNome)] = 1; if (c.acNome) usadosNome[normNome_(c.acNome)] = 1;
     });
     for (var i = 0; i < n; i++) {
-      if (digitos_(v.pessoas[i].tel) && usadosTel[digitos_(v.pessoas[i].tel)]) return {ok: false, code: 'ja_consta', campo: 'tel' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este celular já consta em uma lista desta noite. Cada pessoa pode estar em apenas uma lista. Se for seu, fale com a nossa equipe.' : 'Este celular já consta em uma reserva ou confirmação para esta noite. Se for seu, fale com a nossa equipe.'};
-      if (usadosNome[normNome_(v.pessoas[i].nome)]) return {ok: false, code: 'ja_consta', campo: 'nome' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este nome já consta em uma lista desta noite. Cada pessoa pode estar em apenas uma lista. Se for você, fale com a nossa equipe.' : 'Este nome já consta em uma reserva ou confirmação para esta noite. Se for você, fale com a nossa equipe.'};
+      if (digitos_(v.pessoas[i].tel) && usadosTel[digitos_(v.pessoas[i].tel)]) return {ok: false, code: 'ja_consta', campo: 'tel' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este celular já consta em uma lista deste dia. Cada pessoa pode estar em apenas uma lista. Se for seu, fale com a nossa equipe.' : 'Este celular já consta em uma reserva ou confirmação para esta noite. Se for seu, fale com a nossa equipe.'};
+      if (usadosNome[normNome_(v.pessoas[i].nome)]) return {ok: false, code: 'ja_consta', campo: 'nome' + i, msg: listaDe_(prog[v.dia].iso) ? 'Este nome já consta em uma lista deste dia. Cada pessoa pode estar em apenas uma lista. Se for você, fale com a nossa equipe.' : 'Este nome já consta em uma reserva ou confirmação para esta noite. Se for você, fale com a nossa equipe.'};
     }
     var sh = aba_(ABA.RES), linha = proximaLinha_(sh), prot = 'R' + linha, agora = new Date();
     if (linha + n - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);

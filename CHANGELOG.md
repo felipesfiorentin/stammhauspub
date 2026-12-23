@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (3) — textos da lista falam em "dia" (evento é de dia)
+
 ## 2026-12-23 (2) — lista: celular obrigatório, nome/celular únicos, banda Pagonejo
 - Noite de lista exige celular de todos os nomes; nome ou celular já em qualquer lista da noite (qualquer promoter) é bloqueado.
 - Linha do show: "Pagode ao vivo com a banda Pagonejo".
