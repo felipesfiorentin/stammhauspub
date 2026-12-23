@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (5) — lista: removidos textos de máximo por reserva e de limite online
+
 ## 2026-12-23 (4) — /reservas/: botões das listas dos promoters; nome do promoter em destaque
 
 ## 2026-12-23 (3) — textos da lista falam em "dia" (evento é de dia)

@@ -152,7 +152,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
       <p class="err r-only" id="e-andar"></p>
       <label for="obs" style="margin-top:14px">Observações <small style="font-weight:400;color:#b9b5a6">(opcional)</small></label>
       <textarea id="obs" rows="3" maxlength="300" placeholder="Algo importante que queira nos contar (comemoração, acessibilidade, restrição alimentar…)"></textarea>
-      <p class="hint l-only"><b>Neste dia não há reserva de mesa:</b> é uma lista de nomes, e quem estiver na lista entra por ordem de chegada. Nomes na lista online até as <span class="enc">18h</span> do dia; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
+      <p class="hint l-only"><b>Neste dia não há reserva de mesa:</b> é uma lista de nomes, e quem estiver na lista entra por ordem de chegada.</p>
       <p class="hint r-only"><b>Isto é uma solicitação de reserva e não garante mesa automaticamente:</b> a mesa depende da confirmação da nossa equipe e da disponibilidade. A escolha entre térreo e andar superior é apenas uma <b>preferência</b>, sujeita à disponibilidade conforme a demanda da noite. A nossa equipe confirma a reserva e o ambiente, e as reservas são atendidas por ordem de chegada. Reservas online até as <span class="enc">18h</span> do dia da noite; depois disso, fale conosco pelo WhatsApp (47) 99250-5290.</p>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="consent">Ao tocar em “<span class="r-only">Enviar solicitação de reserva</span><span class="l-only">Inserir nome na lista</span>”, você consente que o Das Stammhaus Pub utilize os nomes e telefones informados para organizar a sua reserva e para entrar em contato sobre ela, novidades e convites futuros. Se preferir não receber mensagens, basta nos avisar a qualquer momento. <span class="r-only">A reserva vale somente até as <span class="ate">20h</span>.</span></p>
@@ -370,6 +370,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     var mx=N.vagas>0?Math.min(INFO.max,N.vagas):1;   // máximo: vagas restantes da noite, até o limite por reserva
     if(QTD>mx)QTD=mx;
     qtdInput($('qtd'),mx,function(){return QTD},function(v){QTD=v;pessoas(false)});
+    if(N.lista){$('qtd-h').innerHTML=esc(N.vagas>0&&N.vagas<INFO.max?'Restam apenas '+N.vagas+' vaga'+(N.vagas>1?'s':'')+' neste dia.':'');return}
     $('qtd-h').innerHTML=esc((N.vagas>0&&N.vagas<INFO.max?'Restam apenas '+N.vagas+' vaga'+(N.vagas>1?'s':'')+' nesta noite. ':'Máximo de '+mx+' pessoas por reserva. ')+'Pedimos o nome completo de cada pessoa e o celular do titular para agilizar o cadastro de todos no sistema e tornar a sua chegada e a sua experiência muito mais fluidas.')+'<br><b>Reservas para mais de '+INFO.max+' pessoas:</b> fale com a nossa equipe pelo <a class="zap" target="_blank" rel="noopener" href="'+zapLink('Olá! Quero fazer uma reserva para mais de '+INFO.max+' pessoas no Das Stammhaus Pub.')+'">WhatsApp</a>.'}
   function pessoas(zera){
     var P=[].slice.call(document.querySelectorAll('#pessoas .pess')),old=P.map(function(p){var t=p.querySelector('.pt');return[p.querySelector('.pn').value,t?t.value:'']});
