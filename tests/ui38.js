@@ -23,7 +23,7 @@ ok(await p.evaluate(()=>window.__sent&&window.__sent.promoter==='fabi'),'envia p
 ok(/Fabi/.test(await p.innerText('#ok-sum')),'resumo mostra a lista da Fabi');
 await p.goto('file:///tmp/out/publico/Index.html?lista=naoexiste');await p.waitForTimeout(800);
 ok(await vis('#s-home')&&!(await vis('#s-form')),'slug inválido cai na página normal');
-ok((await p.$$('#promos .pl')).length===1&&/Fabi/.test(await p.innerText('#promos')),'home lista os promoters com botão de lista');
-await p.click('#promos .pl');await p.waitForTimeout(400);
+ok((await p.$$('#noites .nw .pl')).length===1&&/Fabi/.test(await p.innerText('#noites .nw')),'card do dia 27 traz os botões das listas dos promoters');
+await p.click('#noites .nw .pl');await p.waitForTimeout(400);
 ok(await vis('#s-form')&&/Fabi/.test(await p.innerText('#pro .nm')),'botão do promoter abre o formulário com o nome em destaque');
 console.log(out.join('\n'));await b.close()})();

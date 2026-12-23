@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (6) — botões das listas dos promoters dentro do card do dia 27 (no desktop, bloco sob o calendário)
+
 ## 2026-12-23 (5) — lista: removidos textos de máximo por reserva e de limite online
 
 ## 2026-12-23 (4) — /reservas/: botões das listas dos promoters; nome do promoter em destaque
