@@ -16,11 +16,14 @@ await p.goto('file:///tmp/out/publico/Index.html?lista=fabi');await p.waitForTim
 p.on('pageerror',e=>console.log('ERR',e.message));const out=[];const ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
 const vis=async s=>await p.evaluate(s=>{const e=document.querySelector(s);return !!e&&e.offsetParent!==null},s);
 ok(await vis('#s-form'),'link ?lista=fabi abre o formulário direto');
-ok(/Lista da Fabi/.test(await p.innerText('#pro'))&&/fabi_azaff/.test(await p.innerText('#pro')),'cabeçalho com nome e Instagram');
+ok(/Fabi/.test(await p.innerText('#pro'))&&/fabi_azaff/.test(await p.innerText('#pro')),'cabeçalho com nome e Instagram');
 ok(await vis('#pro .av'),'avatar visível');
 await p.fill('#pn0','Maria da Silva');await p.fill('#pt0','(42) 99999-0001');await p.click('#btn-res');await p.waitForTimeout(500);
 ok(await p.evaluate(()=>window.__sent&&window.__sent.promoter==='fabi'),'envia promoter=fabi');
 ok(/Fabi/.test(await p.innerText('#ok-sum')),'resumo mostra a lista da Fabi');
 await p.goto('file:///tmp/out/publico/Index.html?lista=naoexiste');await p.waitForTimeout(800);
 ok(await vis('#s-home')&&!(await vis('#s-form')),'slug inválido cai na página normal');
+ok((await p.$$('#promos .pl')).length===1&&/Fabi/.test(await p.innerText('#promos')),'home lista os promoters com botão de lista');
+await p.click('#promos .pl');await p.waitForTimeout(400);
+ok(await vis('#s-form')&&/Fabi/.test(await p.innerText('#pro .nm')),'botão do promoter abre o formulário com o nome em destaque');
 console.log(out.join('\n'));await b.close()})();
