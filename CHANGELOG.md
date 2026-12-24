@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (11) — promoter Monique (@moniqueli.ma_) com foto
+
 ## 2026-12-23 (10) — 27/12: nomes na lista só até as 12h do dia (corte por noite em NOITES_ESPECIAIS_)
 
 ## 2026-12-23 (9) — 27/12: mulheres com nome na lista antecipada, free o dia todo
