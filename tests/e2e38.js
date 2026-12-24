@@ -36,7 +36,7 @@ const R=x=>JSON.parse(JSON.stringify(x));
  const tz=s=>s; const isoHoje=(()=>{const d=new Date();const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(d);return p})();
  const n0=nt.find(x=>x.iso===isoHoje);
  const l=nt.find(x=>x.iso==='2026-12-27');
- ok(Array.isArray(R(w.pub.dados().promoters))&&w.pub.dados().promoters.length===7&&w.pub.dados().promoters[0].slug==='fabi','dados traz os 7 promoters');
+ ok(Array.isArray(R(w.pub.dados().promoters))&&w.pub.dados().promoters.length===8&&w.pub.dados().promoters[0].slug==='fabi','dados traz os 8 promoters');
  const r=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Cliente Da Fabi',tel:'(42) 99999-0101'}],promoter:'fabi',cli:'p1',site:''}));
  ok(r.ok&&r.resumo.promoter==='Fabi','reserva via link da Fabi registra o promoter ('+JSON.stringify(r.resumo&&r.resumo.promoter)+')');
  const last=rows()[rows().length-1];ok(last[16]==='fabi','coluna Q guarda o slug');

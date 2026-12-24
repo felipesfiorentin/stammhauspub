@@ -188,7 +188,8 @@ var PROMOTERS_ = {
   monique: {nome: 'Monique', ig: 'moniqueli.ma_'},
   bila: {nome: 'Bila', ig: 'fabiaanelisboa'},
   samara: {nome: 'Samara', ig: 'samarabileski'},
-  caluana: {nome: 'Maria Caluana', ig: '_caluanna'}
+  caluana: {nome: 'Maria Caluana', ig: '_caluanna'},
+  aecio: {nome: 'Aécio', ig: 'aecioribeiro1987'}
 };
 function promoNorm_(v) { var s = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); return PROMOTERS_.hasOwnProperty(s) ? s : ''; }
 function promoNome_(slug) { return slug && PROMOTERS_[slug] ? PROMOTERS_[slug].nome : ''; }
