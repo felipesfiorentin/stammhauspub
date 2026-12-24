@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-24 (1) — novo promoter: Samara (@samarabileski), link ?lista=samara
+
 ## 2026-12-23 (13) — novo promoter: Bila (@fabiaanelisboa), link ?lista=bila
 
 ## 2026-12-23 (12) — promoter: nome e foto maiores (formulário e seleção)
