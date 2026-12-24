@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-23 (12) — promoter: nome e foto maiores (formulário e seleção)
+
 ## 2026-12-23 (11) — promoter Monique (@moniqueli.ma_) com foto
 
 ## 2026-12-23 (10) — 27/12: nomes na lista só até as 12h do dia (corte por noite em NOITES_ESPECIAIS_)
