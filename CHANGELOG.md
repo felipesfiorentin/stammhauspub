@@ -1,5 +1,7 @@
 # Histórico de mudanças
 
+## 2026-12-25 (1) — promoter: Regina (@regina_stawas), link ?lista=regina; fotos Samara e Maria Caluana
+
 ## 2026-12-24 (3) — novo promoter: Aécio (@aecioribeiro1987), link ?lista=aecio
 
 ## 2026-12-24 (2) — novo promoter: Maria Caluana (@_caluanna), link ?lista=caluana
