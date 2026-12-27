@@ -55,6 +55,9 @@ const R=x=>JSON.parse(JSON.stringify(x));
  const dt=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Outro Nome Diferente',tel:'(42) 99999-0101'}],promoter:'vanessa',cli:'p7',site:''}));
  ok(dt.ok===false&&dt.campo==='tel0','mesmo celular em lista de outro promoter é bloqueado');
  const l2=nt.find(x=>x.iso==='2026-12-27');ok(/Pagonejo/.test(l2.entrada.linhas.join(' ')),'linha cita a banda Pagonejo');
+ {const w3=W();w3.sheets.Programacao.rows.push([20270220,'2027-02-20','Pink Remember','Pop Rock','','SIM','','','','','','','','ABERTO']);w3.sheets.Programacao.rows.push([20261230,'2026-12-30','Gabriel','Pop Rock','','SIM','','','','','','','','ABERTO']);
+  const pp=R(w3.pub.programacaoPublica_());ok(pp.noites.some(n=>n.iso==='2027-02-20'),'programação pública mostra noite além dos 30 dias de reserva ('+pp.noites.length+' noites)');
+  const dd=R(w3.pub.dados());ok(!dd.noites.some(n=>n.iso==='2027-02-20'),'reservas continuam limitadas à janela de 30 dias')}
  // --- reservas online por noite (sistema aceitando/não aceitando) + padrão encerrado da noite do pagode ---
  {const w2=W();const K2=usr(w2);w2.sheets.Programacao.rows.push([20261227,'2026-12-27','Pagode no Casarão','Pagode','','SIM','','','','','','','','','14:00','25']);   // coluna R vazia → padrão da noite (encerrada)
   const a=w2.pub.dados().noites.find(x=>x.iso==='2026-12-27');ok(a&&a.encerrada===true&&a.manual===true,'27/12 sem marcação na planilha nasce encerrada (padrão da noite)');

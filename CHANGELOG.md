@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-27 (2) — programação do site: mostra até 180 dias à frente
+
+- Causa: a página Programação usava a mesma janela das reservas (30 dias), então bandas de fevereiro (Carnaval, Hardways, Pink Remember) não apareciam.
+- A programação pública agora lista as noites abertas dos próximos 180 dias (`PROG_DIAS_PUB_`); as reservas continuam limitadas a reserva_antecedencia_dias.
+
 ## 2026-12-27 (1) — reservas online por noite: aceitando / não aceitando; lista do pagode (27/12) encerrada
 
 - Programacao, coluna R (`reservas online`: ABERTAS / ENCERRADAS; vazio = pelo horário de corte do dia). Painel de gestão, em Editar programação: "Reservas online desta noite" (Aceitando / Não aceitando).

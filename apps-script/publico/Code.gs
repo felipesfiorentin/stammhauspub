@@ -416,10 +416,11 @@ function ss_() {
 }
 
 /* programação pública (lida pelo site institucional): só dados já públicos, vindos da aba Programacao gerida pela equipe */
+var PROG_DIAS_PUB_ = 180;   // dias à frente exibidos na página Programação do site
 function programacaoPublica_() {
   var ch = cacheGet_('prog_v2'); if (ch) return ch;
   var prog = prog_(), hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), cfgP = cfg_();
-  var lim = isoMais_(hoje, cfgP.reservaDias);   // só os próximos 30 dias (reserva_antecedencia_dias)
+  var lim = isoMais_(hoje, Math.max(cfgP.reservaDias, PROG_DIAS_PUB_));   // a programação aparece por mais tempo que a janela de reservas (reserva_antecedencia_dias)
   var out = {ok: true, noites: ordemDias_(prog).filter(function (d) { return prog[d].iso && prog[d].iso >= hoje && prog[d].iso <= lim && prog[d].aberto; }).map(function (d) {
     var p = prog[d]; return {iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), corte: corteDe_(cfgP, p.iso), ate: ateDe_(cfgP, p.iso), valor: valorDe_(cfgP, p), entrada: entradaInfo_(cfgP, p)};
   }), politica: {couvert: cfgP.couvert, consumacao: cfgP.consumacao}};
