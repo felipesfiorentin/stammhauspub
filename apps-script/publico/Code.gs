@@ -458,13 +458,17 @@ function dados_() {
   var ch = cacheGet_('dados_v2'); if (ch) return ch;
   var cfg = cfg_(), prog = prog_();
   var hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), lim = isoMais_(hoje, cfg.reservaDias);
-  var dias = ordemDias_(prog).filter(function (d) { return prog[d].pub && prog[d].aberto && prog[d].iso >= hoje && prog[d].iso <= lim; });
+  var dias = ordemDias_(prog).filter(function (d) { return prog[d].aberto && prog[d].iso >= hoje && prog[d].iso <= lim; });   // noites com reservas do público = NÃO também entram (marcadas semReserva): aparecem no calendário, sem permitir reservar
   var conv = dias.length ? convLeve_() : [], confs = dias.length ? confs_() : [], resv = dias.length ? reservas_() : [];
   var noites = dias.map(function (d) {
     var p = prog[d], c = contagem_(d, cfg, conv, confs, resv);
-    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, encerrada: encerradaP_(p, cfg), manual: resvOff_(p), corte: corteDe_(cfg, p.iso), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
+    return {dia: d, iso: p.iso, label: p.label, atracao: p.atracao, estilo: p.estilo, show: p.show, lista: listaDe_(p.iso), abre: abreDe_(p.iso), ate: ateDe_(cfg, p.iso), valor: valorDe_(cfg, p), entrada: entradaInfo_(cfg, p), reservavel: true, semReserva: !p.pub, encerrada: encerradaP_(p, cfg), manual: resvOff_(p), corte: corteDe_(cfg, p.iso), lotado: c.lotado, vagas: Math.min(c.restantes, cfg.maxPessoas)};
   });
-  var out = {ok: true, hoje: hoje, noites: noites, info: pubInfo_(cfg), promoters: promoLista_()};
+  var fechados = [], porIso = {}; Object.keys(prog).forEach(function (k) { if (prog[k].iso) porIso[prog[k].iso] = prog[k]; });
+  for (var iso = hoje, g = 0; iso <= lim && g < 400; iso = isoMais_(iso, 1), g++) {   // dias em que a casa está fechada (FECHADO na Programacao ou padrão dom/seg/ter)
+    var pr = porIso[iso]; if (pr ? !pr.aberto : padraoFechado_(iso)) fechados.push(iso);
+  }
+  var out = {ok: true, hoje: hoje, noites: noites, fechados: fechados, info: pubInfo_(cfg), promoters: promoLista_()};
   cachePut_('dados_v2', out, 25); return out;
 }
 

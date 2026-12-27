@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 2026-12-27 (3) — calendário de reservas: bandas sem reserva online e dias fechados
+
+- Causa: noites com "reservas do público = NÃO" na Programacao eram filtradas fora de `dados` (calendário de reservas), enquanto o painel de gestão e a página Programação as mostravam (ex.: Asgard 08/01, Peppers Plane 16/01).
+- Agora aparecem no calendário marcadas "Sem reserva online" (sem clique; o servidor segue recusando reserva).
+- Dias fechados (FECHADO na Programacao ou padrão dom/seg/ter) aparecem como "Fechado" no calendário (`fechados` em `dados`).
+
 ## 2026-12-27 (2) — programação do site: mostra até 180 dias à frente
 
 - Causa: a página Programação usava a mesma janela das reservas (30 dias), então bandas de fevereiro (Carnaval, Hardways, Pink Remember) não apareciam.

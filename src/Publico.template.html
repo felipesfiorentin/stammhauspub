@@ -113,6 +113,7 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
 .cd.ev{background:#eee7d0;border:1.5px solid #B47E00;color:#16241b;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.25)}.cd.ev:hover{background:#f6f0dc;transform:translateY(-1px)}.cd.ev .dn{color:#4c5a4f}.cd.ev .dn i{color:#7a5400}
 .cd .at{font:800 14.5px/1.15 'Playfair Display',Georgia,serif;margin-top:2px}.cd .es{font:italic 600 12px/1.2 'Playfair Display',Georgia,serif;color:#3b4a3f}.cd .sh{font:700 11px/1.2 Inter,sans-serif;color:#4c5a4f;letter-spacing:.04em}
 .cd .stt{margin-top:auto;align-self:flex-start;font:800 10px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:9px;padding:4px 8px;color:#fff;background:#1f6b2c}.cd .stt.p{background:#8a5d00}.cd .stt.l{background:#b03a18}
+.cd.fch{background:rgba(0,0,0,.28);border-style:dashed}.cd .fc{margin-top:auto;font:800 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9a9684}
 .cd.ev:disabled{cursor:default;opacity:.8}.cd.ev:disabled:hover{transform:none;background:#eee7d0}
 @media(min-width:900px){#noites{display:none}.cal{display:block}body.wide-home .wrap{max-width:1060px}body.wide-home #s-home>h1,body.wide-home #s-home>.lead{max-width:640px}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -283,23 +284,24 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     var n=NOITES.filter(function(x){return x.lista&&!x.encerrada})[0];if(!n)return;LINKED=true;PROMO=p.slug;abrir(n);promoHeader(p)}
   function carregar(){
     $('home-msg').textContent='';
-    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];aplicaInfo();listar();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
-  var HOJE='',MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
+    run('dados').then(function(r){INFO=r.info||INFO;NOITES=r.noites||[];HOJE=r.hoje||'';PROMOS=r.promoters||[];FECH=r.fechados||[];aplicaInfo();listar();linkLista()},function(e){$('noites').innerHTML='';falha($('home-msg'),e,'dados')})}
+  var HOJE='',FECH=[],MQ=window.matchMedia?window.matchMedia('(min-width:900px)'):null;
   function encTxt(n){if(n.manual)return n.lista?'Lista encerrada':'Reservas encerradas';return n.lotado?(n.lista?'Lista encerrada':'Reservas encerradas'):(n.lista?'Lista encerrada, mas há lugares disponíveis':'Reservas encerradas, mas há lugares disponíveis')}
-  function statusN(n){return n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível'])}
+  function statusN(n){return n.semReserva?['p','Sem reserva online']:n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível'])}
   function isoD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null}
   function isoS(d){return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
   /* calendário (PC): semana de domingo a sábado, de hoje até hoje + 30 dias */
   function calendario(){
-    var C=$('cal');C.innerHTML='';if(!NOITES.length){C.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>';return}
-    var h0=isoD(HOJE)||isoD(NOITES[0].iso),dias=INFO.dias||30,fim=new Date(h0.getTime()+dias*864e5),ini=new Date(h0.getTime()-h0.getUTCDay()*864e5),
+    var C=$('cal');C.innerHTML='';if(!NOITES.length&&!FECH.length){C.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>';return}
+    var h0=isoD(HOJE)||isoD((NOITES[0]||{iso:FECH[0]}).iso),dias=INFO.dias||30,fim=new Date(h0.getTime()+dias*864e5),ini=new Date(h0.getTime()-h0.getUTCDay()*864e5),
         ult=new Date(fim.getTime()+(6-fim.getUTCDay())*864e5),by={};
-    NOITES.forEach(function(n){by[n.iso]=n});
+    NOITES.forEach(function(n){by[n.iso]=n});var fc={};FECH.forEach(function(s){fc[s]=1});
     var h='<div class="cal-h">'+['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(function(x){return'<span>'+x+'</span>'}).join('')+'</div><div class="cal-g">';
     for(var d=new Date(ini.getTime());d<=ult;d=new Date(d.getTime()+864e5)){
       var s=isoS(d),n=by[s],fora=d<h0||d>fim,mes=(d.getUTCDate()===1||d.getTime()===ini.getTime())?'<i>'+MESES[d.getUTCMonth()+1].toUpperCase()+'</i>':'';
       if(n&&!fora){var v=statusN(n);
-        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
+        h+='<button type="button" class="cd ev" data-i="'+s+'"'+(n.lotado||n.semReserva?' disabled':'')+' aria-label="'+esc(n.label+' · '+v[1])+'"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="at">'+esc(String(n.atracao||'').split('·')[0].trim())+'</span><span class="es">'+esc(n.estilo||(String(n.atracao||'').split('·')[1]||'').trim())+'</span><span class="sh">Show '+showTxt(n.show)+(eOf(n).tipo==='livre'?' · Sem couvert':eOf(n).tipo==='couvert'?' · Couvert '+money(eOf(n).valor):'')+'</span><span class="stt '+v[0]+'">'+v[1]+'</span></button>'}
+      else if(fc[s]&&!fora)h+='<div class="cd fch" aria-label="'+d.getUTCDate()+' · Fechado"><span class="dn">'+d.getUTCDate()+mes+'</span><span class="fc">Fechado</span></div>';
       else h+='<div class="cd'+(fora?' out':'')+'"><span class="dn">'+d.getUTCDate()+mes+'</span></div>'}
     C.innerHTML=h+'</div>';
     [].forEach.call(C.querySelectorAll('.cd.ev'),function(b){if(!b.disabled)b.onclick=function(){clique(by[b.getAttribute('data-i')])}})}
@@ -312,10 +314,10 @@ details{margin-top:8px;font-size:12.5px;color:#b9b5a6}details code{display:block
     var L=$('noites');L.innerHTML='';
     NOITES.forEach(function(n){
       var b=document.createElement('button');b.className='noite tkc';b.type='button';
-      var v=n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível']);
+      var v=n.semReserva?['p','Sem reserva online']:n.reservavel===false?['p','Reservas a partir de '+n.abreEm]:n.encerrada?['l',encTxt(n)]:n.lotado?['l','Lotado']:(n.vagas<INFO.max?['p','Últimas vagas']:['d',n.lista?'Lista de nomes':'Disponível']);
       b.setAttribute('aria-label',n.label+' · '+v[1]);
       b.innerHTML='<div class="tk'+(ehWide(n)?' wide':'')+'">'+tkHTML(n)+'</div>'+(n.encerrada&&!n.lotado&&!n.manual?'<span class="enc-n">'+(n.lista?'Lista encerrada':'Reservas encerradas')+', mas ainda há lugares disponíveis.</span>':'');
-      if(n.lotado||n.reservavel===false){b.disabled=true}else b.onclick=function(){clique(n)};
+      if(n.lotado||n.semReserva||n.reservavel===false){b.disabled=true}else b.onclick=function(){clique(n)};
       L.appendChild(b)});
     fitTk(L);
     if(!NOITES.length)L.innerHTML='<p class="hint">Nenhuma noite disponível no momento.'+contato()+'</p>'}

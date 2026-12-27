@@ -22,7 +22,7 @@ function mundo(cfgExtra=[]){
   vm.createContext(ctx);vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n'),ctx);return ctx};
  const ss={getName:()=>'T',getId:()=>'ID',getUrl:()=>'x',getSheetByName:n=>sheets[n],insertSheet:n=>sheets[n]=mkSheet([]),getSpreadsheetTimeZone:()=>'America/Sao_Paulo'};
  return{sheets,guest:mkctx(['/tmp/out/convidados/Code.gs']),pub:mkctx(['/tmp/out/publico/Code.gs'].map(f=>f))}}
-const R=x=>JSON.parse(JSON.stringify(x));
+const R=x=>JSON.parse(JSON.stringify(x));const diaSem=x=>new Date(x+'T12:00:00Z').getUTCDay();
 (async()=>{
  const out=[];const ok=(c,m)=>{out.push((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  let pubSrc=fs.readFileSync('/tmp/out/publico/Code.gs','utf8').replace("'__SHEET_ID__'","'ID_TESTE'");
@@ -58,6 +58,10 @@ const R=x=>JSON.parse(JSON.stringify(x));
  {const w3=W();w3.sheets.Programacao.rows.push([20270220,'2027-02-20','Pink Remember','Pop Rock','','SIM','','','','','','','','ABERTO']);w3.sheets.Programacao.rows.push([20261230,'2026-12-30','Gabriel','Pop Rock','','SIM','','','','','','','','ABERTO']);
   const pp=R(w3.pub.programacaoPublica_());ok(pp.noites.some(n=>n.iso==='2027-02-20'),'programação pública mostra noite além dos 30 dias de reserva ('+pp.noites.length+' noites)');
   const dd=R(w3.pub.dados());ok(!dd.noites.some(n=>n.iso==='2027-02-20'),'reservas continuam limitadas à janela de 30 dias')}
+ {const w4=W();w4.sheets.Programacao.rows.push([20270108,'2027-01-08','Banda Asgard','Pop Rock','','NÃO','','','','','','','','ABERTO']);
+  const d4=R(w4.pub.dados());const as=d4.noites.find(n=>n.iso==='2027-01-08');ok(as&&as.semReserva===true,'banda com reservas do público = NÃO aparece no calendário como semReserva');
+  const rr=R(w4.pub.reservar({dia:as.dia,pessoas:[{nome:'Cliente Sem Reserva',tel:'(42) 99999-0301'}],andar:'Térreo',cli:'s1',site:''}));ok(rr.ok===false,'e o servidor continua recusando reserva nela');
+  ok(Array.isArray(d4.fechados)&&d4.fechados.some(x=>diaSem(x)===1),'dados traz os dias fechados (segundas por padrão)')}
  // --- reservas online por noite (sistema aceitando/não aceitando) + padrão encerrado da noite do pagode ---
  {const w2=W();const K2=usr(w2);w2.sheets.Programacao.rows.push([20261227,'2026-12-27','Pagode no Casarão','Pagode','','SIM','','','','','','','','','14:00','25']);   // coluna R vazia → padrão da noite (encerrada)
   const a=w2.pub.dados().noites.find(x=>x.iso==='2026-12-27');ok(a&&a.encerrada===true&&a.manual===true,'27/12 sem marcação na planilha nasce encerrada (padrão da noite)');
