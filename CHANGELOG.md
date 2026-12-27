@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 2026-12-27 (1) — reservas online por noite: aceitando / não aceitando; lista do pagode (27/12) encerrada
+
+- Programacao, coluna R (`reservas online`: ABERTAS / ENCERRADAS; vazio = pelo horário de corte do dia). Painel de gestão, em Editar programação: "Reservas online desta noite" (Aceitando / Não aceitando).
+- Não aceitando: a noite continua no site marcada como encerrada, o servidor recusa novas reservas/nomes (mensagem sem horário, com WhatsApp) e quem já está na lista não é afetado. Registrado na auditoria (Encerrou/Reabriu reservas online).
+- Noite 27/12 (pagode): padrão encerrada no código (`encerrada: true`); a marcação da coluna R, se preenchida, prevalece.
+- Testes: e2e38 cobre encerrar/reabrir; demais testes de lista usam coluna R = ABERTAS.
+
 ## 2026-12-25 (1) — promoter: Regina (@regina_stawas), link ?lista=regina; fotos Samara e Maria Caluana
 
 ## 2026-12-24 (3) — novo promoter: Aécio (@aecioribeiro1987), link ?lista=aecio

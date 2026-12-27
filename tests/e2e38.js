@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const vm=require('vm'),fs=require('fs');
 const G=require('./convidados.json');
-const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 17},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
+const mkSheet=(rows)=>({rows,getLastRow(){return this.rows.length},getMaxRows(){return 5000},getMaxColumns(){return 18},insertColumnsAfter(){},getLastColumn(){return 12},insertRowsAfter(){},
  getRange(r,c,nr=1,nc=1){const s=this;return{getValues(){return s.rows.slice(r-1,r-1+nr).map(x=>Array.from({length:nc},(_,i)=>(x||[])[c-1+i]??''))},
   setValues(v){v.forEach((row,i)=>{s.rows[r-1+i]=s.rows[r-1+i]||[];row.forEach((x,j)=>s.rows[r-1+i][c-1+j]=x)})},
   setNumberFormat(){return this},clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){if(s.rows[r-1+i])s.rows[r-1+i][c-1+j]=""}return this},setValue(v){s.rows[r-1]=s.rows[r-1]||[];s.rows[r-1][c-1]=v},getValue(){return (s.rows[r-1]||[])[c-1]??''}}},appendRow(a){this.rows.push(a)}});
@@ -31,7 +31,7 @@ const R=x=>JSON.parse(JSON.stringify(x));
   vm.runInContext(pubSrc,pctx);w.pub=pctx;w.guest.prepararReservas();return w}
  const usr=(w,perfil)=>{const u='u'+Math.random().toString(36).slice(2,6);w.sheets.Usuarios.rows.push([u,'Felipe',perfil||'GESTAO','SIM','Inicial@123','','','','']);const e=R(w.guest.entrar(u,'Inicial@123'));w.guest.trocarSenha(e.sessao,'Inicial@123','Senha@Nova1');return e.sessao};
  const mkSheetX=rows=>({rows:rows.map(x=>x.slice()),getLastRow(){return this.rows.length}});const w=W(),K=usr(w),rows=()=>w.sheets.Reservas.rows;
- w.sheets.Programacao.rows.push([20261227,'2026-12-27','Pagode no Casarão','Pagode','','SIM','','','','','','','','','14:00','25']);
+ w.sheets.Programacao.rows.push([20261227,'2026-12-27','Pagode no Casarão','Pagode','','SIM','','','','','','','','','14:00','25','','ABERTAS']);
  const nt=w.pub.dados().noites; const hoje=nt.find(x=>x.iso===new Date().toISOString().slice(0,10)||x.encerrada!==undefined&&false);
  const tz=s=>s; const isoHoje=(()=>{const d=new Date();const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(d);return p})();
  const n0=nt.find(x=>x.iso===isoHoje);
@@ -55,5 +55,15 @@ const R=x=>JSON.parse(JSON.stringify(x));
  const dt=R(w.pub.reservar({dia:l.dia,pessoas:[{nome:'Outro Nome Diferente',tel:'(42) 99999-0101'}],promoter:'vanessa',cli:'p7',site:''}));
  ok(dt.ok===false&&dt.campo==='tel0','mesmo celular em lista de outro promoter é bloqueado');
  const l2=nt.find(x=>x.iso==='2026-12-27');ok(/Pagonejo/.test(l2.entrada.linhas.join(' ')),'linha cita a banda Pagonejo');
+ // --- reservas online por noite (sistema aceitando/não aceitando) + padrão encerrado da noite do pagode ---
+ {const w2=W();const K2=usr(w2);w2.sheets.Programacao.rows.push([20261227,'2026-12-27','Pagode no Casarão','Pagode','','SIM','','','','','','','','','14:00','25']);   // coluna R vazia → padrão da noite (encerrada)
+  const a=w2.pub.dados().noites.find(x=>x.iso==='2026-12-27');ok(a&&a.encerrada===true&&a.manual===true,'27/12 sem marcação na planilha nasce encerrada (padrão da noite)');
+  const ra=R(w2.pub.reservar({dia:a.dia,pessoas:[{nome:'Cliente Tardio Um',tel:'(42) 99999-0201'}],promoter:'fabi',cli:'q1',site:''}));ok(ra.ok===false&&/encerrada/.test(ra.msg||''),'servidor recusa nome na lista encerrada ('+(ra.msg||ra.code)+')');
+  const sv=R(w2.guest.gDiaSalvar(K2,'2026-12-27','Pagode no Casarão','Pagode',true,{reservas:true}));ok(sv.ok,'gestão reabre as reservas da noite');ok(w2.sheets.Programacao.rows.find(r=>r[0]===20261227)[17]==='ABERTAS','coluna R recebe ABERTAS');
+  w2.guest.cacheLimpa_&&w2.guest.cacheLimpa_();const b=w2.pub.dados().noites.find(x=>x.iso==='2026-12-27');ok(b.encerrada===false&&b.manual===false,'noite reaberta volta a aceitar');
+  const rb=R(w2.pub.reservar({dia:b.dia,pessoas:[{nome:'Cliente Reaberto Dois',tel:'(42) 99999-0202'}],promoter:'fabi',cli:'q2',site:''}));ok(rb.ok,'reserva aceita após reabrir');
+  const sv2=R(w2.guest.gDiaSalvar(K2,'2026-12-27','Pagode no Casarão','Pagode',true,{reservas:false}));ok(sv2.ok&&w2.sheets.Programacao.rows.find(r=>r[0]===20261227)[17]==='ENCERRADAS','gestão encerra as reservas (coluna R = ENCERRADAS)');
+  const st=R(w2.guest.estadoGestao?w2.guest.estadoGestao(K2):{});
+ }
  console.log(out.join('\n'));
 })();

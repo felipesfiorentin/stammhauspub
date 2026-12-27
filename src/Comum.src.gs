@@ -103,19 +103,23 @@ function cfg_() {
 }
 
 /* Lotação manual por noite: Programacao, coluna L ("lotação desta noite"). Vazio = usa teto_por_noite da Config. */
-var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
+var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17, PROG_COL_RESV = 18;   // 18 = reservas online da noite (ABERTAS / ENCERRADAS; vazio = pelo horário de corte)
+//   16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
 var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
-  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', linhas: [
+  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', encerrada: true, linhas: [
     'Chope em dobro: das 14h às 16h',
     'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação. Com o nome na lista antecipada: free o dia todo.',
     'Eles: R$ 25 na lista antecipada ou R$ 40 na portaria.',
     'Vai com as amigas? 5 mulheres chegando juntas ganham uma garrafa de espumante!']}
 };   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
+/* reservas online: a coluna R da Programacao (ABERTAS/ENCERRADAS) manda; vazia, vale o padrão da noite especial (encerrada:true) e, sem ele, o horário de corte */
+function resvOff_(p) { if (!p) return false; if (p.resv === 'ENCERRADAS') return true; if (p.resv === 'ABERTAS') return false; var e = NOITES_ESPECIAIS_[p.iso]; return !!(e && e.encerrada); }
+function encerradaP_(p, cfg) { return resvOff_(p) || encerrada_(p.iso, cfg); }
 function listaDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return !!(e && e.lista); }
 function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
 function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
@@ -282,10 +286,10 @@ function prog_() {
   var sh = aba_(ABA.PROG), n = sh.getLastRow(), m = {};
   if (n < 2) return m;
   var tz = TZ; try { tz = ss_().getSpreadsheetTimeZone() || TZ; } catch (e0) {}
-  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(5, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
+  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(6, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
   sh.getRange(2, 1, n - 1, 6).getValues().forEach(function (r, ix) {
     if (!r[0]) return;
-    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', '', ''];
+    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', '', '', ''];
     if (Object.prototype.toString.call(v) === '[object Date]') {
       /* a data da célula é um instante à meia-noite no fuso DA PLANILHA; formatar em outro fuso desloca o dia.
          autocorrição: a chave (dia do mês ou AAAAMMDD) é a verdade; se o fuso deslocou o dia, testa ±12h */
@@ -307,6 +311,7 @@ function prog_() {
       pub: !/^N/i.test(String(r[5] || '').trim()),
       refeicao: /^S/i.test(String(ee[0] || '').trim())
     };
+    var rv = String(ee[5] == null ? '' : ee[5]).trim().toUpperCase(); m[key].resv = /^(ENCERR|N)/.test(rv) ? 'ENCERRADAS' : /^(ABERT|S)/.test(rv) ? 'ABERTAS' : '';
     m[key].showCustom = showNorm_(ee[2]); m[key].extra = String(ee[4] == null ? '' : ee[4]).replace(/\s+/g, ' ').trim().slice(0, 90);   // adicional opcional da noite (ex.: Open Wine R$ 79,90 por pessoa)
     var vn = Number(String(ee[3] == null ? '' : ee[3]).replace(',', '.')); m[key].valorCustom = isFinite(vn) && vn >= 0 && String(ee[3] == null ? '' : ee[3]).trim() !== '' ? Math.round(vn * 100) / 100 : '';
     var sit = String(ee[1] || '').trim().toUpperCase(), isoP = m[key].iso;
@@ -323,7 +328,7 @@ function prog_() {
     if (!listaDe_(iso)) return;
     for (var k in m) { if (m[k].iso === iso) return; }
     var q = iso.split('-'), key = Number(q.join('')), sem = DIAS_SEMANA[new Date(Date.UTC(+q[0], +q[1] - 1, +q[2])).getUTCDay() || 7];
-    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
+    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, resv: '', refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
   });
   return m;
 }

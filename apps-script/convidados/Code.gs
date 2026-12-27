@@ -107,19 +107,23 @@ function cfg_() {
 }
 
 /* Lotação manual por noite: Programacao, coluna L ("lotação desta noite"). Vazio = usa teto_por_noite da Config. */
-var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17;   // 16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
+var PROG_COL_TETO = 12, PROG_COL_REF = 13, PROG_COL_SIT = 14, PROG_COL_SHOW = 15, PROG_COL_VAL = 16, PROG_COL_EXTRA = 17, PROG_COL_RESV = 18;   // 18 = reservas online da noite (ABERTAS / ENCERRADAS; vazio = pelo horário de corte)
+//   16 = valor da entrada desta noite (R$; vazio = valor_ingresso da Config, padrão 40)
 //   // 15 = horário do show (HH:MM; vazio = padrão pelo dia da semana)
 /* padrão do show: quarta e quinta 20:30; sexta e sábado 22:00 (show pontual) (outros dias: sem padrão) */
 /* noites especiais: abertura e validade da reserva próprias (padrão: abre 18h; validade = reserva_valida_ate da Config) */
 var NOITES_ESPECIAIS_ = {
   '2026-12-24': {abre: '23h', ate: '00h', show: ''},
-  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', linhas: [
+  '2026-12-27': {lista: true, abre: '14h', show: '15:30', corte: '12:00', encerrada: true, linhas: [
     'Chope em dobro: das 14h às 16h',
     'Pagode ao vivo com a banda Pagonejo: a partir das 15h30',
     'Elas: entrada free até às 16h. Depois, R$ 20 revertidos em consumação. Com o nome na lista antecipada: free o dia todo.',
     'Eles: R$ 25 na lista antecipada ou R$ 40 na portaria.',
     'Vai com as amigas? 5 mulheres chegando juntas ganham uma garrafa de espumante!']}
 };   // lista: noite sem reserva de mesa, só inserção de nome na lista (a noite é criada/aberta automaticamente; FECHADO na Programacao a desliga)
+/* reservas online: a coluna R da Programacao (ABERTAS/ENCERRADAS) manda; vazia, vale o padrão da noite especial (encerrada:true) e, sem ele, o horário de corte */
+function resvOff_(p) { if (!p) return false; if (p.resv === 'ENCERRADAS') return true; if (p.resv === 'ABERTAS') return false; var e = NOITES_ESPECIAIS_[p.iso]; return !!(e && e.encerrada); }
+function encerradaP_(p, cfg) { return resvOff_(p) || encerrada_(p.iso, cfg); }
 function listaDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return !!(e && e.lista); }
 function abreDe_(iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.abre || '18h'; }
 function ateDe_(cfg, iso) { var e = NOITES_ESPECIAIS_[iso]; return e && e.ate || cfg.reservaAte; }
@@ -286,10 +290,10 @@ function prog_() {
   var sh = aba_(ABA.PROG), n = sh.getLastRow(), m = {};
   if (n < 2) return m;
   var tz = TZ; try { tz = ss_().getSpreadsheetTimeZone() || TZ; } catch (e0) {}
-  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(5, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
+  var ext = []; try { var mcx = sh.getMaxColumns(); if (mcx >= PROG_COL_REF) ext = sh.getRange(2, PROG_COL_REF, n - 1, Math.min(6, mcx - PROG_COL_TETO)).getValues(); } catch (e1) {}
   sh.getRange(2, 1, n - 1, 6).getValues().forEach(function (r, ix) {
     if (!r[0]) return;
-    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', '', ''];
+    var key = Number(r[0]), v = r[1], p = null, ee = ext[ix] || ['', '', '', '', '', ''];
     if (Object.prototype.toString.call(v) === '[object Date]') {
       /* a data da célula é um instante à meia-noite no fuso DA PLANILHA; formatar em outro fuso desloca o dia.
          autocorrição: a chave (dia do mês ou AAAAMMDD) é a verdade; se o fuso deslocou o dia, testa ±12h */
@@ -311,6 +315,7 @@ function prog_() {
       pub: !/^N/i.test(String(r[5] || '').trim()),
       refeicao: /^S/i.test(String(ee[0] || '').trim())
     };
+    var rv = String(ee[5] == null ? '' : ee[5]).trim().toUpperCase(); m[key].resv = /^(ENCERR|N)/.test(rv) ? 'ENCERRADAS' : /^(ABERT|S)/.test(rv) ? 'ABERTAS' : '';
     m[key].showCustom = showNorm_(ee[2]); m[key].extra = String(ee[4] == null ? '' : ee[4]).replace(/\s+/g, ' ').trim().slice(0, 90);   // adicional opcional da noite (ex.: Open Wine R$ 79,90 por pessoa)
     var vn = Number(String(ee[3] == null ? '' : ee[3]).replace(',', '.')); m[key].valorCustom = isFinite(vn) && vn >= 0 && String(ee[3] == null ? '' : ee[3]).trim() !== '' ? Math.round(vn * 100) / 100 : '';
     var sit = String(ee[1] || '').trim().toUpperCase(), isoP = m[key].iso;
@@ -327,7 +332,7 @@ function prog_() {
     if (!listaDe_(iso)) return;
     for (var k in m) { if (m[k].iso === iso) return; }
     var q = iso.split('-'), key = Number(q.join('')), sem = DIAS_SEMANA[new Date(Date.UTC(+q[0], +q[1] - 1, +q[2])).getUTCDay() || 7];
-    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
+    m[key] = {dia: key, linha: 0, label: sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + q[2] + '/' + q[1], iso: iso, atracao: '', estilo: '', instagram: '', pub: true, resv: '', refeicao: false, showCustom: '', extra: '', valorCustom: '', aberto: true, showPadrao: '', show: NOITES_ESPECIAIS_[iso].show || ''};
   });
   return m;
 }
@@ -619,10 +624,10 @@ function atividade_(resv) {
 }
 
 /* ===== contratação das atrações (uso interno) — Programacao, colunas G a K ===== */
-var EXTRA_CAB = 'adicional opcional da noite (texto livre; ex.: Open Wine opcional: R$ 79,90 por pessoa)', VAL_CAB = 'valor da entrada (R$; vazio = regra da casa: qua/qui livre, sex/sáb couvert R$ 20; 0 = livre)', TETO_CAB = 'lotação desta noite (exceção ao teto padrão)', REF_CAB = 'refeição da equipe (SIM/vazio)', SHOW_CAB = 'horário do show (HH:MM; vazio = padrão: qua/qui 20:30, sex/sáb 21:30)', SIT_CAB = 'situação (ABERTO/FECHADO; vazio = padrão: dom/seg/ter fechados)';
+var EXTRA_CAB = 'adicional opcional da noite (texto livre; ex.: Open Wine opcional: R$ 79,90 por pessoa)', VAL_CAB = 'valor da entrada (R$; vazio = regra da casa: qua/qui livre, sex/sáb couvert R$ 20; 0 = livre)', TETO_CAB = 'lotação desta noite (exceção ao teto padrão)', REF_CAB = 'refeição da equipe (SIM/vazio)', SHOW_CAB = 'horário do show (HH:MM; vazio = padrão: qua/qui 20:30, sex/sáb 21:30)', SIT_CAB = 'situação (ABERTO/FECHADO; vazio = padrão: dom/seg/ter fechados)', RESV_CAB = 'reservas online (ABERTAS/ENCERRADAS; vazio = pelo horário de corte)';
 function progColunas_(sh) {   // garante colunas 12–14 e cabeçalhos da aba Programacao
-  try { if (sh.getMaxColumns() < PROG_COL_EXTRA) sh.insertColumnsAfter(sh.getMaxColumns(), PROG_COL_EXTRA - sh.getMaxColumns());
-    [[PROG_COL_TETO, TETO_CAB], [PROG_COL_REF, REF_CAB], [PROG_COL_SIT, SIT_CAB], [PROG_COL_SHOW, SHOW_CAB], [PROG_COL_VAL, VAL_CAB], [PROG_COL_EXTRA, EXTRA_CAB]].forEach(function (c) { var h0 = String(sh.getRange(1, c[0]).getValue() || ''); if (!h0 || (c[0] === PROG_COL_VAL && h0.indexOf('padrão 40') >= 0)) sh.getRange(1, c[0]).setValue(c[1]); }); } catch (e) {}
+  try { if (sh.getMaxColumns() < PROG_COL_RESV) sh.insertColumnsAfter(sh.getMaxColumns(), PROG_COL_RESV - sh.getMaxColumns());
+    [[PROG_COL_TETO, TETO_CAB], [PROG_COL_REF, REF_CAB], [PROG_COL_SIT, SIT_CAB], [PROG_COL_SHOW, SHOW_CAB], [PROG_COL_VAL, VAL_CAB], [PROG_COL_EXTRA, EXTRA_CAB], [PROG_COL_RESV, RESV_CAB]].forEach(function (c) { var h0 = String(sh.getRange(1, c[0]).getValue() || ''); if (!h0 || (c[0] === PROG_COL_VAL && h0.indexOf('padrão 40') >= 0)) sh.getRange(1, c[0]).setValue(c[1]); }); } catch (e) {}
 }
 var CONTRATO_CAB = ['cachê (R$)', 'nº de integrantes', 'consumação por integrante (R$)', 'estadia (R$)', 'transporte (R$)'];
 function gNum_(v) {
@@ -649,7 +654,7 @@ function estadoGestao_(a) {
   var noites = ordemDias_(prog).map(function (d) {
     var c = contagem_(d, cfg, [], [], resv);
     if (a.gestao) c.contrato = contr[d] || {cache: '', integrantes: '', consumacao: '', estadia: '', transporte: ''};
-    if (c.contrato) c.contrato.refeicao = prog[d].refeicao; c.aberto = prog[d].aberto; c.show = prog[d].show; c.showPadrao = prog[d].showPadrao; c.showCustom = prog[d].showCustom; c.valor = valorDe_(cfg, prog[d]); c.entrada = entradaInfo_(cfg, prog[d]); c.valorCustom = prog[d].valorCustom; c.label = prog[d].label; c.iso = prog[d].iso; c.atracao = prog[d].atracao; c.estilo = prog[d].estilo; c.pub = prog[d].pub; c.receita = c.pagantes * c.valor;
+    if (c.contrato) c.contrato.refeicao = prog[d].refeicao; c.aberto = prog[d].aberto; c.show = prog[d].show; c.showPadrao = prog[d].showPadrao; c.showCustom = prog[d].showCustom; c.valor = valorDe_(cfg, prog[d]); c.entrada = entradaInfo_(cfg, prog[d]); c.valorCustom = prog[d].valorCustom; c.label = prog[d].label; c.iso = prog[d].iso; c.atracao = prog[d].atracao; c.estilo = prog[d].estilo; c.pub = prog[d].pub; c.resvOff = resvOff_(prog[d]); c.resvManual = prog[d].resv; c.receita = c.pagantes * c.valor;
     return c;
   });
   var gr = {}, ordem = [];
@@ -943,13 +948,14 @@ function gDiaSalvar(k, iso, atracao, estilo, pub, contrato) {   // contrato.teto
       var valV = null;
       if (contrato && contrato.valor !== undefined) { valV = gNum_(contrato.valor === null ? '' : contrato.valor); if (valV !== valV || valV > 1000) return {ok: false, code: 'invalido', campo: 'valor', msg: 'Valor da entrada: informe um valor entre 0 e 1.000 (0 = grátis; ex.: 40 ou 35,50), ou deixe vazio para usar o padrão.'}; }
       var exV = contrato && contrato.extra !== undefined ? String(contrato.extra == null ? '' : contrato.extra).replace(/\s+/g, ' ').trim().slice(0, 90) : null;
-      var refV = contrato && contrato.refeicao !== undefined ? (contrato.refeicao ? 'SIM' : '') : null, shV = contrato && contrato.show !== undefined ? String(contrato.show || '').trim() : null, sitV = contrato && contrato.aberto !== undefined ? (contrato.aberto ? 'ABERTO' : 'FECHADO') : null;
+      var refV = contrato && contrato.refeicao !== undefined ? (contrato.refeicao ? 'SIM' : '') : null, shV = contrato && contrato.show !== undefined ? String(contrato.show || '').trim() : null, sitV = contrato && contrato.aberto !== undefined ? (contrato.aberto ? 'ABERTO' : 'FECHADO') : null, rsV = contrato && contrato.reservas !== undefined ? (contrato.reservas ? 'ABERTAS' : 'ENCERRADAS') : null;
       var prog = prog_(), key = chaveDeIso_(iso, prog), sh = aba_(ABA.PROG), pubv = pub ? 'SIM' : 'NÃO', ex = prog[key];
       if (shV !== null && shV !== '' && !showNorm_(shV)) return {ok: false, code: 'invalido', campo: 'show', msg: 'Horário do show inválido. Use o formato 20:30.'};
       if (shV !== null) { shV = shV === '' || showNorm_(shV) === showPadrao_(iso) ? '' : showNorm_(shV); }
-      if (refV !== null || sitV !== null || tt !== null || shV !== null || valV !== null || exV !== null) progColunas_(sh);
+      if (rsV !== null || refV !== null || sitV !== null || tt !== null || shV !== null || valV !== null || exV !== null) progColunas_(sh);
       if (cv) { try { if (!String(sh.getRange(1, 7).getValue() || '')) sh.getRange(1, 7, 1, 5).setValues([CONTRATO_CAB]); } catch (e1) {} }
-      if (ex) {
+      if (ex && ex.linha) {
+        if (rsV !== null) { sh.getRange(ex.linha, PROG_COL_RESV).setValue(rsV); if ((rsV === 'ENCERRADAS') !== resvOff_(ex)) aud_(a, rsV === 'ENCERRADAS' ? 'Encerrou reservas online' : 'Reabriu reservas online', iso); }
         sh.getRange(ex.linha, 3, 1, 2).setValues([[atracao, estilo]]); sh.getRange(ex.linha, 6).setValue(pubv);
         if (cv) sh.getRange(ex.linha, 7, 1, 5).setValues([cv]);
         if (refV !== null) sh.getRange(ex.linha, PROG_COL_REF).setValue(refV);
@@ -969,6 +975,7 @@ function gDiaSalvar(k, iso, atracao, estilo, pub, contrato) {   // contrato.teto
         if (valV !== null && valV !== '') { sh.getRange(nl, PROG_COL_VAL).setValue(valV); aud_(a, 'Valor da entrada', iso + ': padrão → ' + valV); }
         if (exV) { sh.getRange(nl, PROG_COL_EXTRA).setValue(exV); aud_(a, 'Adicional opcional da noite', iso + ': — → ' + exV); }
         if (sitV !== null) sh.getRange(nl, PROG_COL_SIT).setValue(sitV);
+        if (rsV !== null) { sh.getRange(nl, PROG_COL_RESV).setValue(rsV); if (rsV === 'ENCERRADAS') aud_(a, 'Encerrou reservas online', iso); }
         if (tt !== null && tt !== '') { sh.getRange(nl, PROG_COL_TETO).setValue(tt); aud_(a, 'Lotação da noite', iso + ': padrão → ' + tt); }
         aud_(a, 'Abriu dia', iso + ': "' + atracao + '" · ' + estilo + ' · reservas do público ' + pubv + (cv ? ' · com contratação' : ''));
       }
