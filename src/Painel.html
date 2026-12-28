@@ -101,7 +101,7 @@ input[type=text],input[type=search],input[type=password],select,textarea{backgro
 .cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-w div{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:#b9b5a6;text-align:center;padding:2px 0}
 .dc{min-height:88px;border-radius:10px;border:1px solid rgba(234,231,218,.14);background:rgba(7,28,18,.35);padding:6px 7px;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:default;color:var(--off);font-weight:400;overflow:hidden}
-.dc.out{visibility:hidden}.dc.pas{opacity:.35}
+.dc.out{visibility:hidden}.dc.pas{opacity:.8}.dc.pas.emp{opacity:.35}
 .dc .dn{font:700 15px 'Playfair Display',Georgia,serif;display:flex;justify-content:space-between;align-items:center}
 .dc.hj .dn span:first-child{background:var(--ouro);color:#fff;border-radius:99px;padding:0 7px}
 .dc.ev{cursor:pointer;border-color:rgba(180,126,0,.7);background:rgba(7,28,18,.7)}.dc.ev:hover{border-color:var(--ouro);transform:translateY(-2px);transition:transform .12s}
@@ -202,19 +202,19 @@ function resto(){var h='<div class="rc" style="margin-top:20px">'+whatsCard()+le
 function showPadrao(iso){var w=new Date(iso+'T12:00:00Z').getUTCDay();return w===3||w===4?'20:30':w===5||w===6?'22:00':''}
 function showTxt(s){var m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?(+m[1])+'h'+(m[2]==='00'?'':m[2]):'—'}
 function diaPadraoFechado(iso){var w=new Date(iso+'T12:00:00Z').getUTCDay();return w===0||w===1||w===2}
+function custoNoite(n){var c=n.contrato;if(!c)return null;var t=[c.cache,c.integrantes,c.consumacao,c.estadia,c.transporte].some(function(x){return x!==''&&x!=null});if(!t)return null;return Number(c.cache||0)+Number(c.integrantes||0)*Number(c.consumacao||0)+Number(c.estadia||0)+Number(c.transporte||0)}
 function renderCal(){
  if(!MES)MES=S.hoje.slice(0,7);var ed=podeEditar(),mapa={};S.noites.forEach(function(n){if(n.iso)mapa[n.iso]=n});
- var t={p:0,b:0,r:0,receita:0};S.noites.forEach(function(n){if(n.iso.slice(0,7)===MES){t.p+=n.publico;t.b+=n.bonificadas;t.r+=n.reservas;t.receita+=n.receita}});
- var ehMesAtual=MES===S.hoje.slice(0,7);
- var h='<div class="cal-h"><h2>'+nomeMes(MES)+'</h2><div class="row"><button class="s" data-nav="-1"'+(ehMesAtual?' disabled':'')+'>‹ Mês anterior</button><button class="s" data-nav="0">Hoje</button><button class="s" data-nav="1">Próximo mês ›</button></div></div>';
- h+='<div class="kpis"><div class="kpi"><small>Reservas</small><b>'+t.r+'</b></div><div class="kpi"><small>Pessoas reservadas</small><b>'+t.p+'</b></div><div class="kpi"><small>Entradas bonificadas</small><b>'+t.b+'</b></div><div class="kpi"><small>Couvert/entrada estimada (pagantes)</small><b>'+brl(t.receita)+'</b></div></div>';
+ var t={p:0,b:0,r:0,receita:0,custo:0,temCusto:false,shows:0};S.noites.forEach(function(n){if(n.iso.slice(0,7)===MES){t.p+=n.publico;t.b+=n.bonificadas;t.r+=n.reservas;t.receita+=n.receita;if(n.aberto!==false&&n.atracao)t.shows++;var ck=custoNoite(n);if(ck!=null){t.custo+=ck;t.temCusto=true}}});
+  var h='<div class="cal-h"><h2>'+nomeMes(MES)+'</h2><div class="row"><button class="s" data-nav="-1">‹ Mês anterior</button><button class="s" data-nav="0">Hoje</button><button class="s" data-nav="1">Próximo mês ›</button></div></div>';
+ h+='<div class="kpis"><div class="kpi"><small>Reservas</small><b>'+t.r+'</b></div><div class="kpi"><small>Pessoas reservadas</small><b>'+t.p+'</b></div><div class="kpi"><small>Entradas bonificadas</small><b>'+t.b+'</b></div><div class="kpi"><small>Couvert/entrada estimada (pagantes)</small><b>'+brl(t.receita)+'</b></div>'+(t.temCusto?'<div class="kpi"><small>Custo de contratação ('+t.shows+' atração(ões))</small><b>'+brl(t.custo)+'</b></div>':'')+'</div>';
  h+='<div class="cal-w">'+DS.map(function(d){return'<div>'+d+'</div>'}).join('')+'</div><div class="cal-g">';
  var y=+MES.slice(0,4),m=+MES.slice(5,7),off=new Date(Date.UTC(y,m-1,1)).getUTCDay(),nd=new Date(Date.UTC(y,m,0)).getUTCDate();
  for(var i=0;i<off;i++)h+='<div class="dc out"></div>';
  for(var d=1;d<=nd;d++){var iso=MES+'-'+('0'+d).slice(-2),n=mapa[iso],pas=iso<S.hoje,hj=iso===S.hoje;
   var cls='dc'+(pas?' pas':'')+(hj?' hj':'');
   if(n){var pc=Math.min(100,n.total/n.teto*100),fc=n.aberto===false;
-   h+='<div class="'+cls+(fc?' fch':'')+' ev" data-d="'+n.dia+'"><div class="dn"><span>'+d+'</span>'+(fc?'<span class="fl">FECHADO</span>':n.lotado?'<span class="lt">LOTADO</span>':'')+'</div><div class="at">'+esc(n.atracao||'Sem atração definida')+'</div><div class="mb"><i'+(n.lotado?' class="f"':'')+' style="width:'+pc+'%"></i></div><div class="kv"><b>'+n.total+'</b>/'+n.teto+'</div><div class="kv">reservas <b>'+n.reservas+'</b> · pessoas <b>'+n.publico+'</b>'+(n.bonificadas?' · bonificadas <b>'+n.bonificadas+'</b>':'')+'</div></div>'}
+   h+='<div class="'+cls+(fc?' fch':'')+' ev" data-d="'+n.dia+'"><div class="dn"><span>'+d+'</span>'+(fc?'<span class="fl">FECHADO</span>':n.lotado?'<span class="lt">LOTADO</span>':'')+'</div><div class="at">'+esc(n.atracao||'Sem atração definida')+'</div><div class="mb"><i'+(n.lotado?' class="f"':'')+' style="width:'+pc+'%"></i></div><div class="kv"><b>'+n.total+'</b>/'+n.teto+'</div><div class="kv">reservas <b>'+n.reservas+'</b> · pessoas <b>'+n.publico+'</b>'+(n.bonificadas?' · bonificadas <b>'+n.bonificadas+'</b>':'')+'</div>'+(custoNoite(n)!=null?'<div class="kv">custo <b>'+brl(custoNoite(n))+'</b></div>':'')+'</div>'}
   else{var pf=diaPadraoFechado(iso);
    if(ed&&!pas)h+='<div class="'+cls+(pf?' fch':'')+' emp gx" data-novo="'+iso+'"><div class="dn"><span>'+d+'</span>'+(pf?'<span class="fl">FECHADO</span>':'')+'</div><div class="add">+<span class="ad"> '+(pf?'abrir exceção':'abrir dia')+'</span></div></div>';
    else h+='<div class="'+cls+(pf?' fch':'')+' emp"><div class="dn"><span>'+d+'</span>'+(pf?'<span class="fl">FECHADO</span>':'')+'</div></div>'}}
