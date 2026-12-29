@@ -496,7 +496,7 @@ def pagina_evento(slug, nome, data):
     fs = fotos_evento(slug)
     gal = ''.join(f'<a href="{evento_url(slug, f)}" target="_blank" rel="noopener"><img src="{mini_url(slug, f)}" alt="{nome}, foto {i}" loading="lazy" decoding="async"></a>' for i, f in enumerate(fs, 1))
     body = f'''<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jpg')"><div class="wrap"><span class="eb">{"Eventos · " + data if data else "Álbum"}</span><h1>{nome}</h1>
-<p class="lead">{f"{len(fs)} fotos. Toque em uma foto para abrir no tamanho original." if fs else "Fotos em breve."}</p></div></section>
+<p class="lead">{f"{len(fs)} fotos. Toque em uma foto para ampliar." if fs else "Fotos em breve."}</p></div></section>
 <section><div class="wrap"><div class="gal ev">{gal}</div>
 <div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn o" href="/fotos/#eventos">Voltar para Fotos</a></div></div></div></section>'''
     h = page('fotos', f'{nome}{" " + data if data else ""} · Das Stammhaus Pub', f'Fotos: {nome}, Das Stammhaus Pub em Canoinhas-SC.', body)
