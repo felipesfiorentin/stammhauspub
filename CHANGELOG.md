@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-29 (3) — Fotos comprimidas
+- 803 fotos da inauguração: lado maior 4000 px, JPEG q82 (16,2 GB → 1,5 GB). Originais seguem no Drive. Padrão dos próximos álbuns (comprimir-lib.php no servidor, usado por baixar.php).
+
 ## 2026-12-29 (2) — Fotos da inauguração
 - 803 originais (18/11: 226; 19/11: 296; 20/11: 281; 16,2 GB) em fotos.stammhauspub.com.br, baixadas do Drive pelo servidor (baixar.php fora da pasta pública; agendamento removido ao concluir).
 - Álbuns do site usam miniaturas; o toque abre o original. Lista de nomes em site/eventos/<slug>.json.
