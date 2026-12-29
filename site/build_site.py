@@ -465,7 +465,7 @@ def fotos_evento(slug):
 def evento_url(slug, f=''):
     return f'/assets/eventos/{slug}/{f}'
 
-FOTOS = FOTOS.replace('@@EVENTOS@@', '<section id="eventos"><div class="wrap"><div class="center rv"><span class="eb">Eventos</span><h2>Noites no casarão</h2></div><div class="evs rv">' + ''.join(
+FOTOS = FOTOS.replace('@@EVENTOS@@', '<section id="eventos"><div class="wrap"><div class="center rv"><span class="eb">Eventos</span><h2>Eventos no Casarão</h2></div><div class="evs rv">' + ''.join(
     f'<a href="/fotos/{s}/"><img src="{evento_url(s, fotos_evento(s)[0])}" alt="Foto do evento {n}" loading="lazy"><span>{n}<small>{d} · {len(fotos_evento(s))} fotos</small></span></a>'
     for s, n, d in EVENTOS) + '</div></div></section>')
 
