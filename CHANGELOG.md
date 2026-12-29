@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 2026-12-28 — Fotos: subseção de eventos (Pagode no Casarão, 27.12.26)
+
+- /fotos/ ganha "Eventos"; cada evento tem página própria (`EVENTOS` em site/build_site.py + pasta site/eventos/<slug>/).
+- Fotos publicadas na resolução original, sem redimensionar nem recomprimir (118 de 138; faltam VIC2382 a VIC2410).
+
 ## 2026-12-27 (3) — calendário de reservas: bandas sem reserva online e dias fechados
 
 - Causa: noites com "reservas do público = NÃO" na Programacao eram filtradas fora de `dados` (calendário de reservas), enquanto o painel de gestão e a página Programação as mostravam (ex.: Asgard 08/01, Peppers Plane 16/01).

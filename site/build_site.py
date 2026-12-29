@@ -196,7 +196,7 @@ def page(cur, title, desc, body, hero_sol=True):
 <meta name="theme-color" content="#113325">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site/site.css?v=12"></head><body{'' if cur=='home' else ' data-sol'}>
+<link rel="stylesheet" href="/assets/site/site.css?v=13"></head><body{'' if cur=='home' else ' data-sol'}>
 {nav(cur)}
 {body}
 {FOOT}
@@ -440,6 +440,8 @@ MENU_CSS = """
 GAL_CSS = """
 .porta{max-width:860px;margin:0 auto 16px;background:rgba(234,231,218,.07);border-left:3px solid #B47E00;border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.5}.porta .pnota{display:block;margin-top:8px;font-size:13.5px;opacity:.85}.porta b{display:block;font:700 17px/1.2 'Playfair Display',Georgia,serif;color:#d9a62e;margin-bottom:4px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.gal a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/14;border:1px solid rgba(234,231,218,.12)}.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
+.gal.ev{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gal.ev a{aspect-ratio:2/3}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.evs a{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(234,231,218,.12);color:#EAE7DA;text-decoration:none}.evs img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.evs span{display:block;padding:14px 16px;font:700 18px/1.3 'Playfair Display',Georgia,serif}.evs small{display:block;margin-top:4px;font:500 13px Inter,sans-serif;color:#d9a62e}
 """
 CARD_OLD = sus(5530258, 'Cardápio', 'Vamos compartilhar o cardápio depois da inauguração. Por ora, vamos manter o suspense para surpreender a todos 😉', '🍺')
 FOTOS = """<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jpg')"><div class="wrap"><span class="eb">Fotos</span><h1>A casa por dentro</h1>
@@ -449,7 +451,33 @@ FOTOS = """<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jp
 <a href="/assets/site/casa-salao.jpg" target="_blank" rel="noopener"><img src="/assets/site/casa-salao-t.jpg" alt="Salão com mesas e cadeiras pretas, parede de tijolo, painel de madeira e luminária" loading="lazy"></a>
 <a href="/assets/site/casa-painel.jpg" target="_blank" rel="noopener"><img src="/assets/site/casa-painel-t.jpg" alt="Painel de madeira com TV entre paredes de tijolo à vista, com a luz da janela" loading="lazy"></a>
 </div></div></section>
+@@EVENTOS@@
 <section class="cta rv"><div class="wrap"><h2>Venha conhecer de perto.</h2><div class="row"><a class="btn" href="/reservas/">Reservar minha noite</a></div></div></section>"""
+
+
+# Fotos de eventos: cada evento é uma pasta site/eventos/<slug>/ com os JPGs originais (sem redimensionar nem recomprimir).
+# Para um novo evento, crie a pasta e acrescente uma linha aqui (mais recente primeiro).
+EVENTOS = [('pagode-no-casarao-27-12-26', 'Pagode no Casarão', '27.12.26')]
+
+def fotos_evento(slug):
+    return sorted(f for f in os.listdir(os.path.join(HERE, 'eventos', slug)) if f.lower().endswith('.jpg'))
+
+def evento_url(slug, f=''):
+    return f'/assets/eventos/{slug}/{f}'
+
+FOTOS = FOTOS.replace('@@EVENTOS@@', '<section id="eventos"><div class="wrap"><div class="center rv"><span class="eb">Eventos</span><h2>Noites no casarão</h2></div><div class="evs rv">' + ''.join(
+    f'<a href="/fotos/{s}/"><img src="{evento_url(s, fotos_evento(s)[0])}" alt="Foto do evento {n}" loading="lazy"><span>{n}<small>{d} · {len(fotos_evento(s))} fotos</small></span></a>'
+    for s, n, d in EVENTOS) + '</div></div></section>')
+
+def pagina_evento(slug, nome, data):
+    fs = fotos_evento(slug)
+    gal = ''.join(f'<a href="{evento_url(slug, f)}" target="_blank" rel="noopener"><img src="{evento_url(slug, f)}" alt="{nome}, foto {i}" loading="lazy" decoding="async"></a>' for i, f in enumerate(fs, 1))
+    body = f'''<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jpg')"><div class="wrap"><span class="eb">Eventos · {data}</span><h1>{nome}</h1>
+<p class="lead">{len(fs)} fotos. Toque em uma foto para abrir no tamanho original.</p></div></section>
+<section><div class="wrap"><div class="gal ev">{gal}</div>
+<div class="center" style="margin-top:38px"><div class="row" style="justify-content:center"><a class="btn o" href="/fotos/#eventos">Voltar para Fotos</a></div></div></div></section>'''
+    h = page('fotos', f'{nome} {data} · Das Stammhaus Pub', f'Fotos do evento {nome}, {data}, no Das Stammhaus Pub em Canoinhas-SC.', body)
+    return h.replace('<span>Imagens ilustrativas de banco de imagens (Pexels) · fotos reais em breve</span>', '')
 
 
 PROG = '''<section class="pagehero" style="--bg:url('@@IMG@@')"><div class="wrap"><span class="eb">Noites de música ao vivo</span><h1>Programação</h1>
@@ -501,6 +529,9 @@ pages = {
  'cardapio/index.html': page('cardapio', 'Cardápio · Das Stammhaus Pub', 'Cardápio do Das Stammhaus Pub: petiscos para compartilhar, especialidades alemãs, hambúrgueres, chopp, drinks clássicos e autorais, vinhos e destilados.', MENU),
  'fotos/index.html': page('fotos', 'Fotos · Das Stammhaus Pub', 'Fotos do casarão restaurado do Das Stammhaus Pub, em Canoinhas-SC: tijolo à vista, madeira e luz quente.', FOTOS),
 }
+for slug, nome, data in EVENTOS:
+    pages[f'fotos/{slug}/index.html'] = pagina_evento(slug, nome, data)
+    shutil.copytree(os.path.join(HERE, 'eventos', slug), os.path.join(OUT, 'assets/eventos', slug), dirs_exist_ok=True)
 for p, h in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, p)) or OUT, exist_ok=True)
     open(os.path.join(OUT, p), 'w', encoding='utf-8').write(h)
