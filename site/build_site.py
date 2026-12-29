@@ -459,16 +459,29 @@ EVENTOS = [('inauguracao-18-11-26', 'Lonesome Capitain · Inauguração', '18.11
            ('inauguracao-20-11-26', 'Hardways · Inauguração', '20.11.26'),
            ('pagode-no-casarao-27-12-26', 'Pagode no Casarão', '27.12.26')]
 
+# Álbuns grandes ficam em fotos.stammhauspub.com.br (originais em <slug>/, miniaturas em <slug>/t/);
+# aqui fica só a lista de nomes em eventos/<slug>.json.
+FOTOS_HOST = 'https://fotos.stammhauspub.com.br'
+
+def externo(slug):
+    return os.path.isfile(os.path.join(HERE, 'eventos', slug + '.json'))
+
 def fotos_evento(slug):
+    if externo(slug):
+        import json
+        with open(os.path.join(HERE, 'eventos', slug + '.json'), encoding='utf-8') as j: return json.load(j)
     d = os.path.join(HERE, 'eventos', slug)
     return sorted(f for f in os.listdir(d) if f.lower().endswith('.jpg')) if os.path.isdir(d) else []
 
 def evento_url(slug, f=''):
-    return f'/assets/eventos/{slug}/{f}'
+    return f'{FOTOS_HOST}/{slug}/{f}' if externo(slug) else f'/assets/eventos/{slug}/{f}'
+
+def mini_url(slug, f):
+    return f'{FOTOS_HOST}/{slug}/t/{f}' if externo(slug) else evento_url(slug, f)
 
 def cartao(s, n, d):
     fs = fotos_evento(s)
-    capa = (f'<img src="{evento_url(s, fs[0])}" alt="Álbum {n}" loading="lazy">' if fs else
+    capa = (f'<img src="{mini_url(s, fs[0])}" alt="Álbum {n}" loading="lazy">' if fs else
             '<i class="vazio"><img src="/assets/site/logo-padrao.png" alt="" loading="lazy"></i>')
     qtd = f'{len(fs)} fotos' if fs else 'Fotos em breve'
     return f'<a href="/fotos/{s}/">{capa}<span>{n}<small>{d + " · " if d else ""}{qtd}</small></span></a>'
@@ -481,7 +494,7 @@ FOTOS = FOTOS.replace('@@EVENTOS@@', secao('albuns', 'Álbuns', 'A casa', ALBUNS
 
 def pagina_evento(slug, nome, data):
     fs = fotos_evento(slug)
-    gal = ''.join(f'<a href="{evento_url(slug, f)}" target="_blank" rel="noopener"><img src="{evento_url(slug, f)}" alt="{nome}, foto {i}" loading="lazy" decoding="async"></a>' for i, f in enumerate(fs, 1))
+    gal = ''.join(f'<a href="{evento_url(slug, f)}" target="_blank" rel="noopener"><img src="{mini_url(slug, f)}" alt="{nome}, foto {i}" loading="lazy" decoding="async"></a>' for i, f in enumerate(fs, 1))
     body = f'''<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jpg')"><div class="wrap"><span class="eb">{"Eventos · " + data if data else "Álbum"}</span><h1>{nome}</h1>
 <p class="lead">{f"{len(fs)} fotos. Toque em uma foto para abrir no tamanho original." if fs else "Fotos em breve."}</p></div></section>
 <section><div class="wrap"><div class="gal ev">{gal}</div>
@@ -541,7 +554,7 @@ pages = {
 }
 for slug, nome, data in ALBUNS + EVENTOS:
     pages[f'fotos/{slug}/index.html'] = pagina_evento(slug, nome, data)
-    if fotos_evento(slug):
+    if fotos_evento(slug) and not externo(slug):
         shutil.copytree(os.path.join(HERE, 'eventos', slug), os.path.join(OUT, 'assets/eventos', slug), dirs_exist_ok=True)
 for p, h in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, p)) or OUT, exist_ok=True)
