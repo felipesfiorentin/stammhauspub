@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-29 (5) — Menu simétrico
+- Os dois grupos do menu ocupam a mesma largura, com a mesma distância das bordas e da logo.
+
 ## 2026-12-29 (4) — Menu alinhado
 - Itens do menu centralizados com a logo nos dois lados; "Gestão · interno" em uma linha; espaçamento menor entre 941 e 1180 px.
 
