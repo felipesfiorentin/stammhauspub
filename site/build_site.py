@@ -452,12 +452,12 @@ FOTOS = """<section class="pagehero" style="--bg:url('/assets/site/casa-salao.jp
 
 # Álbuns de fotos: cada álbum é uma pasta site/eventos/<slug>/ com os JPGs originais (sem redimensionar nem recomprimir).
 # Para incluir fotos, coloque os JPGs na pasta do álbum. Álbum sem fotos aparece como "Fotos em breve".
-# Novo evento: acrescente uma linha em EVENTOS (mais recente primeiro). Data None = álbum fixo (não é evento).
+# Novo evento: acrescente uma linha em EVENTOS (em ordem cronológica). Data None = álbum fixo (não é evento).
 ALBUNS = [('o-casarao', 'O Casarão', None)]
-EVENTOS = [('pagode-no-casarao-27-12-26', 'Pagode no Casarão', '27.12.26'),
-           ('inauguracao-20-11-26', 'Hardways · Inauguração', '20.11.26'),
+EVENTOS = [('inauguracao-18-11-26', 'Lonesome Capitain · Inauguração', '18.11.26'),
            ('inauguracao-19-11-26', 'Os Bauretz · Inauguração', '19.11.26'),
-           ('inauguracao-18-11-26', 'Lonesome Capitain · Inauguração', '18.11.26')]
+           ('inauguracao-20-11-26', 'Hardways · Inauguração', '20.11.26'),
+           ('pagode-no-casarao-27-12-26', 'Pagode no Casarão', '27.12.26')]
 
 def fotos_evento(slug):
     d = os.path.join(HERE, 'eventos', slug)
