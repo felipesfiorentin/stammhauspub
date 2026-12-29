@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-29 (4) — Menu alinhado
+- Itens do menu centralizados com a logo nos dois lados; "Gestão · interno" em uma linha; espaçamento menor entre 941 e 1180 px.
+
 ## 2026-12-29 (3) — Fotos comprimidas
 - 803 fotos da inauguração: lado maior 4000 px, JPEG q82 (16,2 GB → 1,5 GB). Originais seguem no Drive. Padrão dos próximos álbuns (comprimir-lib.php no servidor, usado por baixar.php).
 

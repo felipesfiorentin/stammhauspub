@@ -28,13 +28,14 @@ p{margin:0 0 1em}
 header.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
 header.nav.sol{background:rgba(11,34,23,.96);box-shadow:0 2px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 .nv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;max-width:1280px;margin:0 auto;padding:0 22px}
-.nv ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}.nv ul.r{justify-content:flex-end}
-.nv a.l{display:block;padding:10px 12px;text-decoration:none;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.nv ul{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}.nv ul.r{justify-content:flex-end}
+.nv a.l{display:block;white-space:nowrap;padding:10px 12px;text-decoration:none;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
 .nv a.l:hover,.nv a.l.on{color:var(--ouro2);opacity:1}
 .nv a.int{border:1px solid rgba(234,231,218,.35);border-radius:8px;font-size:12px}
 .logo img{height:28px;width:auto;display:block}
 .burger{display:none;background:none;border:0;color:var(--off);width:44px;height:44px;cursor:pointer;justify-self:end}
 .burger span{display:block;width:26px;height:2px;background:currentColor;margin:6px auto;transition:.2s}
+@media(min-width:941px) and (max-width:1180px){.nv{padding:0 12px}.nv ul{gap:2px}.nv a.l{padding:10px 6px;font-size:12px;letter-spacing:.06em}.nv a.int{font-size:11px}}
 @media(max-width:940px){
  .nv{grid-template-columns:auto 1fr;height:68px}.logo img{height:20px}
  .nv ul{display:none}.burger{display:block}
@@ -196,7 +197,7 @@ def page(cur, title, desc, body, hero_sol=True):
 <meta name="theme-color" content="#113325">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site/site.css?v=14"></head><body{'' if cur=='home' else ' data-sol'}>
+<link rel="stylesheet" href="/assets/site/site.css?v=15"></head><body{'' if cur=='home' else ' data-sol'}>
 {nav(cur)}
 {body}
 {FOOT}
