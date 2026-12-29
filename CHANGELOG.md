@@ -1,5 +1,8 @@
 # Histórico de mudanças
 
+## 2026-12-29 — Fotos: álbuns
+- Álbum "O Casarão" com as fotos que já estavam na seção; álbuns das noites de inauguração de 18, 19 e 20/11 (fotos em breve).
+
 ## 2026-12-28 — Fotos: subseção de eventos (Pagode no Casarão, 27.12.26)
 
 - /fotos/ ganha "Eventos"; cada evento tem página própria (`EVENTOS` em site/build_site.py + pasta site/eventos/<slug>/).
